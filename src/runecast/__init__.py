@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo / video game translation
+# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
 # Copyright (C) 2026 HARPUTOGLU David
 # Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
 # Contact : kasparof57@gmail.com
@@ -26,7 +26,7 @@
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
 
-"""RuneCast : traduction de jeux vidéo / video game translation.
+"""RuneCast : traduction de jeux vidéo et d'utilitaires / video game and utility translation.
 
 FR : Paquet principal de RuneCast. Il contient pour l'instant le numéro de
      version, les informations « À propos », les ressources (icônes) et

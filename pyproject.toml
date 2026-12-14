@@ -17,7 +17,7 @@ name = "runecast"
 # FR : La version est lue dans src/runecast/__init__.py (un seul endroit).
 # EN : The version is read from src/runecast/__init__.py (one single place).
 dynamic = ["version"]
-description = "Traduction de jeux vidéo (Ren'Py d'abord) pour Windows et Linux / Video game translation (Ren'Py first) for Windows and Linux"
+description = "Traduction de jeux vidéo et d'utilitaires (jeux Ren'Py d'abord) pour Windows et Linux / Video game and utility translation (Ren'Py games first) for Windows and Linux"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]

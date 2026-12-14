@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <b>Traduction de jeux vidéo pour Windows et Linux</b><br>
-  <i>Video game translation for Windows and Linux</i>
+  <b>Traduction de jeux vidéo et d'utilitaires pour Windows et Linux</b><br>
+  <i>Video game and utility translation for Windows and Linux</i>
 </p>
 
 <p align="center">
@@ -26,7 +26,9 @@
 
 ### Qu'est-ce que RuneCast ?
 
-RuneCast est un logiciel libre qui traduit les jeux vidéo, pour que chacun puisse lire et comprendre ses jeux dans sa langue. La première version vise les jeux **Ren'Py** (romans visuels).
+RuneCast est un logiciel libre qui traduit les jeux vidéo et les utilitaires, en local comme en ligne, pour que chacun puisse les lire et les comprendre dans sa langue.
+
+Le travail avance par versions. La première version (1.0) vise les jeux **Ren'Py** (romans visuels). Les utilitaires et les autres jeux viennent ensuite (voir « Et après la version 1.0 » ci-dessous).
 
 ### État du projet
 
@@ -43,6 +45,15 @@ RuneCast est un logiciel libre qui traduit les jeux vidéo, pour que chacun puis
 - Sauvegarde automatique des fichiers originaux du jeu et restauration en un clic.
 - Interface en 15 langues, dont 8 langues turciques et l'arabe (de droite à gauche), avec des thèmes personnalisables.
 - Fonctionne sur un PC modeste : 8 Go de RAM, sans carte graphique dédiée.
+
+### Et après la version 1.0
+
+Ces étapes ne sont pas encore planifiées en détail. L'ordre et le contenu seront décidés plus tard.
+
+- **Utilitaires** : traduire les logiciels ordinaires (menus, boutons, messages) et les outils autour des jeux (lanceurs, outils de mods, éditeurs), en local comme en ligne.
+- **Autres jeux** : d'autres moteurs que Ren'Py, ajoutés sous forme de modules (plugins).
+- **Traduction à l'écran** : lecture du texte affiché par le jeu (OCR) et traduction dans une fenêtre par-dessus.
+- **Jeux en ligne.**
 
 ### Organisation des dossiers
 
@@ -93,7 +104,7 @@ Chaque fichier de code commence par l'en-tête de licence GPLv3 (voir `src/runec
 ### Licence
 
 RuneCast est distribué sous la **GNU General Public License version 3, ou (à votre choix) toute version ultérieure** (voir [LICENSE](LICENSE)).
-Vous êtes responsable du respect des conditions d'utilisation des jeux que vous traduisez.
+Vous êtes responsable du respect des conditions d'utilisation des jeux et des logiciels que vous traduisez.
 
 ---
 
@@ -101,7 +112,9 @@ Vous êtes responsable du respect des conditions d'utilisation des jeux que vous
 
 ### What is RuneCast?
 
-RuneCast is free software that translates video games, so that everyone can read and understand their games in their own language. The first version targets **Ren'Py** games (visual novels).
+RuneCast is free software that translates video games and utilities, local as well as online, so that everyone can read and understand them in their own language.
+
+Work progresses version by version. The first version (1.0) targets **Ren'Py** games (visual novels). Utilities and other games come next (see "After version 1.0" below).
 
 ### Project status
 
@@ -118,6 +131,15 @@ RuneCast is free software that translates video games, so that everyone can read
 - Automatic backup of the original game files and one-click restore.
 - Interface in 15 languages, including 8 Turkic languages and Arabic (right-to-left), with customizable themes.
 - Runs on modest PCs: 8 GB of RAM, no dedicated graphics card.
+
+### After version 1.0
+
+These steps are not planned in detail yet. Their order and content will be decided later.
+
+- **Utilities**: translate ordinary software (menus, buttons, messages) and tools around games (launchers, mod tools, editors), local as well as online.
+- **Other games**: other engines than Ren'Py, added as modules (plugins).
+- **On-screen translation**: reading the text shown by the game (OCR) and translating it in a window on top.
+- **Online games.**
 
 ### For developers
 
@@ -140,6 +162,6 @@ Every source file starts with the GPLv3 license header (see `src/runecast/__init
 ### License
 
 RuneCast is distributed under the **GNU General Public License version 3, or (at your option) any later version** (see [LICENSE](LICENSE)).
-You are responsible for respecting the terms of use of the games you translate.
+You are responsible for respecting the terms of use of the games and software you translate.
 
 Created by HARPUTOGLU David, assisted by AI · Contact: kasparof57@gmail.com

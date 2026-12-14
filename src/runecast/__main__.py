@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo / video game translation
+# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
 # Copyright (C) 2026 HARPUTOGLU David
 # Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
 # Contact : kasparof57@gmail.com
@@ -67,7 +67,10 @@ def build_parser() -> argparse.ArgumentParser:
     """Décrit les options acceptées / Describe the accepted options."""
     parser = argparse.ArgumentParser(
         prog="runecast",
-        description="RuneCast : traduction de jeux vidéo / video game translation",
+        description=(
+            "RuneCast : traduction de jeux vidéo et d'utilitaires"
+            " / video game and utility translation"
+        ),
     )
     # FR : --version affiche la version et les mentions « À propos ».
     # EN : --version prints the version and the "About" mentions.

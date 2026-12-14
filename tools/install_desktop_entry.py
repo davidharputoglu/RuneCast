@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo / video game translation
+# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
 # Copyright (C) 2026 HARPUTOGLU David
 # Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
 # Contact : kasparof57@gmail.com
@@ -84,8 +84,8 @@ def desktop_file_content(python: str) -> str:
         "[Desktop Entry]\n"
         "Type=Application\n"
         f"Name={about.APP_NAME}\n"
-        "Comment=Traduction de jeux vidéo\n"
-        "Comment[en]=Video game translation\n"
+        "Comment=Traduction de jeux vidéo et d'utilitaires\n"
+        "Comment[en]=Video game and utility translation\n"
         f'Exec="{python}" -m runecast\n'
         f"Icon={about.APP_ID}\n"
         "Terminal=false\n"

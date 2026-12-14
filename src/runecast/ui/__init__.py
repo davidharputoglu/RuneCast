@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo / video game translation
+# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
 # Copyright (C) 2026 HARPUTOGLU David
 # Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
 # Contact : kasparof57@gmail.com
