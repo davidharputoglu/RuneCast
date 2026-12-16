@@ -132,6 +132,31 @@ def system_libraries(folder: Path) -> list[str]:
     return sorted(needed - provided)
 
 
+# FR : Dossiers des bibliothèques 64 bits sous Debian et Ubuntu. Les machines
+#      de fabrication ont aussi des copies 32 bits (lib32, i386) : il ne faut
+#      pas les demander.
+# EN : 64-bit library folders on Debian and Ubuntu. Build machines also have
+#      32-bit copies (lib32, i386): they must not be required.
+DEBIAN_64_BIT_FOLDERS = ("/x86_64-linux-gnu/", "/lib64/")
+
+
+def owner_of(dpkg_output: str, library: str) -> str | None:
+    """Paquet 64 bits qui contient « library » / 64-bit package holding "library".
+
+    FR : « dpkg_output » est la réponse de « dpkg -S », une ligne par fichier
+         trouvé : « paquet:architecture: /chemin ».
+    EN : "dpkg_output" is the answer of "dpkg -S", one line per file found:
+         "package:architecture: /path".
+    """
+    for line in dpkg_output.splitlines():
+        package, _, path = line.partition(": ")
+        if path.rsplit("/", 1)[-1] == library and any(
+            folder in path for folder in DEBIAN_64_BIT_FOLDERS
+        ):
+            return package.split(":")[0]
+    return None
+
+
 def debian_packages(libraries: list[str]) -> list[str]:
     """Paquets Debian qui fournissent ces bibliothèques / Debian packages providing them.
 
@@ -146,13 +171,9 @@ def debian_packages(libraries: list[str]) -> list[str]:
         result = subprocess.run(
             ["dpkg", "-S", library], capture_output=True, text=True, check=False
         )
-        owners = [
-            line.split(":")[0]
-            for line in result.stdout.splitlines()
-            if line.rsplit("/", 1)[-1] == library
-        ]
-        if owners:
-            packages.add(owners[0])
+        owner = owner_of(result.stdout, library)
+        if owner:
+            packages.add(owner)
         else:
             missing.append(library)
     if missing:
@@ -228,7 +249,12 @@ def nfpm_config(
         "description": PACKAGE_DESCRIPTION,
         "depends": depends,
         "contents": contents,
-        "rpm": {"summary": PACKAGE_SUMMARY, "group": "Applications/Text"},
+        # FR : compression xz : fichiers plus petits à télécharger, lisibles
+        #      par toutes les distributions prises en charge.
+        # EN : xz compression: smaller files to download, readable by every
+        #      supported distribution.
+        "deb": {"compression": "xz"},
+        "rpm": {"summary": PACKAGE_SUMMARY, "group": "Applications/Text", "compression": "xz"},
     }
 
 

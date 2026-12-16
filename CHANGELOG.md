@@ -23,6 +23,9 @@ Décidée le 18 octobre 2026 / Decided on 18 October 2026:
 - EN: Hidden start-up test `runecast --smoke-test [FILE]`: checks the local translation libraries, internet certificates, keyring, fonts, icons, translations and the window, in a temporary folder.
   FR : Test de démarrage caché `runecast --smoke-test [FICHIER]` : vérifie les bibliothèques de traduction locale, les certificats internet, le trousseau, les polices, les icônes, les traductions et la fenêtre, dans un dossier temporaire.
   TR: Gizli başlatma testi `runecast --smoke-test [DOSYA]`: yerel çeviri kitaplıklarını, internet sertifikalarını, anahtarlığı, yazı tiplerini, simgeleri, çevirileri ve pencereyi geçici bir klasörde denetler.
+- EN: Linux packages: dependencies limited to the 64-bit system libraries (no needless 32-bit packages) and xz compression (about 100 MB instead of 125 MB).
+  FR : Paquets Linux : dépendances limitées aux bibliothèques 64 bits du système (plus de paquets 32 bits inutiles) et compression xz (environ 100 Mo au lieu de 125 Mo).
+  TR: Linux paketleri: bağımlılıklar sistemin 64 bit kitaplıklarıyla sınırlandı (gereksiz 32 bit paket yok) ve xz sıkıştırması (125 MB yerine yaklaşık 100 MB).
 - EN: README in English first, then French, then Turkish.
   FR : README en anglais d'abord, puis en français, puis en turc.
   TR: README önce İngilizce, sonra Fransızca, sonra Türkçe.
