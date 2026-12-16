@@ -40,7 +40,10 @@ EN : This module gathers in one place the mandatory mentions required by the
      here, so they are never written twice and can never disagree.
 """
 
+import json
+
 from runecast import __version__
+from runecast.resources import resource_path
 
 # FR : Nom de l'application, tel qu'il s'affiche partout.
 # EN : Application name, as displayed everywhere.
@@ -49,6 +52,46 @@ APP_NAME = "RuneCast"
 # FR : Version de l'application (reprise de runecast/__init__.py).
 # EN : Application version (taken from runecast/__init__.py).
 APP_VERSION = __version__
+
+# FR : Fichier ajouté seulement dans les versions fabriquées par GitHub
+#      (packaging/runecast.spec) : numéro de fabrication et commit. Il permet
+#      de savoir exactement quelle version de test est installée.
+# EN : File only added to the builds made by GitHub (packaging/runecast.spec):
+#      build number and commit. It tells exactly which test build is installed.
+BUILD_INFO_FILE = "build-info.json"
+
+
+def build_info() -> dict[str, str]:
+    """Informations de fabrication / Build information.
+
+    FR : Dictionnaire vide quand RuneCast est lancé depuis le code source.
+    EN : Empty dictionary when RuneCast runs from the source code.
+    """
+    path = resource_path(BUILD_INFO_FILE)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(key): str(value) for key, value in data.items()} if isinstance(data, dict) else {}
+
+
+def version_label(info: dict[str, str] | None = None) -> str:
+    """Version affichée / Displayed version.
+
+    FR : « 0.1.18 » depuis le code source, « 0.1.18 (dev 12) » pour la 12e
+         version de test fabriquée par GitHub.
+    EN : "0.1.18" from the source code, "0.1.18 (dev 12)" for the 12th test
+         build made by GitHub.
+    """
+    info = build_info() if info is None else info
+    number = info.get("number")
+    if info.get("channel") == "dev" and number:
+        return f"{APP_VERSION} (dev {number})"
+    return APP_VERSION
+
+
+# FR : Version affichée partout dans l'interface. EN : Version shown in the interface.
+APP_VERSION_LABEL = version_label()
 
 # FR : Auteur du projet.
 # EN : Project author.
@@ -60,6 +103,7 @@ AUTHOR = "HARPUTOGLU David"
 #      The other interface languages will be added in step 34.
 CREDIT_LINE_FR = "Créé par HARPUTOGLU David, aidé par l'IA"
 CREDIT_LINE_EN = "Created by HARPUTOGLU David, assisted by AI"
+CREDIT_LINE_TR = "HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu"
 
 # FR : Adresse de contact affichée dans l'application.
 # EN : Contact address displayed in the application.
@@ -103,13 +147,16 @@ def about_text() -> str:
          contact, license and source code address.
     """
     lines = [
-        f"{APP_NAME} {APP_VERSION}",
+        f"{APP_NAME} {APP_VERSION_LABEL}",
         CREDIT_LINE_FR,
         CREDIT_LINE_EN,
         f"Contact : {CONTACT_EMAIL}",
         f"Licence / License : {LICENSE_NAME} ({LICENSE_SPDX})",
         f"Code source / Source code : {REPOSITORY_URL}",
     ]
+    commit = build_info().get("commit")
+    if commit:
+        lines.append(f"Fabrication / Build : {commit}")
     # FR : On assemble les lignes avec un retour à la ligne entre chacune.
     # EN : Lines are joined with a line break between each one.
     return "\n".join(lines)

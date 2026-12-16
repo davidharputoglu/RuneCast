@@ -87,3 +87,34 @@ def test_command_line_version(capsys) -> None:
     assert exit_code == 0
     assert about.CREDIT_LINE_FR in printed
     assert about.CONTACT_EMAIL in printed
+
+
+def test_version_label_of_a_test_build() -> None:
+    """FR : la version de test affiche son numéro de fabrication.
+
+    EN : a test build shows its build number.
+    """
+    assert about.version_label({}) == about.APP_VERSION
+    assert about.version_label({"channel": "local", "number": ""}) == about.APP_VERSION
+    assert (
+        about.version_label({"channel": "dev", "number": "12"}) == f"{about.APP_VERSION} (dev 12)"
+    )
+
+
+def test_build_info_from_the_source_code_is_empty() -> None:
+    """FR : depuis le code source, pas d'informations de fabrication.
+
+    EN : from the source code, no build information.
+    """
+    assert about.build_info() == {}
+    assert about.APP_VERSION_LABEL == about.APP_VERSION
+
+
+def test_build_info_file_is_read(tmp_path, monkeypatch) -> None:
+    """FR : le fichier ajouté par la fabrication est lu. EN : the build file is read."""
+    (tmp_path / about.BUILD_INFO_FILE).write_text(
+        '{"channel": "dev", "number": 7, "commit": "abc1234"}', encoding="utf-8"
+    )
+    monkeypatch.setattr(about, "resource_path", lambda *parts: tmp_path.joinpath(*parts))
+    assert about.build_info() == {"channel": "dev", "number": "7", "commit": "abc1234"}
+    assert "Fabrication / Build : abc1234" in about.about_text()

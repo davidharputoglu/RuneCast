@@ -12,6 +12,21 @@ Décidée le 18 octobre 2026 / Decided on 18 October 2026:
 > **Correction du 18 octobre 2026** : les étapes 5 à 8 avaient été numérotées 0.2.0 à 0.2.3 par erreur (Claude avait changé lui-même le chiffre du milieu). Elles sont renumérotées 0.1.2 à 0.1.5 ci-dessous. Les messages de commit de ces étapes gardent l'ancien numéro.
 > *Correction of 18 October 2026: steps 5 to 8 had been numbered 0.2.0 to 0.2.3 by mistake (Claude had changed the middle number on its own). They are renumbered 0.1.2 to 0.1.5 below. The commit messages of these steps keep the old number.*
 
+## 0.1.18 (test build / version de test / deneme sürümü)
+
+- EN: Test build ("dev"), brought forward at the author's request (16 December 2026). On every push, GitHub builds a Windows installer (`RuneCast-…-Setup.exe`, no administrator rights), a `.deb` (Ubuntu, Mint, Debian, Kali) and a `.rpm` (Fedora), installs each one on clean systems (Windows, Ubuntu 22.04 and 24.04, Debian 13, Fedora 44), starts RuneCast, installs the next build over it, uninstalls it, then publishes the files in Releases as the "dev" pre-release. Updating = installing the new file over the old one; settings are kept. Steps 35 to 42 will finish this work (portable version, AppImage, signatures, update repositories).
+  FR : Version de test (« dev »), avancée à la demande de l'auteur (16 décembre 2026). À chaque envoi, GitHub fabrique un installateur Windows (`RuneCast-…-Setup.exe`, sans droits administrateur), un `.deb` (Ubuntu, Mint, Debian, Kali) et un `.rpm` (Fedora), installe chacun sur des systèmes neufs (Windows, Ubuntu 22.04 et 24.04, Debian 13, Fedora 44), démarre RuneCast, installe la version suivante par-dessus, le désinstalle, puis publie les fichiers dans Releases sous la pré-version « dev ». Mettre à jour = installer le nouveau fichier par-dessus l'ancien ; les réglages sont conservés. Les étapes 35 à 42 termineront ce travail (version portable, AppImage, signatures, dépôts de mise à jour).
+  TR: Yazarın isteği üzerine öne alınan deneme sürümü ("dev") (16 Aralık 2026). Her gönderimde GitHub bir Windows kurulum programı (`RuneCast-…-Setup.exe`, yönetici hakları gerekmez), bir `.deb` (Ubuntu, Mint, Debian, Kali) ve bir `.rpm` (Fedora) üretir, her birini temiz sistemlere kurar (Windows, Ubuntu 22.04 ve 24.04, Debian 13, Fedora 44), RuneCast'i başlatır, bir sonraki sürümü üzerine kurar, kaldırır ve ardından dosyaları Releases bölümünde "dev" ön sürümü olarak yayımlar. Güncellemek = yeni dosyayı eskisinin üzerine kurmak; ayarlar korunur. 35-42. adımlar bu çalışmayı tamamlayacak (taşınabilir sürüm, AppImage, imzalar, güncelleme depoları).
+- EN: The displayed version shows the test build number, for example "0.1.18 (dev 12)", and "runecast --version" gives its commit.
+  FR : La version affichée indique le numéro de la version de test, par exemple « 0.1.18 (dev 12) », et « runecast --version » donne son commit.
+  TR: Görüntülenen sürüm, deneme sürümünün numarasını gösterir, örneğin "0.1.18 (dev 12)"; "runecast --version" ise commit'ini verir.
+- EN: Hidden start-up test `runecast --smoke-test [FILE]`: checks the local translation libraries, internet certificates, keyring, fonts, icons, translations and the window, in a temporary folder.
+  FR : Test de démarrage caché `runecast --smoke-test [FICHIER]` : vérifie les bibliothèques de traduction locale, les certificats internet, le trousseau, les polices, les icônes, les traductions et la fenêtre, dans un dossier temporaire.
+  TR: Gizli başlatma testi `runecast --smoke-test [DOSYA]`: yerel çeviri kitaplıklarını, internet sertifikalarını, anahtarlığı, yazı tiplerini, simgeleri, çevirileri ve pencereyi geçici bir klasörde denetler.
+- EN: README in English first, then French, then Turkish.
+  FR : README en anglais d'abord, puis en français, puis en turc.
+  TR: README önce İngilizce, sonra Fransızca, sonra Türkçe.
+
 ## 0.1.17 (étape 19 / step 19)
 
 - Assistant de premier lancement : il s'ouvre tout seul quand RuneCast démarre sur un profil vierge (aucun fichier de réglages), et reste disponible dans Aide → Assistant de premier lancement…

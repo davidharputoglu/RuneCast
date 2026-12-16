@@ -386,6 +386,10 @@ La dernière colonne renvoie aux sections de ta checklist (document 2).
 
 ### Jalon 7 : paquets Windows (étapes 35 à 37)
 
+> **EN — Brought forward on 16 December 2026 (your request):** a test build ("dev") already exists since version 0.1.18: Windows installer (step 36, basic), `.deb` and `.rpm` (steps 38 and 39, basic), built, installed and tested by GitHub, published in Releases on every push (part of step 42). Steps 35 to 42 stay in the plan to finish it: portable version, AppImage, ARM, signatures, update repositories, built-in update.
+> **FR — Avancé le 16 décembre 2026 (ta demande) :** une version de test (« dev ») existe dès la version 0.1.18 : installateur Windows (étape 36, version de base), `.deb` et `.rpm` (étapes 38 et 39, version de base), fabriqués, installés et testés par GitHub, publiés dans Releases à chaque envoi (une partie de l'étape 42). Les étapes 35 à 42 restent au plan pour la terminer : version portable, AppImage, ARM, signatures, dépôts de mise à jour, mise à jour intégrée.
+> **TR — 16 Aralık 2026'da öne alındı (senin isteğin):** 0.1.18 sürümünden beri bir deneme sürümü ("dev") var: Windows kurulum programı (36. adım, temel sürüm), `.deb` ve `.rpm` (38. ve 39. adımlar, temel sürüm); GitHub tarafından üretilir, kurulur, test edilir ve her gönderimde Releases bölümünde yayımlanır (42. adımın bir parçası). 35-42. adımlar onu tamamlamak için planda kalır: taşınabilir sürüm, AppImage, ARM, imzalar, güncelleme depoları, yerleşik güncelleme.
+
 | N° | Étape | Ce que tu pourras vérifier | Checklist |
 |---|---|---|---|
 | 35 | Exécutable Windows (PyInstaller, format dossier) | Se lance sur un Windows 10 sans Python (machine virtuelle ou Bac à sable Windows) | F |

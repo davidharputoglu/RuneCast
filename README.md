@@ -1,24 +1,108 @@
 <p align="center">
-  <img src="assets/branding/runecast-logo-source.png" alt="Logo RuneCast" width="420">
+  <img src="assets/branding/runecast-logo-source.png" alt="RuneCast logo" width="420">
 </p>
 
 <h1 align="center">RuneCast</h1>
 
 <p align="center">
   <a href="https://github.com/davidharputoglu/RuneCast/actions/workflows/tests.yml"><img src="https://github.com/davidharputoglu/RuneCast/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/davidharputoglu/RuneCast/actions/workflows/dev-build.yml"><img src="https://github.com/davidharputoglu/RuneCast/actions/workflows/dev-build.yml/badge.svg" alt="Test build"></a>
 </p>
 
 <p align="center">
-  <b>Traduction de jeux vidéo et d'utilitaires pour Windows et Linux</b><br>
-  <i>Video game and utility translation for Windows and Linux</i>
+  <b>Video game and utility translation for Windows and Linux</b><br>
+  <i>Traduction de jeux vidéo et d'utilitaires pour Windows et Linux</i><br>
+  <i>Windows ve Linux için video oyunu ve yardımcı program çevirisi</i>
 </p>
 
 <p align="center">
-  Créé par HARPUTOGLU David, aidé par l'IA · Contact : kasparof57@gmail.com<br>
-  Logiciel libre sous licence GPLv3 ou ultérieure
+  Created by HARPUTOGLU David, assisted by AI · Créé par HARPUTOGLU David, aidé par l'IA · HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu<br>
+  Contact: kasparof57@gmail.com · Free software under GPLv3 or later
 </p>
 
-> 🇬🇧 English version below: [English](#english)
+<p align="center">
+  <a href="#-english">🇬🇧 English</a> · <a href="#-français">🇫🇷 Français</a> · <a href="#-türkçe">🇹🇷 Türkçe</a>
+</p>
+
+---
+
+## 🇬🇧 English
+
+### What is RuneCast?
+
+RuneCast is free software that translates video games and utilities, local as well as online, so that everyone can read and understand them in their own language.
+
+Work progresses version by version. The first version (1.0) targets **Ren'Py** games (visual novels). Utilities and other games come next (see "After version 1.0" below).
+
+### Download a test build
+
+👉 **[Test build page (Releases → "dev")](https://github.com/davidharputoglu/RuneCast/releases/tag/dev)**
+
+- **Windows 10 or 11 (64-bit):** `RuneCast-…-Setup.exe`. No administrator rights needed.
+- **Ubuntu, Linux Mint, Debian, Kali:** `runecast-…-amd64.deb`, then `sudo apt install ./runecast-…-amd64.deb`
+- **Fedora:** `runecast-…x86_64.rpm`, then `sudo dnf install ./runecast-…x86_64.rpm`
+
+GitHub builds these files automatically after every change, installs them on clean systems and starts RuneCast before publishing them. To update, install the new file over the old one: your settings are kept. The exact steps are on the test build page.
+
+### Project status
+
+🚧 **Under development.** The test build lets you try the window, settings, themes, languages, translation engines, models and glossaries; translating a game is not available yet. Development follows a 51-step plan (in French). Each step is checked by automatic tests on Windows, Ubuntu and Fedora 44, then tested by hand on Windows 10 and Fedora 44:
+
+- [Development plan](docs/PLAN-V1.md)
+- [Step tracking](docs/SUIVI-ETAPES.md)
+
+### What version 1.0 will do
+
+- Translate Ren'Py games: dialogue, menus, in-game interface, descriptions.
+- **Online** translation (Yandex first, Google, DeepL and others) or **100 % on the PC**, without internet.
+- Per-game glossaries, automatic protection of tags and variables, translation cache.
+- Automatic backup of the original game files and one-click restore.
+- Interface in 15 languages, including 8 Turkic languages and Arabic (right-to-left), with customizable themes.
+- Runs on modest PCs: 8 GB of RAM, no dedicated graphics card.
+
+### After version 1.0
+
+These steps are not planned in detail yet. Their order and content will be decided later.
+
+- **Utilities**: translate ordinary software (menus, buttons, messages) and tools around games (launchers, mod tools, editors), local as well as online.
+- **Other games**: other engines than Ren'Py, added as modules (plugins).
+- **On-screen translation**: reading the text shown by the game (OCR) and translating it in a window on top.
+- **Online games.**
+
+### Folder layout
+
+```
+RuneCast/
+├── .github/workflows/     Automatic tests and test builds (GitHub)
+├── assets/                Logo and icons
+├── docs/                  Development plan, step tracking, specification
+├── packaging/             Recipes for the Windows installer and the Linux packages
+├── src/runecast/          Source code of the application
+├── tests/                 Automatic tests
+├── tools/                 Helper scripts (icons, translations, packages)
+├── translations/          Interface translation files
+├── LICENSE                Official text of the GPLv3 license
+├── pyproject.toml         Python project manifest
+└── README.md              This file
+```
+
+### For developers
+
+You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). uv downloads Python 3.13 by itself.
+
+```bash
+git clone https://github.com/davidharputoglu/RuneCast.git
+cd RuneCast
+uv run pytest            # runs the automatic tests
+uv run runecast          # starts RuneCast
+```
+
+Every source file starts with the GPLv3 license header, and a test makes sure nobody forgets it.
+
+### License
+
+RuneCast is distributed under the **GNU General Public License version 3, or (at your option) any later version** (see [LICENSE](LICENSE)).
+You are responsible for respecting the terms of use of the games and software you translate.
 
 ---
 
@@ -30,9 +114,19 @@ RuneCast est un logiciel libre qui traduit les jeux vidéo et les utilitaires, e
 
 Le travail avance par versions. La première version (1.0) vise les jeux **Ren'Py** (romans visuels). Les utilitaires et les autres jeux viennent ensuite (voir « Et après la version 1.0 » ci-dessous).
 
+### Télécharger une version de test
+
+👉 **[Page de la version de test (Releases → « dev »)](https://github.com/davidharputoglu/RuneCast/releases/tag/dev)**
+
+- **Windows 10 ou 11 (64 bits) :** `RuneCast-…-Setup.exe`. Aucun droit administrateur n'est nécessaire.
+- **Ubuntu, Linux Mint, Debian, Kali :** `runecast-…-amd64.deb`, puis `sudo apt install ./runecast-…-amd64.deb`
+- **Fedora :** `runecast-…x86_64.rpm`, puis `sudo dnf install ./runecast-…x86_64.rpm`
+
+GitHub fabrique ces fichiers automatiquement après chaque changement, les installe sur des systèmes neufs et démarre RuneCast avant de les publier. Pour mettre à jour, installe le nouveau fichier par-dessus l'ancien : tes réglages sont conservés. Les étapes exactes sont sur la page de la version de test.
+
 ### État du projet
 
-🚧 **En cours de développement : rien n'est encore utilisable.** Le développement suit un plan en 51 étapes. Chaque étape est vérifiée par des tests automatiques sur Windows, Ubuntu et Fedora 44, puis testée à la main sur Windows 10 et Fedora 44 :
+🚧 **En cours de développement.** La version de test permet d'essayer la fenêtre, les réglages, les thèmes, les langues, les moteurs de traduction, les modèles et les glossaires ; la traduction d'un jeu n'est pas encore disponible. Le développement suit un plan en 51 étapes. Chaque étape est vérifiée par des tests automatiques sur Windows, Ubuntu et Fedora 44, puis testée à la main sur Windows 10 et Fedora 44 :
 
 - [Plan de développement](docs/PLAN-V1.md)
 - [Suivi des étapes](docs/SUIVI-ETAPES.md)
@@ -59,23 +153,14 @@ Ces étapes ne sont pas encore planifiées en détail. L'ordre et le contenu ser
 
 ```
 RuneCast/
-├── .github/
-│   └── workflows/         Tests automatiques sur GitHub (Windows, Ubuntu, Fedora)
-├── assets/
-│   ├── branding/          Logo de l'application (image d'origine et version carrée)
-│   └── icons/             Icônes Windows (.ico), Linux (PNG) et favicon
-├── docs/
-│   ├── PLAN-V1.md         Plan de développement validé
-│   ├── SUIVI-ETAPES.md    Avancement, étape par étape
-│   └── projet/            Cahier des charges et checklist de vérification
-├── src/
-│   └── runecast/          Code source de l'application
-│       ├── resources/     Fichiers embarqués (icônes, polices, thèmes, traductions compilées)
-│       └── ui/            Interface graphique (fenêtres, thème)
+├── .github/workflows/     Tests automatiques et versions de test (GitHub)
+├── assets/                Logo et icônes
+├── docs/                  Plan de développement, suivi des étapes, cahier des charges
+├── packaging/             Recettes de l'installateur Windows et des paquets Linux
+├── src/runecast/          Code source de l'application
 ├── tests/                 Tests automatiques
-├── tools/                 Outils de développement (icônes, traductions…)
-├── translations/          Traductions de l'interface (fichiers .ts)
-├── CHANGELOG.md           Journal des versions
+├── tools/                 Scripts d'aide (icônes, traductions, paquets)
+├── translations/          Fichiers de traduction de l'interface
 ├── LICENSE                Texte officiel de la licence GPLv3
 ├── pyproject.toml         Fiche d'identité du projet Python
 └── README.md              Ce fichier
@@ -83,23 +168,16 @@ RuneCast/
 
 ### Pour les développeurs
 
-Il faut [Git](https://git-scm.com/) et [uv](https://docs.astral.sh/uv/). Sur Fedora, installer aussi `python3.13`.
+Il faut [Git](https://git-scm.com/) et [uv](https://docs.astral.sh/uv/). uv télécharge lui-même Python 3.13.
 
 ```bash
 git clone https://github.com/davidharputoglu/RuneCast.git
 cd RuneCast
 uv run pytest            # lance les tests automatiques
-uv run runecast          # ouvre RuneCast
-uv run runecast --version
-uv run runecast --paths  # affiche les dossiers de données
-uv run runecast --portable  # mode portable (données dans portable-data/)
+uv run runecast          # démarre RuneCast
 ```
 
-Sous Linux, `uv run python tools/install_desktop_entry.py` ajoute RuneCast au menu des applications, pour que le dock affiche son icône.
-
-Pour mettre à jour les traductions après avoir changé des textes : `uv run python tools/update_translations.py`, puis traduire les nouveaux textes dans `translations/*.ts` (par exemple avec `uv run pyside6-linguist`).
-
-Chaque fichier de code commence par l'en-tête de licence GPLv3 (voir `src/runecast/__init__.py`). Un test vérifie automatiquement que personne ne l'oublie. Les commentaires du code sont rédigés en français et en anglais.
+Chaque fichier de code commence par l'en-tête de licence GPLv3, et un test vérifie automatiquement que personne ne l'oublie.
 
 ### Licence
 
@@ -108,60 +186,80 @@ Vous êtes responsable du respect des conditions d'utilisation des jeux et des l
 
 ---
 
-## English
+## 🇹🇷 Türkçe
 
-### What is RuneCast?
+### RuneCast nedir?
 
-RuneCast is free software that translates video games and utilities, local as well as online, so that everyone can read and understand them in their own language.
+RuneCast, video oyunlarını ve yardımcı programları yerel olarak veya çevrim içi çeviren özgür bir yazılımdır; böylece herkes onları kendi dilinde okuyup anlayabilir.
 
-Work progresses version by version. The first version (1.0) targets **Ren'Py** games (visual novels). Utilities and other games come next (see "After version 1.0" below).
+Çalışma sürüm sürüm ilerler. İlk sürüm (1.0) **Ren'Py** oyunlarını (görsel romanlar) hedefler. Yardımcı programlar ve diğer oyunlar daha sonra gelir (aşağıdaki "1.0 sürümünden sonra" bölümüne bakın).
 
-### Project status
+### Deneme sürümünü indir
 
-🚧 **Under development: nothing is usable yet.** Development follows a 51-step plan (in French). Each step is checked by automatic tests on Windows, Ubuntu and Fedora 44, then tested by hand on Windows 10 and Fedora 44:
+👉 **[Deneme sürümü sayfası (Releases → "dev")](https://github.com/davidharputoglu/RuneCast/releases/tag/dev)**
 
-- [Development plan](docs/PLAN-V1.md)
-- [Step tracking](docs/SUIVI-ETAPES.md)
+- **Windows 10 veya 11 (64 bit):** `RuneCast-…-Setup.exe`. Yönetici hakları gerekmez.
+- **Ubuntu, Linux Mint, Debian, Kali:** `runecast-…-amd64.deb`, ardından `sudo apt install ./runecast-…-amd64.deb`
+- **Fedora:** `runecast-…x86_64.rpm`, ardından `sudo dnf install ./runecast-…x86_64.rpm`
 
-### What version 1.0 will do
+GitHub bu dosyaları her değişiklikten sonra otomatik olarak üretir, temiz sistemlere kurar ve yayımlamadan önce RuneCast'i başlatır. Güncellemek için yeni dosyayı eskisinin üzerine kur: ayarların korunur. Adımların tamamı deneme sürümü sayfasındadır.
 
-- Translate Ren'Py games: dialogue, menus, in-game interface, descriptions.
-- **Online** translation (Yandex first, Google, DeepL and others) or **100 % on the PC**, without internet.
-- Per-game glossaries, automatic protection of tags and variables, translation cache.
-- Automatic backup of the original game files and one-click restore.
-- Interface in 15 languages, including 8 Turkic languages and Arabic (right-to-left), with customizable themes.
-- Runs on modest PCs: 8 GB of RAM, no dedicated graphics card.
+### Projenin durumu
 
-### After version 1.0
+🚧 **Geliştirme aşamasında.** Deneme sürümüyle pencereyi, ayarları, temaları, dilleri, çeviri motorlarını, modelleri ve sözlükleri deneyebilirsin; bir oyunu çevirmek henüz mümkün değildir. Geliştirme 51 adımlık bir plana (Fransızca) göre ilerler. Her adım Windows, Ubuntu ve Fedora 44 üzerinde otomatik testlerle denetlenir, ardından Windows 10 ve Fedora 44 üzerinde elle test edilir:
 
-These steps are not planned in detail yet. Their order and content will be decided later.
+- [Geliştirme planı](docs/PLAN-V1.md)
+- [Adımların takibi](docs/SUIVI-ETAPES.md)
 
-- **Utilities**: translate ordinary software (menus, buttons, messages) and tools around games (launchers, mod tools, editors), local as well as online.
-- **Other games**: other engines than Ren'Py, added as modules (plugins).
-- **On-screen translation**: reading the text shown by the game (OCR) and translating it in a window on top.
-- **Online games.**
+### 1.0 sürümü neler yapacak
 
-### For developers
+- Ren'Py oyunlarının çevirisi: diyaloglar, menüler, oyun arayüzü, açıklamalar.
+- **Çevrim içi** çeviri (önce Yandex, ardından Google, DeepL ve diğerleri) veya internetsiz, **%100 bilgisayarda** çeviri.
+- Oyun başına sözlükler, etiketlerin ve değişkenlerin otomatik korunması, çeviri önbelleği.
+- Oyunun özgün dosyalarının otomatik yedeklenmesi ve tek tıkla geri yükleme.
+- 8 Türk dili ve Arapça (sağdan sola) dahil 15 dilde arayüz, özelleştirilebilir temalar.
+- Mütevazı bilgisayarlarda çalışır: 8 GB RAM, ayrı ekran kartı gerekmez.
 
-You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). On Fedora, also install `python3.13`.
+### 1.0 sürümünden sonra
+
+Bu adımlar henüz ayrıntılı olarak planlanmadı. Sıraları ve içerikleri daha sonra belirlenecek.
+
+- **Yardımcı programlar**: sıradan yazılımların (menüler, düğmeler, iletiler) ve oyun çevresindeki araçların (başlatıcılar, mod araçları, düzenleyiciler) yerel olarak veya çevrim içi çevirisi.
+- **Diğer oyunlar**: modül (eklenti) olarak eklenen, Ren'Py dışındaki oyun motorları.
+- **Ekranda çeviri**: oyunun ekranda gösterdiği metnin okunması (OCR) ve üstte bir pencerede çevrilmesi.
+- **Çevrim içi oyunlar.**
+
+### Klasör düzeni
+
+```
+RuneCast/
+├── .github/workflows/     Otomatik testler ve deneme sürümleri (GitHub)
+├── assets/                Logo ve simgeler
+├── docs/                  Geliştirme planı, adımların takibi, şartname
+├── packaging/             Windows kurulum programı ve Linux paketleri tarifleri
+├── src/runecast/          Uygulamanın kaynak kodu
+├── tests/                 Otomatik testler
+├── tools/                 Yardımcı betikler (simgeler, çeviriler, paketler)
+├── translations/          Arayüz çeviri dosyaları
+├── LICENSE                GPLv3 lisansının resmî metni
+├── pyproject.toml         Python projesinin kimlik kartı
+└── README.md              Bu dosya
+```
+
+### Geliştiriciler için
+
+[Git](https://git-scm.com/) ve [uv](https://docs.astral.sh/uv/) gerekir. uv, Python 3.13'ü kendisi indirir.
 
 ```bash
 git clone https://github.com/davidharputoglu/RuneCast.git
 cd RuneCast
-uv run pytest            # runs the automatic tests
-uv run runecast          # opens RuneCast
-uv run runecast --version
-uv run runecast --paths  # prints the data folders
-uv run runecast --portable  # portable mode (data in portable-data/)
+uv run pytest            # otomatik testleri çalıştırır
+uv run runecast          # RuneCast'i başlatır
 ```
 
-On Linux, `uv run python tools/install_desktop_entry.py` adds RuneCast to the application menu so the dock shows its icon.
+Her kaynak dosyası GPLv3 lisans başlığıyla başlar ve bir test, kimsenin bunu unutmadığını otomatik olarak denetler.
 
-Every source file starts with the GPLv3 license header (see `src/runecast/__init__.py`), and a test makes sure nobody forgets it. Code comments are written in both French and English.
+### Lisans
 
-### License
-
-RuneCast is distributed under the **GNU General Public License version 3, or (at your option) any later version** (see [LICENSE](LICENSE)).
-You are responsible for respecting the terms of use of the games and software you translate.
-
-Created by HARPUTOGLU David, assisted by AI · Contact: kasparof57@gmail.com
+RuneCast, **GNU Genel Kamu Lisansı sürüm 3 veya (tercihinize göre) daha sonraki herhangi bir sürüm** altında dağıtılır (bkz. [LICENSE](LICENSE)).
+Çevirdiğiniz oyunların ve yazılımların kullanım koşullarına uymak sizin sorumluluğunuzdadır.

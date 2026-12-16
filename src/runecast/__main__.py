@@ -106,6 +106,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="mesure la vitesse de la traduction locale / measure local translation speed "
         "(ex. --benchmark en fr)",
     )
+    # FR : --smoke-test [FICHIER] vérifie une version installée (option cachée,
+    #      utilisée par GitHub après chaque installation de test). Le rapport
+    #      peut aussi être écrit dans un fichier : sous Windows, RuneCast.exe
+    #      n'a pas de console pour l'afficher.
+    # EN : --smoke-test [FILE] checks an installed build (hidden option, used by
+    #      GitHub after each test installation). The report can also be written
+    #      to a file: on Windows, RuneCast.exe has no console to show it.
+    parser.add_argument(
+        "--smoke-test", nargs="?", const="", default=None, metavar="FICHIER", help=argparse.SUPPRESS
+    )
     return parser
 
 
@@ -247,6 +257,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.version:
         print(about.about_text())
         return 0
+
+    if args.smoke_test is not None:
+        from runecast.smoke import smoke_test
+
+        return smoke_test(report=args.smoke_test or None)
 
     if args.paths:
         print(paths_text(portable=args.portable))

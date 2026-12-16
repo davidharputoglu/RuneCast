@@ -122,7 +122,7 @@ def log_startup(paths: AppPaths) -> None:
     EN : record the version, the system and the folders in use.
     """
     logger = logging.getLogger(ROOT_LOGGER_NAME)
-    logger.info("Démarrage / Start: %s %s", about.APP_NAME, about.APP_VERSION)
+    logger.info("Démarrage / Start: %s %s", about.APP_NAME, about.APP_VERSION_LABEL)
     logger.info("Système / System: %s, Python %s", platform.platform(), sys.version.split()[0])
     logger.info("Mode : %s", paths.mode)
     for name, folder in paths.folders().items():

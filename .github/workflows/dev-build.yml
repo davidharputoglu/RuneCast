@@ -1,0 +1,389 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# RuneCast — Copyright (C) 2026 HARPUTOGLU David
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
+#
+# EN : Test build ("dev"). On every push to main, GitHub:
+#      1. builds RuneCast-Setup.exe (Windows), the .deb and the .rpm (Linux);
+#      2. installs each file on a clean system (Windows; Ubuntu 22.04 and
+#         24.04; Debian 13; Fedora 44), starts RuneCast (start-up test),
+#         installs the next version over it, then uninstalls it;
+#      3. if everything works, publishes the files in Releases as the "dev"
+#         pre-release, which replaces the previous one.
+# FR : Version de test (« dev »). À chaque envoi sur main, GitHub :
+#      1. fabrique RuneCast-Setup.exe (Windows), le .deb et le .rpm (Linux) ;
+#      2. installe chaque fichier sur un système neuf (Windows ; Ubuntu 22.04
+#         et 24.04 ; Debian 13 ; Fedora 44), démarre RuneCast (test de
+#         démarrage), installe la version suivante par-dessus, puis le
+#         désinstalle ;
+#      3. si tout marche, publie les fichiers dans Releases, sous la
+#         pré-version « dev », qui remplace la précédente.
+# TR : Deneme sürümü ("dev"). main dalına her gönderimde GitHub:
+#      1. RuneCast-Setup.exe (Windows), .deb ve .rpm (Linux) dosyalarını üretir;
+#      2. her dosyayı temiz bir sisteme kurar (Windows; Ubuntu 22.04 ve 24.04;
+#         Debian 13; Fedora 44), RuneCast'i başlatır (başlatma testi), bir
+#         sonraki sürümü üzerine kurar, sonra kaldırır;
+#      3. her şey çalışırsa, dosyaları Releases bölümünde öncekinin yerini
+#         alan "dev" ön sürümü olarak yayımlar.
+
+name: Test build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# EN : a new push cancels the build of the previous one.
+# FR : un nouvel envoi annule la fabrication du précédent.
+# TR : yeni bir gönderim öncekinin üretimini iptal eder.
+concurrency:
+  group: dev-build
+  cancel-in-progress: true
+
+env:
+  NFPM_VERSION: "2.48.0"
+
+jobs:
+  # ------------------------------------------------------------------
+  # EN : 1. Windows: program folder (PyInstaller) then RuneCast-Setup.exe
+  # FR : 1. Windows : dossier du programme (PyInstaller) puis RuneCast-Setup.exe
+  # TR : 1. Windows: program klasörü (PyInstaller), sonra RuneCast-Setup.exe
+  # ------------------------------------------------------------------
+  windows:
+    name: Build (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+
+      - name: Install the build tools
+        run: uv sync --locked --group build
+
+      - name: Version numbers
+        id: version
+        shell: bash
+        run: |
+          version=$(uv run python -c "import runecast; print(runecast.__version__)")
+          echo "label=$version-dev.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "numeric=$version.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Program folder (PyInstaller)
+        env:
+          RUNECAST_BUILD_NUMBER: ${{ github.run_number }}
+          RUNECAST_COMMIT: ${{ github.sha }}
+        run: uv run pyinstaller packaging/runecast.spec --noconfirm
+
+      - name: Start-up test of the folder
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD "smoke-folder.txt"
+          $process = Start-Process -FilePath "dist\RuneCast\RuneCast.exe" -ArgumentList "--smoke-test", "`"$report`"" -PassThru
+          if (-not $process.WaitForExit(180000)) { $process.Kill(); throw "RuneCast did not stop" }
+          Get-Content $report
+          if ($process.ExitCode -ne 0) { throw "start-up test failed" }
+
+      - name: Install Inno Setup if missing
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: RuneCast-Setup.exe (Inno Setup)
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=${{ steps.version.outputs.label }}" "/DAppVersionNumeric=${{ steps.version.outputs.numeric }}" packaging\windows\runecast.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Get-Item dist\packages\RuneCast-Setup.exe | Format-List Name, Length
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-setup
+          path: dist/packages/RuneCast-Setup.exe
+          retention-days: 7
+
+  # ------------------------------------------------------------------
+  # EN : 2. Linux: program folder, then the .deb and the .rpm (nfpm). Built
+  #      on Ubuntu 22.04 (glibc 2.35) so it also runs on older distributions.
+  # FR : 2. Linux : dossier du programme, puis le .deb et le .rpm (nfpm).
+  #      Fabriqué sur Ubuntu 22.04 (glibc 2.35) pour marcher aussi sur les
+  #      distributions un peu anciennes.
+  # TR : 2. Linux: program klasörü, sonra .deb ve .rpm (nfpm). Eski
+  #      dağıtımlarda da çalışması için Ubuntu 22.04 (glibc 2.35) üzerinde üretilir.
+  # ------------------------------------------------------------------
+  linux:
+    name: Build (Linux)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+
+      # EN : the libraries Qt uses: the .deb lists the packages that hold them.
+      # FR : les bibliothèques utilisées par Qt : le .deb cite les paquets qui les contiennent.
+      # TR : Qt'nin kullandığı kitaplıklar: .deb onları içeren paketleri listeler.
+      - name: System libraries and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils xvfb libegl1 libgl1 libxkbcommon0 \
+            libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
+            libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xkb1 libxcb-glx0 libxcb-sync1 libxcb-xfixes0 libxcb-shm0 \
+            libxcb-util1 libx11-xcb1 libfontconfig1 libfreetype6 libdbus-1-3 \
+            libwayland-client0 libwayland-cursor0 libwayland-egl1 libglib2.0-0 \
+            libgssapi-krb5-2 libbrotli1 libzstd1
+
+      - name: Install the build tools
+        run: uv sync --locked --group build
+
+      - name: Program folder (PyInstaller)
+        env:
+          RUNECAST_BUILD_NUMBER: ${{ github.run_number }}
+          RUNECAST_COMMIT: ${{ github.sha }}
+        run: uv run pyinstaller packaging/runecast.spec --noconfirm
+
+      - name: Start-up test of the folder
+        run: xvfb-run -a dist/RuneCast/runecast --smoke-test
+
+      # EN : nfpm, official file, checked against its published fingerprints.
+      # FR : nfpm, fichier officiel, vérifié avec ses empreintes publiées.
+      # TR : nfpm, resmî dosya, yayımlanan parmak izleriyle doğrulanır.
+      - name: Get nfpm
+        run: |
+          mkdir -p "$RUNNER_TEMP/nfpm" && cd "$RUNNER_TEMP/nfpm"
+          base="https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}"
+          file="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          curl -fsSLO "$base/$file"
+          curl -fsSLO "$base/checksums.txt"
+          grep " $file\$" checksums.txt | sha256sum -c -
+          tar -xzf "$file" nfpm
+
+      - name: .deb and .rpm
+        run: |
+          uv run python tools/package_linux.py --nfpm "$RUNNER_TEMP/nfpm/nfpm" \
+            --build-number "${{ github.run_number }}" --output dist/packages
+          # EN : the "next" version, only to test installing over it.
+          # FR : la version « suivante », seulement pour tester l'installation par-dessus.
+          # TR : "sonraki" sürüm, yalnızca üzerine kurmayı denemek için.
+          uv run python tools/package_linux.py --nfpm "$RUNNER_TEMP/nfpm/nfpm" \
+            --build-number "$(( ${{ github.run_number }} + 1 ))" --output dist/next
+          ls -l dist/packages dist/next
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-packages
+          path: dist/packages/
+          retention-days: 7
+
+      - name: Keep the next version (test only)
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-next
+          path: dist/next/
+          retention-days: 1
+
+  # ------------------------------------------------------------------
+  # EN : 3. Windows installation test: install, start, install over it,
+  #      uninstall; your data must survive.
+  # FR : 3. Test d'installation Windows : installer, démarrer, réinstaller
+  #      par-dessus, désinstaller ; les données doivent rester.
+  # TR : 3. Windows kurulum testi: kur, başlat, üzerine yeniden kur, kaldır;
+  #      veriler kalmalıdır.
+  # ------------------------------------------------------------------
+  windows-install:
+    name: Install test (Windows)
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the installer
+        uses: actions/download-artifact@v8
+        with:
+          name: windows-setup
+
+      - name: Install, start, reinstall, uninstall
+        shell: pwsh
+        run: |
+          $setup = Join-Path $PWD "RuneCast-Setup.exe"
+          $folder = Join-Path $env:LOCALAPPDATA "Programs\RuneCast"
+          $app = Join-Path $folder "RuneCast.exe"
+
+          function Install-RuneCast($log) {
+            $p = Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=`"$log`"" -Wait -PassThru
+            if ($p.ExitCode -ne 0 -or -not (Test-Path $app)) { Get-Content $log; throw "installation failed" }
+          }
+          function Test-RuneCast($name) {
+            $report = Join-Path $PWD "$name.txt"
+            $p = Start-Process $app -ArgumentList "--smoke-test", "`"$report`"" -PassThru
+            if (-not $p.WaitForExit(180000)) { $p.Kill(); throw "RuneCast did not stop" }
+            Get-Content $report
+            if ($p.ExitCode -ne 0) { throw "start-up test failed" }
+          }
+
+          Install-RuneCast (Join-Path $PWD "install-1.log")
+          Test-RuneCast "smoke-1"
+
+          # EN : pretend user data, which must survive / FR : fausses données à garder / TR : korunması gereken sahte veriler
+          $data = Join-Path $env:APPDATA "RuneCast"
+          New-Item -ItemType Directory -Force $data | Out-Null
+          Set-Content (Join-Path $data "keep-me.txt") "user data"
+
+          Install-RuneCast (Join-Path $PWD "install-2.log")
+          Test-RuneCast "smoke-2"
+
+          Start-Process (Join-Path $folder "unins000.exe") -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait
+          for ($i = 0; $i -lt 60 -and (Test-Path $app); $i++) { Start-Sleep 1 }
+          if (Test-Path $app) { throw "RuneCast is still installed" }
+          if (-not (Test-Path (Join-Path $data "keep-me.txt"))) { throw "user data was removed" }
+          "OK: installed, started, reinstalled, uninstalled; user data kept"
+
+  # ------------------------------------------------------------------
+  # EN : 4. Linux installation test on clean systems.
+  # FR : 4. Test d'installation Linux sur des systèmes neufs.
+  # TR : 4. Temiz sistemlerde Linux kurulum testi.
+  # ------------------------------------------------------------------
+  linux-install:
+    name: Install test (${{ matrix.image }})
+    needs: linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:22.04
+            kind: deb
+          - image: ubuntu:24.04
+            kind: deb
+          - image: debian:13
+            kind: deb
+          - image: fedora:44
+            kind: rpm
+    steps:
+      - name: Get the code (check script)
+        uses: actions/checkout@v7
+
+      - name: Get the packages
+        uses: actions/download-artifact@v8
+        with:
+          name: linux-packages
+          path: packages
+
+      - name: Get the next version
+        uses: actions/download-artifact@v8
+        with:
+          name: linux-next
+          path: next
+
+      - name: Install (.deb)
+        if: matrix.kind == 'deb'
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y ./packages/runecast.deb
+          DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb || true
+
+      - name: Install (.rpm)
+        if: matrix.kind == 'rpm'
+        run: |
+          dnf install -y ./packages/runecast.rpm
+          dnf install -y xorg-x11-server-Xvfb || true
+
+      - name: Menu entry, icon and command
+        run: |
+          test -f /usr/share/applications/io.github.davidharputoglu.RuneCast.desktop
+          test -f /usr/share/icons/hicolor/256x256/apps/io.github.davidharputoglu.RuneCast.png
+          runecast --version
+
+      - name: Start-up test
+        run: sh packaging/linux/smoke-test.sh smoke-1.txt
+
+      - name: Install the next version over it
+        run: |
+          if [ "${{ matrix.kind }}" = deb ]; then
+            before=$(dpkg-query -W -f='${Version}' runecast)
+            DEBIAN_FRONTEND=noninteractive apt-get install -y ./next/runecast.deb
+            after=$(dpkg-query -W -f='${Version}' runecast)
+          else
+            before=$(rpm -q runecast)
+            dnf install -y ./next/runecast.rpm
+            after=$(rpm -q runecast)
+          fi
+          echo "$before -> $after"
+          test "$before" != "$after"
+          sh packaging/linux/smoke-test.sh smoke-2.txt
+
+      - name: Uninstall
+        run: |
+          if [ "${{ matrix.kind }}" = deb ]; then apt-get remove -y runecast; else dnf remove -y runecast; fi
+          test ! -e /opt/runecast/runecast
+          ! command -v runecast
+
+  # ------------------------------------------------------------------
+  # EN : 5. Publication in Releases ("dev" pre-release), only if every test passed.
+  # FR : 5. Publication dans Releases (pré-version « dev »), seulement si tous les tests passent.
+  # TR : 5. Releases bölümünde yayın ("dev" ön sürümü), yalnızca tüm testler geçerse.
+  # ------------------------------------------------------------------
+  publish:
+    name: Publish (dev)
+    needs: [windows-install, linux-install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Get the files
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
+      - name: Name the files and write the notes
+        id: files
+        run: |
+          version=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('src/runecast/__init__.py').read())[1])")
+          label="$version-dev.${{ github.run_number }}"
+          mkdir release
+          cp artifacts/windows-setup/RuneCast-Setup.exe "release/RuneCast-$label-Setup.exe"
+          cp artifacts/linux-packages/runecast.deb "release/runecast-$label-amd64.deb"
+          cp artifacts/linux-packages/runecast.rpm "release/runecast-$label.x86_64.rpm"
+          (cd release && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          sed -e "s|@LABEL@|$label|g" \
+              -e "s|@SETUP@|RuneCast-$label-Setup.exe|g" \
+              -e "s|@DEB@|runecast-$label-amd64.deb|g" \
+              -e "s|@RPM@|runecast-$label.x86_64.rpm|g" \
+              -e "s|@COMMIT@|${GITHUB_SHA::7}|g" \
+              packaging/dev-release-notes.md > notes.md
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+
+      # EN : the previous "dev" pre-release is replaced by this one.
+      # FR : la pré-version « dev » précédente est remplacée par celle-ci.
+      # TR : önceki "dev" ön sürümü bununla değiştirilir.
+      - name: Publish the "dev" pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete dev --cleanup-tag --yes || true
+          gh release create dev release/* \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Test build / Version de test / Deneme sürümü ${{ steps.files.outputs.label }}" \
+            --notes-file notes.md

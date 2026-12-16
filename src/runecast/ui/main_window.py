@@ -108,7 +108,7 @@ class MainWindow(QMainWindow):
         # EN : available themes: the 4 built-in ones then the custom themes.
         self.themes: dict[str, Theme] = all_themes(paths.config_dir)
         self.setObjectName("mainWindow")
-        self.setWindowTitle(f"{about.APP_NAME} {about.APP_VERSION}")
+        self.setWindowTitle(f"{about.APP_NAME} {about.APP_VERSION_LABEL}")
         self.setWindowIcon(app_icon())
         self.resize(*DEFAULT_SIZE)
         self.setMinimumSize(*MINIMUM_SIZE)
@@ -344,7 +344,9 @@ class MainWindow(QMainWindow):
         # EN : the text is translated separately, then formatted (title).
         title = self.tr("Bienvenue dans RuneCast")
         self.welcome_title.setText(f"<h1>{escape(title)}</h1>")
-        self.welcome_version.setText(self.tr("Version {version}").format(version=about.APP_VERSION))
+        self.welcome_version.setText(
+            self.tr("Version {version}").format(version=about.APP_VERSION_LABEL)
+        )
         self.welcome_message.setText(
             self.tr(
                 "La fenêtre principale est prête. L'ouverture des jeux et "

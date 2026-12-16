@@ -92,6 +92,17 @@ dev = [
     "pytest-qt>=4.4",
     "ruff>=0.8",
 ]
+# FR : Fabrication des fichiers à installer (.exe, .deb, .rpm). PyInstaller
+#      (GPL avec exception, sans effet sur RuneCast) rassemble Python, RuneCast
+#      et ses bibliothèques dans un dossier qui marche sans rien installer.
+#      Utilisé seulement par GitHub : « uv sync --group build ».
+# EN : Building the files to install (.exe, .deb, .rpm). PyInstaller (GPL with
+#      an exception, no effect on RuneCast) gathers Python, RuneCast and its
+#      libraries into a folder that works without installing anything.
+#      Only used by GitHub: "uv sync --group build".
+build = [
+    "pyinstaller>=6.11",
+]
 
 [tool.hatch.version]
 path = "src/runecast/__init__.py"

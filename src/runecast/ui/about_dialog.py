@@ -86,7 +86,7 @@ class AboutDialog(QDialog):
         #      make translating the interface easier (step 7).
         texts = [
             f"<h2>{escape(about.APP_NAME)}</h2>",
-            escape(self.tr("Version {version}").format(version=about.APP_VERSION)),
+            escape(self.tr("Version {version}").format(version=about.APP_VERSION_LABEL)),
             f"<b>{escape(about.CREDIT_LINE_FR)}</b>",
             f"<i>{escape(about.CREDIT_LINE_EN)}</i>",
             escape(self.tr("Contact :"))

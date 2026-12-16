@@ -74,11 +74,15 @@ ICON_THEME_DIR = DATA_HOME / "icons" / "hicolor"
 ICON_SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 
-def desktop_file_content(python: str) -> str:
+def desktop_file_content(command: str) -> str:
     """Contenu du fichier .desktop / Content of the .desktop file.
 
-    FR : « Exec » lance RuneCast avec le Python du projet (dossier .venv).
-    EN : "Exec" starts RuneCast with the project's Python (.venv folder).
+    FR : « command » est la commande qui lance RuneCast : le Python du projet
+         (dossier .venv) pendant le développement, « runecast » dans les
+         paquets .deb et .rpm (tools/package_linux.py).
+    EN : "command" is the command that starts RuneCast: the project's Python
+         (.venv folder) during development, "runecast" in the .deb and .rpm
+         packages (tools/package_linux.py).
     """
     return (
         "[Desktop Entry]\n"
@@ -86,7 +90,7 @@ def desktop_file_content(python: str) -> str:
         f"Name={about.APP_NAME}\n"
         "Comment=Traduction de jeux vidéo et d'utilitaires\n"
         "Comment[en]=Video game and utility translation\n"
-        f'Exec="{python}" -m runecast\n'
+        f"Exec={command}\n"
         f"Icon={about.APP_ID}\n"
         "Terminal=false\n"
         "Categories=Utility;\n"
@@ -115,7 +119,9 @@ def refresh_caches() -> None:
 def install() -> None:
     """Installe le fichier .desktop et les icônes / Install .desktop and icons."""
     DESKTOP_FILE.parent.mkdir(parents=True, exist_ok=True)
-    DESKTOP_FILE.write_text(desktop_file_content(sys.executable), encoding="utf-8")
+    DESKTOP_FILE.write_text(
+        desktop_file_content(f'"{sys.executable}" -m runecast'), encoding="utf-8"
+    )
     print(f"  OK  {DESKTOP_FILE}")
     for size in ICON_SIZES:
         target = icon_destination(size)
