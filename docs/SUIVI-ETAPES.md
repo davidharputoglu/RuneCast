@@ -28,7 +28,7 @@ Depuis le 31 octobre 2026, à ta demande, j'enchaîne les étapes sans attendre 
 | 18 | Glossaires par jeu : tableau modifiable, import/export CSV, application forcée, rapport de contrôle ; menu Outils | 0.1.15 | ✅ | ⏳ | ⏳ | `eb0ebcb` |
 | Correctif | Yandex gratuit : nouvelle méthode (service de traduction du navigateur Yandex), le widget gardé en second | 0.1.16 | ✅ | ⏳ | ⏳ | `b5584c7` |
 | 19 | Assistant de premier lancement : langue, thème, mode en ligne ou local, modèle conseillé, résumé | 0.1.17 | ✅ | ⏳ | ⏳ | `732b5cf` |
-| Avancé | Version de test « dev » : installateur Windows, .deb et .rpm fabriqués, installés et testés par GitHub, publiés dans Releases (avance une partie des étapes 35 à 42) | 0.1.18 | 🔄 | ⏳ | ⏳ | — |
+| Avancé | Version de test « dev » : installateur Windows, .deb et .rpm fabriqués, installés et testés par GitHub, publiés dans Releases (avance une partie des étapes 35 à 42) | 0.1.18 | ✅ | ⏳ | ⏳ | `b36a7cf`, `397a733` |
 
 Numéros de version : les deux premiers chiffres (« 0.1 ») sont décidés par David ; le dernier augmente à chaque étape validée ou correctif. Les étapes 5 à 8 avaient été numérotées 0.2.x par erreur et ont été corrigées (voir CHANGELOG.md).
 

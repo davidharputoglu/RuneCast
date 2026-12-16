@@ -31,6 +31,13 @@ name: Test build
 on:
   push:
     branches: [main]
+    # EN : no new build when only the documents change (docs/, README, CHANGELOG).
+    # FR : pas de nouvelle version quand seuls les documents changent (docs/, README, CHANGELOG).
+    # TR : yalnızca belgeler değiştiğinde yeni sürüm üretilmez (docs/, README, CHANGELOG).
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!*.md"
   workflow_dispatch:
 
 permissions:
