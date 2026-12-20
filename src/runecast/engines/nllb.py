@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,40 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Modèle étendu NLLB-200 (local, optionnel) / NLLB-200 extended model (local, optional).
+"""NLLB-200 extended model (local, optional) / Modèle étendu NLLB-200 (local, optionnel) /
+NLLB-200 genişletilmiş model (yerel, isteğe bağlı).
+
+EN : NLLB-200 ("No Language Left Behind", by Meta) translates directly
+     between 200 languages, including Kazakh, Uzbek, Turkmen, Tatar and
+     Uyghur, which Argos models do not cover. RuneCast uses the "distilled
+     600M" version converted for CTranslate2 in int8 (about 630 MB on disk,
+     1 to 1.5 GB of memory while translating). CC-BY-NC 4.0 license:
+     NON-COMMERCIAL use only; Meta presents it as a research model. It is
+     therefore downloaded only after the user explicitly accepts this
+     license. Files come from one precise version ("revision") of a Hugging
+     Face repository, and each file is checked by its SHA-256 fingerprint.
 
 FR : NLLB-200 (« No Language Left Behind », de Meta) traduit directement
      entre 200 langues, dont le kazakh, l'ouzbek, le turkmène, le tatar et
@@ -39,17 +63,17 @@ FR : NLLB-200 (« No Language Left Behind », de Meta) traduit directement
      Les fichiers viennent d'une version précise (« révision ») d'un dépôt
      Hugging Face, et chaque fichier est vérifié par son empreinte SHA-256.
 
-EN : NLLB-200 ("No Language Left Behind", by Meta) translates directly
-     between 200 languages, including Kazakh, Uzbek, Turkmen, Tatar and
-     Uyghur, which Argos models do not cover. RuneCast uses the "distilled
-     600M" version converted for CTranslate2 in int8 (about 630 MB on disk,
-     1 to 1.5 GB of memory while translating). CC-BY-NC 4.0 license:
-     NON-COMMERCIAL use only; Meta presents it as a research model. It is
-     therefore downloaded only after the user explicitly accepts this
-     license. Files come from one precise version ("revision") of a Hugging
-     Face repository, and each file is checked by its SHA-256 fingerprint.
+TR : NLLB-200 ("No Language Left Behind", Meta tarafından), Argos modellerinin kapsamadığı
+     Kazakça, Özbekçe, Türkmence, Tatarca ve Uygurca dahil 200 dil arasında doğrudan çeviri
+     yapar. RuneCast, CTranslate2 için int8 olarak dönüştürülmüş "distilled 600M" sürümünü
+     kullanır (diskte yaklaşık 630 MB, çeviri sırasında 1 ile 1,5 GB bellek). CC-BY-NC 4.0
+     lisansı: yalnızca TİCARİ OLMAYAN kullanım; Meta onu bir araştırma modeli olarak sunar. Bu
+     nedenle yalnızca kullanıcı bu lisansı açıkça kabul ettikten sonra indirilir. Dosyalar bir
+     Hugging Face deposunun belirli bir sürümünden ("revision") gelir ve her dosya SHA-256
+     parmak iziyle denetlenir.
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import json
@@ -76,16 +100,19 @@ from runecast.resources import resource_path
 
 logger = logging.getLogger(__name__)
 
-# FR : Fichiers indispensables du modèle. EN : Required model files.
+# EN : Required model files.
+# FR : Fichiers indispensables du modèle.
+# TR : Gerekli model dosyaları.
 MODEL_FILE = "model.bin"
 TOKENIZER_FILE = "sentencepiece.bpe.model"
 INSTALL_FILE = "runecast-install.json"
 FOLDER_NAME = "nllb-200-distilled-600M"
 
-# FR : Codes NLLB (FLORES-200) des langues proposées. Les 15 langues de
-#      l'interface y sont, plus les langues de jeux les plus courantes.
 # EN : NLLB (FLORES-200) codes of the offered languages: the 15 interface
 #      languages, plus the most common game languages.
+# FR : Codes NLLB (FLORES-200) des langues proposées. Les 15 langues de
+#      l'interface y sont, plus les langues de jeux les plus courantes.
+# TR : Sunulan dillerin NLLB (FLORES-200) kodları: 15 arayüz dili ve oyunlarda en yaygın diller.
 NLLB_CODES = {
     "en": "eng_Latn",
     "fr": "fra_Latn",
@@ -131,7 +158,7 @@ NLLB_CODES = {
 
 @dataclass(frozen=True)
 class NllbFile:
-    """Un fichier du modèle / One model file."""
+    """One model file / Un fichier du modèle / Bir model dosyası."""
 
     name: str
     size: int | None
@@ -140,7 +167,7 @@ class NllbFile:
 
 @dataclass(frozen=True)
 class NllbCatalog:
-    """Où trouver le modèle / Where to find the model."""
+    """Where to find the model / Où trouver le modèle / Model nerede bulunur."""
 
     name: str
     license: str
@@ -151,7 +178,10 @@ class NllbCatalog:
     files: tuple[NllbFile, ...]
 
     def url(self, file: NllbFile) -> str:
-        """FR : adresse figée d'un fichier (révision précise). EN : pinned file address."""
+        """EN : pinned file address.
+        FR : adresse figée d'un fichier (révision précise).
+        TR : sabitlenmiş dosya adresi.
+        """
         return f"{self.repository}/resolve/{self.revision}/{file.name}"
 
     @property
@@ -160,7 +190,10 @@ class NllbCatalog:
 
 
 def load_nllb_catalog(path: Path | None = None) -> NllbCatalog:
-    """FR : lit la fiche du modèle NLLB. EN : read the NLLB model sheet."""
+    """EN : read the NLLB model sheet.
+    FR : lit la fiche du modèle NLLB.
+    TR : NLLB model kartını oku.
+    """
     data = json.loads(
         (path or resource_path("models", "nllb-catalog.json")).read_text(encoding="utf-8")
     )
@@ -176,12 +209,12 @@ def load_nllb_catalog(path: Path | None = None) -> NllbCatalog:
 
 
 def nllb_folder(data_dir: Path) -> Path:
-    """FR : dossier du modèle NLLB. EN : NLLB model folder."""
+    """EN : NLLB model folder. FR : dossier du modèle NLLB. TR : NLLB model klasörü."""
     return data_dir / "models" / FOLDER_NAME
 
 
 class NllbStore:
-    """Installation du modèle NLLB / NLLB model installation."""
+    """NLLB model installation / Installation du modèle NLLB / NLLB modelinin kurulumu."""
 
     def __init__(self, folder: Path, download_folder: Path, catalog: NllbCatalog | None = None):
         self.folder = folder
@@ -189,13 +222,19 @@ class NllbStore:
         self.catalog = catalog or load_nllb_catalog()
 
     def installed(self) -> bool:
-        """FR : le modèle est-il installé et complet ? EN : is the model installed and complete?"""
+        """EN : is the model installed and complete?
+        FR : le modèle est-il installé et complet ?
+        TR : model kurulu ve eksiksiz mi?
+        """
         return (self.folder / INSTALL_FILE).is_file() and all(
             (self.folder / file.name).is_file() for file in self.catalog.files
         )
 
     def size(self) -> int:
-        """FR : place occupée sur le disque. EN : space used on disk."""
+        """EN : space used on disk.
+        FR : place occupée sur le disque.
+        TR : diskte kullanılan alan.
+        """
         if not self.folder.is_dir():
             return 0
         return sum(item.stat().st_size for item in self.folder.iterdir() if item.is_file())
@@ -206,12 +245,14 @@ class NllbStore:
         should_cancel: Callable[[], bool] | None = None,
         client=None,
     ) -> None:
-        """Télécharge et installe le modèle / Download and install the model.
+        """Download and install the model / Télécharge et installe le modèle / Modeli indir ve kur.
 
-        FR : Chaque fichier est téléchargé (avec reprise) et vérifié. Le modèle
-             n'est mis en place que lorsque tous les fichiers sont bons.
         EN : Each file is downloaded (with resume) and checked. The model is
              put in place only when all files are good.
+        FR : Chaque fichier est téléchargé (avec reprise) et vérifié. Le modèle
+             n'est mis en place que lorsque tous les fichiers sont bons.
+        TR : Her dosya indirilir (kaldığı yerden devam ederek) ve denetlenir. Model ancak tüm
+             dosyalar sağlamsa yerine konur.
         """
         store = ModelStore(self.folder.parent, self.download_folder / FOLDER_NAME)
         total = self.catalog.total_size
@@ -261,13 +302,16 @@ class NllbStore:
         logger.info("Modèle NLLB-200 installé / NLLB-200 model installed")
 
     def remove(self) -> None:
-        """FR : supprime le modèle. EN : delete the model."""
+        """EN : delete the model. FR : supprime le modèle. TR : modeli sil."""
         if self.folder.exists():
             shutil.rmtree(self.folder)
             logger.info("Modèle NLLB-200 supprimé / NLLB-200 model deleted")
 
     def verify(self) -> bool:
-        """FR : revérifie les empreintes des fichiers installés. EN : re-check fingerprints."""
+        """EN : re-check fingerprints.
+        FR : revérifie les empreintes des fichiers installés.
+        TR : parmak izlerini yeniden denetle.
+        """
         for file in self.catalog.files:
             path = self.folder / file.name
             if not path.is_file() or (file.sha256 and file_sha256(path) != file.sha256):
@@ -276,7 +320,7 @@ class NllbStore:
 
 
 class NllbEngine(Engine):
-    """Moteur NLLB-200 local / Local NLLB-200 engine."""
+    """Local NLLB-200 engine / Moteur NLLB-200 local / Yerel NLLB-200 motoru."""
 
     engine_id = "nllb"
     online = False
@@ -338,7 +382,10 @@ class NllbEngine(Engine):
         ]
 
     def _load(self) -> tuple[Any, Any]:
-        """FR : charge le modèle à la première traduction. EN : load the model on first use."""
+        """EN : load the model on first use.
+        FR : charge le modèle à la première traduction.
+        TR : ilk kullanımda modeli yükle.
+        """
         if self._model is None:
             import ctranslate2
             import sentencepiece
@@ -361,12 +408,18 @@ class NllbEngine(Engine):
         return self._model
 
     def unload(self) -> None:
-        """FR : libère la mémoire (environ 1 Go). EN : free the memory (about 1 GB)."""
+        """EN : free the memory (about 1 GB).
+        FR : libère la mémoire (environ 1 Go).
+        TR : belleği serbest bırak (yaklaşık 1 GB).
+        """
         with self._lock:
             self._model = None
 
     def configure(self, threads: int | None, beam_size: int) -> None:
-        """FR : change les réglages de performance. EN : change performance settings."""
+        """EN : change performance settings.
+        FR : change les réglages de performance.
+        TR : performans ayarlarını değiştir.
+        """
         new_threads = threads or default_threads()
         if (new_threads, beam_size) != (self.threads, self.beam_size):
             self.unload()
@@ -374,9 +427,11 @@ class NllbEngine(Engine):
 
 
 def with_known_sizes(catalog: NllbCatalog, results: dict[str, dict]) -> NllbCatalog:
-    """FR : fiche complétée avec les tailles et empreintes mesurées.
+    """EN : sheet completed with the measured sizes and fingerprints.
 
-    EN : sheet completed with the measured sizes and fingerprints.
+    FR : fiche complétée avec les tailles et empreintes mesurées.
+
+    TR : ölçülen boyutlar ve parmak izleriyle tamamlanmış kart.
     """
     files = tuple(
         replace(file, size=results[file.name]["size"], sha256=results[file.name]["sha256"])

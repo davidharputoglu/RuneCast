@@ -1,14 +1,23 @@
 # ============================================================
-# RuneCast : fichiers et dossiers que Git doit IGNORER.
-# Tout ce qui est listé ici n'est jamais envoyé sur GitHub.
+# EN : RuneCast: files and folders Git must IGNORE.
+#      Nothing listed here is ever sent to GitHub.
+# FR : RuneCast : fichiers et dossiers que Git doit IGNORER.
+#      Tout ce qui est listé ici n'est jamais envoyé sur GitHub.
+# TR : RuneCast: Git'in YOK SAYMASI gereken dosya ve klasörler.
+#      Burada listelenen hiçbir şey GitHub'a gönderilmez.
 # ============================================================
 
-# --- Copies de jeux pour les tests --------------------------
-# Les jeux appartiennent à leurs auteurs (droits d'auteur) et
-# pèsent souvent plusieurs Go : on ne les publie jamais.
+# --- EN : Game copies for testing / FR : Copies de jeux pour les tests / TR : Test için oyun kopyaları
+# EN : Games belong to their authors (copyright) and often weigh
+#      several GB: they are never published.
+# FR : Les jeux appartiennent à leurs auteurs (droits d'auteur) et
+#      pèsent souvent plusieurs Go : on ne les publie jamais.
+# TR : Oyunlar yazarlarına aittir (telif hakkı) ve çoğu zaman
+#      birkaç GB tutar: asla yayımlanmazlar.
 /jeux-test/
 
-# --- Python : fichiers générés automatiquement --------------
+# --- EN : Python: automatically generated files / FR : Python : fichiers générés
+#     automatiquement / TR : Python: otomatik üretilen dosyalar
 __pycache__/
 *.py[cod]
 .venv/
@@ -19,14 +28,17 @@ __pycache__/
 .coverage
 htmlcov/
 
-# --- Données du mode portable pendant les tests (--portable) -
+# --- EN : Portable mode data during tests (--portable) / FR : Données du mode portable
+#     pendant les tests (--portable) / TR : Testler sırasında taşınabilir mod verileri
 /portable-data/
 
-# --- Fabrication des exécutables et des paquets -------------
+# --- EN : Building executables and packages / FR : Fabrication des exécutables et des
+#     paquets / TR : Çalıştırılabilir dosyaların ve paketlerin üretimi
 /build/
 /dist/
 
-# --- Éditeurs de code et fichiers système -------------------
+# --- EN : Code editors and system files / FR : Éditeurs de code et fichiers système /
+#     TR : Kod düzenleyicileri ve sistem dosyaları
 .vscode/
 .idea/
 Thumbs.db
@@ -35,7 +47,9 @@ desktop.ini
 *~
 *.swp
 
-# --- Secrets : ne jamais publier de clés ou de mots de passe -
+# --- EN : Secrets: never publish keys or passwords / FR : Secrets : ne jamais publier
+#     de clés ou de mots de passe / TR : Gizli bilgiler: anahtarları veya parolaları asla
+#     yayımlama
 .env
 *.key
 *.pem

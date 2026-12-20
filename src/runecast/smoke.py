@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,21 +17,48 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Test de démarrage d'une version installée / Start-up test of an installed build.
+"""Start-up test of an installed build / Test de démarrage d'une version installée /
+Kurulu bir sürümün başlatma testi.
 
-FR : « runecast --smoke-test » vérifie qu'une version fabriquée (.exe, .deb,
-     .rpm) contient bien tout ce qu'il faut : bibliothèques de traduction
-     locale, trousseau, certificats pour internet, polices, icônes,
-     traductions, et qu'elle ouvre sa fenêtre. GitHub le lance après avoir
-     installé chaque fichier ; tu peux aussi le lancer toi-même. Il travaille
-     dans un dossier temporaire : tes réglages ne sont jamais touchés.
 EN : "runecast --smoke-test" checks that a built version (.exe, .deb, .rpm)
      contains everything it needs: local translation libraries, keyring,
      internet certificates, fonts, icons, translations, and that it opens its
      window. GitHub runs it after installing each file; you can run it
      yourself too. It works in a temporary folder: your settings are never
      touched.
+FR : « runecast --smoke-test » vérifie qu'une version fabriquée (.exe, .deb,
+     .rpm) contient bien tout ce qu'il faut : bibliothèques de traduction
+     locale, trousseau, certificats pour internet, polices, icônes,
+     traductions, et qu'elle ouvre sa fenêtre. GitHub le lance après avoir
+     installé chaque fichier ; tu peux aussi le lancer toi-même. Il travaille
+     dans un dossier temporaire : tes réglages ne sont jamais touchés.
+TR : "runecast --smoke-test", üretilmiş bir sürümün (.exe, .deb, .rpm) ihtiyaç duyduğu her şeyi
+     içerdiğini denetler: yerel çeviri kitaplıkları, anahtarlık, internet sertifikaları, yazı
+     tipleri, simgeler, çeviriler; ayrıca penceresini açtığını da denetler. GitHub onu her
+     dosyayı kurduktan sonra çalıştırır; sen de kendin çalıştırabilirsin. Geçici bir klasörde
+     çalışır: ayarlarına asla dokunulmaz.
 """
 
 import sys
@@ -47,13 +66,17 @@ import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
-# FR : Une vérification renvoie un court texte (le détail) ou lève une erreur.
 # EN : A check returns a short text (the detail) or raises an error.
+# FR : Une vérification renvoie un court texte (le détail) ou lève une erreur.
+# TR : Bir denetim kısa bir metin (ayrıntı) döndürür veya bir hata yükseltir.
 Check = Callable[[], str]
 
 
 def _check_local_translation() -> str:
-    """FR : CTranslate2 et SentencePiece se chargent. EN : both libraries load."""
+    """EN : both libraries load.
+    FR : CTranslate2 et SentencePiece se chargent.
+    TR : iki kitaplık da yükleniyor.
+    """
     import ctranslate2
     import sentencepiece
 
@@ -65,7 +88,10 @@ def _check_local_translation() -> str:
 
 
 def _check_internet_certificates() -> str:
-    """FR : les certificats (connexions sécurisées) sont livrés. EN : certificates ship."""
+    """EN : certificates ship.
+    FR : les certificats (connexions sécurisées) sont livrés.
+    TR : sertifikalar paketle birlikte geliyor.
+    """
     import ssl
 
     import certifi
@@ -80,12 +106,16 @@ def _check_internet_certificates() -> str:
 
 
 def _check_keyring() -> str:
-    """FR : le module du trousseau se charge. EN : the keyring module loads.
+    """EN : the keyring module loads.
+    FR : le module du trousseau se charge.
+    TR : anahtarlık modülü yükleniyor.
 
-    FR : Sur une machine sans trousseau (serveur de test), RuneCast utilise
-         son fichier de repli : ce n'est pas une erreur.
     EN : On a machine without a keyring (test server), RuneCast uses its
          fallback file: this is not an error.
+    FR : Sur une machine sans trousseau (serveur de test), RuneCast utilise
+         son fichier de repli : ce n'est pas une erreur.
+    TR : Anahtarlığı olmayan bir makinede (test sunucusu) RuneCast yedek dosyasını kullanır: bu
+         bir hata değildir.
     """
     import keyring
 
@@ -93,7 +123,10 @@ def _check_keyring() -> str:
 
 
 def _check_resources() -> str:
-    """FR : icônes, polices, thèmes, catalogues, traductions. EN : bundled resources."""
+    """EN : bundled resources.
+    FR : icônes, polices, thèmes, catalogues, traductions.
+    TR : paketle gelen kaynaklar.
+    """
     from runecast.resources import resource_path
 
     needed = [
@@ -112,13 +145,17 @@ def _check_resources() -> str:
 
 
 def _check_window() -> str:
-    """FR : la fenêtre s'ouvre, en anglais et en arabe. EN : the window opens.
+    """EN : the window opens.
+    FR : la fenêtre s'ouvre, en anglais et en arabe.
+    TR : pencere açılıyor.
 
+    EN : Qt's own translations are checked too: they come from another folder
+         than the RuneCast ones.
     FR : Les traductions de Qt lui-même (« Cancel » → « Annuler ») sont
          vérifiées aussi : elles viennent d'un autre dossier que celles de
          RuneCast.
-    EN : Qt's own translations are checked too: they come from another folder
-         than the RuneCast ones.
+    TR : Qt'nin kendi çevirileri de denetlenir: RuneCast'inkilerden farklı bir klasörden
+         gelirler.
     """
     from PySide6.QtCore import QCoreApplication, QLibraryInfo
     from PySide6.QtWidgets import QApplication
@@ -165,14 +202,17 @@ CHECKS: list[tuple[str, Check]] = [
 
 
 def smoke_test(checks: list[tuple[str, Check]] | None = None, report: str | None = None) -> int:
-    """Lance toutes les vérifications / Run every check.
+    """Run every check / Lance toutes les vérifications / Tüm denetimleri çalıştır.
 
-    FR : Affiche une ligne par vérification et renvoie 0 si tout va bien,
-         1 sinon (pour que GitHub signale l'échec). Avec « report », le même
-         texte est aussi écrit dans ce fichier.
     EN : Prints one line per check and returns 0 when all is well, 1
          otherwise (so that GitHub reports the failure). With "report", the
          same text is also written to that file.
+    FR : Affiche une ligne par vérification et renvoie 0 si tout va bien,
+         1 sinon (pour que GitHub signale l'échec). Avec « report », le même
+         texte est aussi écrit dans ce fichier.
+    TR : Her denetim için bir satır yazdırır; her şey yolundaysa 0, aksi halde 1 döndürür
+         (GitHub başarısızlığı bildirsin diye). "report" verilirse aynı metin o dosyaya da
+         yazılır.
     """
     from runecast import about
 
@@ -191,7 +231,9 @@ def smoke_test(checks: list[tuple[str, Check]] | None = None, report: str | None
     for label, check in checks if checks is not None else CHECKS:
         try:
             detail = check()
-        # FR : on rapporte toute erreur, quelle qu'elle soit. EN : report any error.
+        # EN : report any error.
+        # FR : on rapporte toute erreur, quelle qu'elle soit.
+        # TR : her türlü hatayı bildir.
         except Exception as error:
             failures += 1
             say(f"  ÉCHEC / FAILED  {label} : {type(error).__name__}: {error}")

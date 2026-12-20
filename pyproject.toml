@@ -1,29 +1,36 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# RuneCast — Copyright (C) 2026 HARPUTOGLU David (aidé par l'IA / assisted by AI)
+# RuneCast — Copyright (C) 2026 HARPUTOGLU David
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 #
-# FR : Fiche d'identité du projet Python : nom, version, licence, dépendances
-#      et réglages des outils (tests, contrôle du code). uv lit ce fichier.
 # EN : Python project manifest: name, version, license, dependencies and tool
 #      settings (tests, code checks). uv reads this file.
+# FR : Fiche d'identité du projet Python : nom, version, licence, dépendances
+#      et réglages des outils (tests, contrôle du code). uv lit ce fichier.
+# TR : Python projesinin kimlik kartı: ad, sürüm, lisans, bağımlılıklar ve
+#      araç ayarları (testler, kod denetimi). uv bu dosyayı okur.
 
-# FR : Outil utilisé pour « fabriquer » le paquet Python RuneCast.
 # EN : Tool used to "build" the RuneCast Python package.
+# FR : Outil utilisé pour « fabriquer » le paquet Python RuneCast.
+# TR : RuneCast Python paketini "üretmek" için kullanılan araç.
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "runecast"
-# FR : La version est lue dans src/runecast/__init__.py (un seul endroit).
 # EN : The version is read from src/runecast/__init__.py (one single place).
+# FR : La version est lue dans src/runecast/__init__.py (un seul endroit).
+# TR : Sürüm src/runecast/__init__.py dosyasından okunur (tek bir yer).
 dynamic = ["version"]
-description = "Traduction de jeux vidéo et d'utilitaires (jeux Ren'Py d'abord) pour Windows et Linux / Video game and utility translation (Ren'Py games first) for Windows and Linux"
+description = "Video game and utility translation (Ren'Py games first) for Windows and Linux / Traduction de jeux vidéo et d'utilitaires (jeux Ren'Py d'abord) pour Windows et Linux / Windows ve Linux için video oyunu ve yardımcı program çevirisi (önce Ren'Py oyunları)"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "HARPUTOGLU David", email = "kasparof57@gmail.com" }]
-# FR : RuneCast est développé et testé avec Python 3.13.
 # EN : RuneCast is developed and tested with Python 3.13.
+# FR : RuneCast est développé et testé avec Python 3.13.
+# TR : RuneCast Python 3.13 ile geliştirilir ve test edilir.
 requires-python = ">=3.13"
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
@@ -37,17 +44,6 @@ classifiers = [
     "Topic :: Games/Entertainment",
     "Topic :: Software Development :: Localization",
 ]
-# FR : Bibliothèques livrées avec RuneCast. Elles arrivent étape par étape :
-#        - PySide6-Essentials (Qt 6, LGPLv3) dessine l'interface (étape 4) ;
-#        - platformdirs (MIT) trouve les bons dossiers de données (étape 6) ;
-#        - ctranslate2 (MIT) fait tourner les modèles de traduction locaux sur
-#          le processeur ; il apporte numpy (BSD) et PyYAML (MIT) (étape 13) ;
-#        - sentencepiece (Apache 2.0) découpe le texte pour ces modèles (étape 13) ;
-#        - httpx (BSD) télécharge les modèles (étape 13) et parle aux moteurs
-#          en ligne (étape 16), puis servira aux mises à jour ;
-#        - psutil (BSD) mesure la mémoire et compte les cœurs (étape 14) ;
-#        - keyring (MIT) range les clés des moteurs payants dans le trousseau
-#          sécurisé du système (étape 16).
 # EN : Libraries shipped with RuneCast. They arrive step by step:
 #        - PySide6-Essentials (Qt 6, LGPLv3) draws the interface (step 4);
 #        - platformdirs (MIT) finds the right data folders (step 6);
@@ -59,6 +55,28 @@ classifiers = [
 #        - psutil (BSD) measures memory and counts cores (step 14);
 #        - keyring (MIT) stores paid engine keys in the system's secure
 #          keyring (step 16).
+# FR : Bibliothèques livrées avec RuneCast. Elles arrivent étape par étape :
+#        - PySide6-Essentials (Qt 6, LGPLv3) dessine l'interface (étape 4) ;
+#        - platformdirs (MIT) trouve les bons dossiers de données (étape 6) ;
+#        - ctranslate2 (MIT) fait tourner les modèles de traduction locaux sur
+#          le processeur ; il apporte numpy (BSD) et PyYAML (MIT) (étape 13) ;
+#        - sentencepiece (Apache 2.0) découpe le texte pour ces modèles (étape 13) ;
+#        - httpx (BSD) télécharge les modèles (étape 13) et parle aux moteurs
+#          en ligne (étape 16), puis servira aux mises à jour ;
+#        - psutil (BSD) mesure la mémoire et compte les cœurs (étape 14) ;
+#        - keyring (MIT) range les clés des moteurs payants dans le trousseau
+#          sécurisé du système (étape 16).
+# TR : RuneCast ile gelen kitaplıklar. Adım adım gelirler:
+#      - PySide6-Essentials (Qt 6, LGPLv3) arayüzü çizer (4. adım);
+#      - platformdirs (MIT) doğru veri klasörlerini bulur (6. adım);
+#      - ctranslate2 (MIT) yerel çeviri modellerini işlemcide çalıştırır; numpy (BSD) ve PyYAML
+#        (MIT) getirir (13. adım);
+#      - sentencepiece (Apache 2.0) bu modeller için metni böler (13. adım);
+#      - httpx (BSD) modelleri indirir (13. adım) ve çevrim içi motorlarla konuşur (16. adım),
+#        sonra güncellemelere hizmet edecek;
+#      - psutil (BSD) belleği ölçer ve çekirdekleri sayar (14. adım);
+#      - keyring (MIT) ücretli motor anahtarlarını sistemin güvenli anahtarlığında saklar (16.
+#        adım).
 dependencies = [
     "ctranslate2>=4.6",
     "httpx>=0.28",
@@ -73,18 +91,22 @@ dependencies = [
 Homepage = "https://github.com/davidharputoglu/RuneCast"
 Issues = "https://github.com/davidharputoglu/RuneCast/issues"
 
-# FR : Crée la commande « runecast » utilisable dans le terminal.
 # EN : Creates the "runecast" command usable in the terminal.
+# FR : Crée la commande « runecast » utilisable dans le terminal.
+# TR : Terminalde kullanılabilen "runecast" komutunu oluşturur.
 [project.scripts]
 runecast = "runecast.__main__:main"
 
+# EN : Development-only tools (never shipped to users): pytest runs the
+#      automatic tests (pytest-qt tests the windows), ruff checks code
+#      quality, pillow builds the icons from the logo (tools/make_icons.py).
 # FR : Outils réservés au développement (jamais livrés aux utilisateurs) :
 #      pytest lance les tests automatiques (pytest-qt teste les fenêtres),
 #      ruff contrôle la qualité du code, pillow fabrique les icônes à partir
 #      du logo (tools/make_icons.py).
-# EN : Development-only tools (never shipped to users): pytest runs the
-#      automatic tests (pytest-qt tests the windows), ruff checks code
-#      quality, pillow builds the icons from the logo (tools/make_icons.py).
+# TR : Yalnızca geliştirme araçları (kullanıcılara asla gönderilmez): pytest otomatik testleri
+#      çalıştırır (pytest-qt pencereleri test eder), ruff kod kalitesini denetler, pillow
+#      simgeleri logodan üretir (tools/make_icons.py).
 [dependency-groups]
 dev = [
     "pillow>=11",
@@ -92,14 +114,17 @@ dev = [
     "pytest-qt>=4.4",
     "ruff>=0.8",
 ]
-# FR : Fabrication des fichiers à installer (.exe, .deb, .rpm). PyInstaller
-#      (GPL avec exception, sans effet sur RuneCast) rassemble Python, RuneCast
-#      et ses bibliothèques dans un dossier qui marche sans rien installer.
-#      Utilisé seulement par GitHub : « uv sync --group build ».
 # EN : Building the files to install (.exe, .deb, .rpm). PyInstaller (GPL with
 #      an exception, no effect on RuneCast) gathers Python, RuneCast and its
 #      libraries into a folder that works without installing anything.
 #      Only used by GitHub: "uv sync --group build".
+# FR : Fabrication des fichiers à installer (.exe, .deb, .rpm). PyInstaller
+#      (GPL avec exception, sans effet sur RuneCast) rassemble Python, RuneCast
+#      et ses bibliothèques dans un dossier qui marche sans rien installer.
+#      Utilisé seulement par GitHub : « uv sync --group build ».
+# TR : Kurulacak dosyaların üretilmesi (.exe, .deb, .rpm). PyInstaller (istisnalı GPL,
+#      RuneCast'e etkisi yok) Python'u, RuneCast'i ve kitaplıklarını hiçbir şey kurmadan çalışan
+#      bir klasörde toplar. Yalnızca GitHub kullanır: "uv sync --group build".
 build = [
     "pyinstaller>=6.11",
 ]
@@ -110,22 +135,26 @@ path = "src/runecast/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/runecast"]
 
-# FR : Réglages des tests : ils se trouvent dans le dossier « tests ».
 # EN : Test settings: tests live in the "tests" folder.
+# FR : Réglages des tests : ils se trouvent dans le dossier « tests ».
+# TR : Test ayarları: testler "tests" klasöründedir.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v"
 
-# FR : Réglages du contrôle de qualité du code.
 # EN : Code quality check settings.
+# FR : Réglages du contrôle de qualité du code.
+# TR : Kod kalitesi denetimi ayarları.
 [tool.ruff]
 line-length = 100
 target-version = "py313"
 src = ["src", "tools", "tests"]
 
 [tool.ruff.lint]
-# FR : E/W = style, F = erreurs, I = ordre des imports, UP = Python moderne,
-#      B = pièges courants.
 # EN : E/W = style, F = errors, I = import order, UP = modern Python,
 #      B = common pitfalls.
+# FR : E/W = style, F = erreurs, I = ordre des imports, UP = Python moderne,
+#      B = pièges courants.
+# TR : E/W = stil, F = hatalar, I = içe aktarma sırası, UP = modern Python, B = sık rastlanan
+#      tuzaklar.
 select = ["E", "W", "F", "I", "UP", "B"]

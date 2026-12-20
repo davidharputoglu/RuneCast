@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,37 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Page « Moteurs en ligne » / "Online engines" page.
+""" "Online engines" page / Page « Moteurs en ligne » / "Çevrim içi motorlar" sayfası.
+
+EN : Settings page for online translation engines: list of engines to check,
+     in the order RuneCast tries them ("Up" and "Down" buttons); for the
+     chosen engine: key and settings (Yandex Cloud folder, LibreTranslate
+     address, Microsoft region), indicative price and estimate for a game,
+     warning for unofficial accesses; "Test" button: really translates a
+     sentence with these settings. Keys are stored in the system's secure
+     keyring.
 
 FR : Page des Paramètres pour les moteurs de traduction en ligne :
        - liste des moteurs, à cocher, dans l'ordre où RuneCast les essaie
@@ -37,13 +58,12 @@ FR : Page des Paramètres pour les moteurs de traduction en ligne :
        - bouton « Tester » : traduit une phrase pour de vrai avec ces réglages.
      Les clés sont rangées dans le trousseau sécurisé du système.
 
-EN : Settings page for online translation engines: list of engines to check,
-     in the order RuneCast tries them ("Up" and "Down" buttons); for the
-     chosen engine: key and settings (Yandex Cloud folder, LibreTranslate
-     address, Microsoft region), indicative price and estimate for a game,
-     warning for unofficial accesses; "Test" button: really translates a
-     sentence with these settings. Keys are stored in the system's secure
-     keyring.
+TR : Çevrim içi çeviri motorlarının ayarlar sayfası: işaretlenecek motorların listesi,
+     RuneCast'in onları denediği sırayla ("Yukarı" ve "Aşağı" düğmeleri); seçilen motor için:
+     anahtar ve ayarlar (Yandex Cloud klasörü, LibreTranslate adresi, Microsoft bölgesi),
+     yaklaşık fiyat ve bir oyun için tahmin, resmî olmayan erişimler için uyarı; "Dene" düğmesi:
+     bu ayarlarla gerçekten bir cümle çevirir. Anahtarlar sistemin güvenli anahtarlığında
+     saklanır.
 """
 
 from PySide6.QtCore import QLocale, Qt
@@ -76,22 +96,24 @@ from runecast.engines.online import (
 from runecast.ui.settings_base import SettingsPage
 from runecast.ui.tasks import TaskThread
 
-# FR : Phrase et taille d'exemple. EN : Sample sentence and size.
+# EN : Sample sentence and size. FR : Phrase et taille d'exemple. TR : Örnek cümle ve boyut.
 TEST_SENTENCE = "Hello, how are you today?"
-GAME_CHARACTERS = 1_000_000  # FR : un jeu moyen / EN : an average game
+GAME_CHARACTERS = 1_000_000  # EN : an average game / FR : un jeu moyen / TR : ortalama bir oyun
 
 
 def normalized_order(order: list[str]) -> list[str]:
-    """FR : ordre enregistré, complété par les moteurs ajoutés depuis.
+    """EN : saved order, completed with engines added since.
 
-    EN : saved order, completed with engines added since.
+    FR : ordre enregistré, complété par les moteurs ajoutés depuis.
+
+    TR : kaydedilen sıra, o zamandan beri eklenen motorlarla tamamlanır.
     """
     known = [engine for engine in order if engine in ENGINE_CLASSES]
     return known + [engine for engine in DEFAULT_ORDER if engine not in known]
 
 
 class OnlineEnginesPage(SettingsPage):
-    """Page « Moteurs en ligne » / "Online engines" page."""
+    """ "Online engines" page / Page « Moteurs en ligne » / "Çevrim içi motorlar" sayfası."""
 
     def __init__(self, paths: AppPaths) -> None:
         super().__init__()
@@ -175,13 +197,16 @@ class OnlineEnginesPage(SettingsPage):
         self.retranslate()
 
     # ------------------------------------------------------------------
-    # FR : Textes / EN : Texts
+    # EN : Texts / FR : Textes / TR : Metinler
     # ------------------------------------------------------------------
     def title(self) -> str:
         return self.tr("Moteurs en ligne")
 
     def engine_label(self, engine_id: str) -> str:
-        """FR : nom affiché d'un moteur. EN : display name of an engine."""
+        """EN : display name of an engine.
+        FR : nom affiché d'un moteur.
+        TR : bir motorun görünen adı.
+        """
         info = ENGINE_CLASSES[engine_id].info
         if info.unofficial:
             return self.tr("{name} (gratuit, non officiel)").format(name=info.name)
@@ -222,17 +247,23 @@ class OnlineEnginesPage(SettingsPage):
             self._show_engine(self.engine_list.currentRow())
 
     # ------------------------------------------------------------------
-    # FR : Liste des moteurs / EN : Engine list
+    # EN : Engine list / FR : Liste des moteurs / TR : Motor listesi
     # ------------------------------------------------------------------
     def order(self) -> list[str]:
-        """FR : moteurs dans l'ordre de la liste. EN : engines in list order."""
+        """EN : engines in list order.
+        FR : moteurs dans l'ordre de la liste.
+        TR : liste sırasıyla motorlar.
+        """
         return [
             self.engine_list.item(row).data(Qt.ItemDataRole.UserRole)
             for row in range(self.engine_list.count())
         ]
 
     def enabled(self) -> list[str]:
-        """FR : moteurs cochés, dans l'ordre. EN : checked engines, in order."""
+        """EN : checked engines, in order.
+        FR : moteurs cochés, dans l'ordre.
+        TR : işaretli motorlar, sırayla.
+        """
         return [
             self.engine_list.item(row).data(Qt.ItemDataRole.UserRole)
             for row in range(self.engine_list.count())
@@ -244,7 +275,10 @@ class OnlineEnginesPage(SettingsPage):
         return item.data(Qt.ItemDataRole.UserRole) if item else ""
 
     def move(self, step: int) -> None:
-        """FR : déplace le moteur choisi d'une place. EN : move the chosen engine by one."""
+        """EN : move the chosen engine by one.
+        FR : déplace le moteur choisi d'une place.
+        TR : seçilen motoru bir sıra kaydır.
+        """
         row = self.engine_list.currentRow()
         target = row + step
         if row < 0 or not 0 <= target < self.engine_list.count():
@@ -254,7 +288,10 @@ class OnlineEnginesPage(SettingsPage):
         self.engine_list.setCurrentRow(target)
 
     def _show_engine(self, row: int) -> None:
-        """FR : affiche les réglages du moteur choisi. EN : show the chosen engine's settings."""
+        """EN : show the chosen engine's settings.
+        FR : affiche les réglages du moteur choisi.
+        TR : seçilen motorun ayarlarını göster.
+        """
         if row < 0:
             return
         engine_id = self.engine_list.item(row).data(Qt.ItemDataRole.UserRole)
@@ -276,7 +313,10 @@ class OnlineEnginesPage(SettingsPage):
         self.down_button.setEnabled(row < self.engine_list.count() - 1)
 
     def describe(self, engine_id: str) -> str:
-        """FR : description d'un moteur (prix, avertissements, lien). EN : engine description."""
+        """EN : engine description.
+        FR : description d'un moteur (prix, avertissements, lien).
+        TR : motor açıklaması.
+        """
         info = ENGINE_CLASSES[engine_id].info
         locale = QLocale()
         parts = []
@@ -324,12 +364,14 @@ class OnlineEnginesPage(SettingsPage):
         self.edited_options.setdefault(self._showing, {})[name] = text.strip()
 
     # ------------------------------------------------------------------
-    # FR : Tester / EN : Test
+    # EN : Test / FR : Tester / TR : Dene
     # ------------------------------------------------------------------
     def test_engine(self) -> None:
-        """FR : traduit une phrase avec le moteur choisi, en arrière-plan.
+        """EN : translate a sentence with the chosen engine, in the background.
 
-        EN : translate a sentence with the chosen engine, in the background.
+        FR : traduit une phrase avec le moteur choisi, en arrière-plan.
+
+        TR : seçilen motorla bir cümleyi arka planda çevir.
         """
         engine_id = self.current_engine()
         if not engine_id or self.task is not None:
@@ -381,7 +423,7 @@ class OnlineEnginesPage(SettingsPage):
             self.task.wait()
 
     # ------------------------------------------------------------------
-    # FR : Réglages / EN : Settings
+    # EN : Settings / FR : Réglages / TR : Ayarlar
     # ------------------------------------------------------------------
     def load(self, settings: Settings) -> None:
         self.engine_list.clear()
@@ -412,6 +454,6 @@ class OnlineEnginesPage(SettingsPage):
                 self.keys.set(engine_id, key)
 
     def show_paths(self, paths: AppPaths) -> None:
-        """FR : les données ont changé de dossier. EN : the data moved."""
+        """EN : the data moved. FR : les données ont changé de dossier. TR : veriler taşındı."""
         self.paths = paths
         self.keys = KeyStore(paths.config_dir, portable=paths.portable)

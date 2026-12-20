@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,37 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Banc d'essai du moteur local / Local engine benchmark.
+"""Local engine benchmark / Banc d'essai du moteur local / Yerel motor hız testi.
+
+EN : Measures, on the user's PC, local translation speed (sentences per
+     second) and memory used, for several settings: number of processor
+     cores used; "search width" (beam): 1 = fastest, 2 = balanced, 4 = a bit
+     more accurate but slower. It also checks that memory stays stable when
+     translating several times in a row (no leak), then recommends the best
+     settings. Test sentences look like a visual novel's (written for
+     RuneCast, copyright-free).
 
 FR : Mesure, sur le PC de l'utilisateur, la vitesse de traduction locale
      (phrases par seconde) et la mémoire utilisée, pour plusieurs réglages :
@@ -38,15 +59,15 @@ FR : Mesure, sur le PC de l'utilisateur, la vitesse de traduction locale
      Les phrases d'essai ressemblent à celles d'un visual novel (écrites pour
      RuneCast, libres de droits).
 
-EN : Measures, on the user's PC, local translation speed (sentences per
-     second) and memory used, for several settings: number of processor
-     cores used; "search width" (beam): 1 = fastest, 2 = balanced, 4 = a bit
-     more accurate but slower. It also checks that memory stays stable when
-     translating several times in a row (no leak), then recommends the best
-     settings. Test sentences look like a visual novel's (written for
-     RuneCast, copyright-free).
+TR : Kullanıcının bilgisayarında, birkaç ayar için yerel çevirinin hızını (saniyede cümle) ve
+     kullanılan belleği ölçer: kullanılan işlemci çekirdeği sayısı; "arama genişliği" (beam): 1
+     = en hızlı, 2 = dengeli, 4 = biraz daha doğru ama daha yavaş. Arka arkaya birkaç kez
+     çevirirken belleğin sabit kaldığını da (sızıntı olmadığını) denetler, sonra en iyi ayarları
+     önerir. Test cümleleri bir görsel romanınkilere benzer (RuneCast için yazıldı, telif hakkı
+     yok).
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import os
@@ -57,7 +78,9 @@ from dataclasses import asdict, dataclass
 
 from runecast.engines.argos import LocalEngine
 
-# FR : Phrases d'essai, écrites pour RuneCast. EN : Test sentences, written for RuneCast.
+# EN : Test sentences, written for RuneCast.
+# FR : Phrases d'essai, écrites pour RuneCast.
+# TR : RuneCast için yazılmış test cümleleri.
 SAMPLE_LINES = (
     "Good morning! Did you sleep well?",
     "I can't believe it's already the last day of summer.",
@@ -93,19 +116,24 @@ SAMPLE_LINES = (
     "Let's meet again next spring, when the flowers bloom.",
 )
 
-# FR : Largeurs de recherche essayées. EN : Search widths tried.
+# EN : Search widths tried.
+# FR : Largeurs de recherche essayées.
+# TR : Denenen arama genişlikleri.
 BEAM_SIZES = (1, 2, 4)
 
 
 @dataclass(frozen=True)
 class BenchmarkResult:
-    """Résultat d'un essai / Result of one trial."""
+    """Result of one trial / Résultat d'un essai / Bir denemenin sonucu."""
 
     threads: int
     beam_size: int
     sentences: int
     seconds: float
-    memory_mb: float  # FR : mémoire au plus haut pendant l'essai / EN : peak memory
+    # EN : peak memory
+    # FR : mémoire au plus haut pendant l'essai
+    # TR : en yüksek bellek
+    memory_mb: float
 
     @property
     def sentences_per_second(self) -> float:
@@ -117,7 +145,7 @@ class BenchmarkResult:
 
 @dataclass(frozen=True)
 class Recommendation:
-    """Réglages conseillés / Recommended settings."""
+    """Recommended settings / Réglages conseillés / Önerilen ayarlar."""
 
     threads: int
     beam_size: int
@@ -126,16 +154,21 @@ class Recommendation:
 
 
 def physical_cores() -> int:
-    """FR : cœurs physiques du processeur. EN : physical processor cores."""
+    """EN : physical processor cores.
+    FR : cœurs physiques du processeur.
+    TR : fiziksel işlemci çekirdekleri.
+    """
     import psutil
 
     return psutil.cpu_count(logical=False) or max(1, (os.cpu_count() or 2) // 2)
 
 
 def thread_options() -> list[int]:
-    """FR : nombres de cœurs à essayer (1, 2, 4… jusqu'aux cœurs physiques).
+    """EN : core counts to try (1, 2, 4… up to the physical cores).
 
-    EN : core counts to try (1, 2, 4… up to the physical cores).
+    FR : nombres de cœurs à essayer (1, 2, 4… jusqu'aux cœurs physiques).
+
+    TR : denenecek çekirdek sayıları (1, 2, 4… fiziksel çekirdeklere kadar).
     """
     cores = physical_cores()
     options = [count for count in (1, 2, 4, 6, 8) if count < cores]
@@ -143,14 +176,20 @@ def thread_options() -> list[int]:
 
 
 def process_memory_mb() -> float:
-    """FR : mémoire utilisée par RuneCast, en Mo. EN : memory used by RuneCast, in MB."""
+    """EN : memory used by RuneCast, in MB.
+    FR : mémoire utilisée par RuneCast, en Mo.
+    TR : RuneCast'in kullandığı bellek, MB cinsinden.
+    """
     import psutil
 
     return psutil.Process().memory_info().rss / (1024 * 1024)
 
 
 class _PeakMemory:
-    """FR : relève la mémoire au plus haut pendant un essai. EN : record peak memory."""
+    """EN : record peak memory.
+    FR : relève la mémoire au plus haut pendant un essai.
+    TR : en yüksek belleği kaydet.
+    """
 
     def __init__(self) -> None:
         self.peak = process_memory_mb()
@@ -181,13 +220,15 @@ def run_benchmark(
     progress: Callable[[int, int], None] | None = None,
     should_cancel: Callable[[], bool] | None = None,
 ) -> list[BenchmarkResult]:
-    """Essaie chaque réglage / Try each setting.
+    """Try each setting / Essaie chaque réglage / Her ayarı dene.
 
+    EN : "make_engine(cores, beam)" builds a local engine. Each trial starts
+         with a warm-up sentence (model loading), not counted.
     FR : « make_engine(cœurs, beam) » fabrique un moteur local. Chaque essai
          commence par une phrase d'échauffement (chargement du modèle), non
          comptée.
-    EN : "make_engine(cores, beam)" builds a local engine. Each trial starts
-         with a warm-up sentence (model loading), not counted.
+    TR : "make_engine(cores, beam)" yerel bir motor oluşturur. Her deneme, sayılmayan bir ısınma
+         cümlesiyle (model yükleme) başlar.
     """
     threads = list(threads or thread_options())
     trials = [(count, beam) for count in threads for beam in beams]
@@ -215,11 +256,12 @@ def memory_growth(
     rounds: int = 3,
     lines: Sequence[str] = SAMPLE_LINES,
 ) -> float:
-    """FR : croissance de la mémoire (Mo) entre le 1er et le dernier tour.
-
+    """EN : memory growth (MB) between the first and last round.
+         If it stays small, memory is stable: no leak.
+    FR : croissance de la mémoire (Mo) entre le 1er et le dernier tour.
          Si elle reste faible, la mémoire est stable : pas de fuite.
-    EN : memory growth (MB) between the first and last round. If it stays
-         small, memory is stable: no leak.
+    TR : ilk ve son tur arasındaki bellek artışı (MB).
+         Küçük kalırsa bellek sabittir: sızıntı yok.
     """
     measures = []
     for _round in range(rounds):
@@ -229,18 +271,22 @@ def memory_growth(
 
 
 def recommend(results: Sequence[BenchmarkResult], growth_mb: float = 0.0) -> Recommendation:
-    """Choisit les réglages conseillés / Choose the recommended settings.
+    """Choose the recommended settings / Choisit les réglages conseillés / Önerilen ayarları seç.
 
-    FR : Largeur 2 (bon équilibre qualité/vitesse) si elle traduit au moins
-         4 phrases par seconde, sinon 1. Puis le plus petit nombre de cœurs
-         qui donne au moins 90 % de la meilleure vitesse : inutile d'occuper
-         tout le processeur pour presque rien. Mémoire stable si elle grandit
-         de moins de 50 Mo en trois tours.
     EN : Width 2 (good quality/speed balance) if it translates at least 4
          sentences per second, otherwise 1. Then the smallest core count
          giving at least 90 % of the best speed: no point occupying the whole
          processor for almost nothing. Memory stable if it grows by less than
          50 MB over three rounds.
+    FR : Largeur 2 (bon équilibre qualité/vitesse) si elle traduit au moins
+         4 phrases par seconde, sinon 1. Puis le plus petit nombre de cœurs
+         qui donne au moins 90 % de la meilleure vitesse : inutile d'occuper
+         tout le processeur pour presque rien. Mémoire stable si elle grandit
+         de moins de 50 Mo en trois tours.
+    TR : Saniyede en az 4 cümle çevirirse genişlik 2 (iyi kalite/hız dengesi), aksi halde 1.
+         Ardından en iyi hızın en az %90'ını veren en küçük çekirdek sayısı: neredeyse hiçbir
+         şey için tüm işlemciyi meşgul etmenin anlamı yok. Üç turda 50 MB'den az artıyorsa
+         bellek sabit kabul edilir.
     """
     if not results:
         raise ValueError("aucun résultat / no result")

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,36 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Assistant de premier lancement / First-launch wizard.
+"""First-launch wizard / Assistant de premier lancement / İlk açılış sihirbazı.
+
+EN : Opens at the very first launch (blank profile, no settings file) and
+     stays available from Help → First-launch wizard… Five pages: interface
+     language (applied at once); theme (applied at once); online or 100 %
+     local translation; local model for your language (optional download;
+     for Kazakh, Uzbek, Turkmen, Tatar or Uyghur: NLLB-200, after accepting
+     its license); summary. Everything stays changeable in File → Settings…
 
 FR : S'ouvre au tout premier lancement (profil vierge, sans fichier de
      réglages) et reste accessible par Aide → Assistant de premier
@@ -39,12 +59,11 @@ FR : S'ouvre au tout premier lancement (profil vierge, sans fichier de
           après acceptation de sa licence) ;
        5. résumé. Tout reste modifiable dans Fichier → Paramètres…
 
-EN : Opens at the very first launch (blank profile, no settings file) and
-     stays available from Help → First-launch wizard… Five pages: interface
-     language (applied at once); theme (applied at once); online or 100 %
-     local translation; local model for your language (optional download;
-     for Kazakh, Uzbek, Turkmen, Tatar or Uyghur: NLLB-200, after accepting
-     its license); summary. Everything stays changeable in File → Settings…
+TR : İlk açılışta (boş profil, ayarlar dosyası yok) açılır ve Yardım → İlk açılış sihirbazı…
+     menüsünden her zaman erişilebilir. Beş sayfa: arayüz dili (hemen uygulanır); tema (hemen
+     uygulanır); çevrim içi veya %100 yerel çeviri; dilin için yerel model (isteğe bağlı
+     indirme; Kazakça, Özbekçe, Türkmence, Tatarca veya Uygurca için: lisansı kabul edildikten
+     sonra NLLB-200); özet. Her şey Dosya → Ayarlar… menüsünden değiştirilebilir kalır.
 """
 
 from datetime import UTC, datetime
@@ -76,18 +95,23 @@ from runecast.ui.license_dialog import NllbLicenseDialog
 from runecast.ui.models_page import model_store, nllb_store
 from runecast.ui.tasks import TaskThread
 
-# FR : Langue des jeux la plus courante (Ren'Py). EN : Most common game language.
+# EN : Most common game language.
+# FR : Langue des jeux la plus courante (Ren'Py).
+# TR : Oyunlarda en yaygın dil.
 GAME_LANGUAGE = "en"
 
 
 class FirstRunWizard(QWizard):
-    """Assistant de premier lancement / First-launch wizard."""
+    """First-launch wizard / Assistant de premier lancement / İlk açılış sihirbazı."""
 
-    # FR : choix appliqués aussitôt par la fenêtre principale.
     # EN : choices applied at once by the main window.
+    # FR : choix appliqués aussitôt par la fenêtre principale.
+    # TR : ana pencerenin hemen uyguladığı seçimler.
     language_chosen = Signal(str)
     theme_chosen = Signal(str)
-    # FR : licence NLLB acceptée (date ISO). EN : NLLB license accepted (ISO date).
+    # EN : NLLB license accepted (ISO date).
+    # FR : licence NLLB acceptée (date ISO).
+    # TR : NLLB lisansı kabul edildi (ISO tarih).
     nllb_license_accepted = Signal(str)
 
     def __init__(
@@ -110,7 +134,7 @@ class FirstRunWizard(QWizard):
         self.task: TaskThread | None = None
         self.license_date = settings.nllb_license_accepted
 
-        # FR : 1. Langue. EN : 1. Language.
+        # EN : 1. Language. FR : 1. Langue. TR : 1. Dil.
         self.language_page = QWizardPage()
         self.welcome_label = QLabel()
         self.welcome_label.setWordWrap(True)
@@ -127,7 +151,7 @@ class FirstRunWizard(QWizard):
         layout.addWidget(self.language_combo)
         layout.addStretch()
 
-        # FR : 2. Thème. EN : 2. Theme.
+        # EN : 2. Theme. FR : 2. Thème. TR : 2. Tema.
         self.theme_page = QWizardPage()
         self.theme_buttons = QButtonGroup(self)
         self.theme_radios: dict[str, QRadioButton] = {}
@@ -145,7 +169,7 @@ class FirstRunWizard(QWizard):
         layout.addWidget(self.theme_note)
         layout.addStretch()
 
-        # FR : 3. Mode. EN : 3. Mode.
+        # EN : 3. Mode. FR : 3. Mode. TR : 3. Mod.
         self.mode_page = QWizardPage()
         self.online_radio = QRadioButton()
         self.local_radio = QRadioButton()
@@ -165,7 +189,7 @@ class FirstRunWizard(QWizard):
             layout.addWidget(widget)
         layout.addStretch()
 
-        # FR : 4. Modèle local. EN : 4. Local model.
+        # EN : 4. Local model. FR : 4. Modèle local. TR : 4. Yerel model.
         self.model_page = QWizardPage()
         self.model_intro = QLabel()
         self.model_intro.setWordWrap(True)
@@ -198,7 +222,7 @@ class FirstRunWizard(QWizard):
         layout.addStretch()
         self._show_progress(False)
 
-        # FR : 5. Résumé. EN : 5. Summary.
+        # EN : 5. Summary. FR : 5. Résumé. TR : 5. Özet.
         self.summary_page = QWizardPage()
         self.summary_label = QLabel()
         self.summary_label.setObjectName("wizardSummary")
@@ -221,7 +245,7 @@ class FirstRunWizard(QWizard):
         self.retranslate()
 
     # ------------------------------------------------------------------
-    # FR : Textes / EN : Texts
+    # EN : Texts / FR : Textes / TR : Metinler
     # ------------------------------------------------------------------
     def retranslate(self) -> None:
         self.setWindowTitle(self.tr("Bienvenue dans RuneCast"))
@@ -271,32 +295,40 @@ class FirstRunWizard(QWizard):
         self._update_summary()
 
     def _language_changed(self) -> None:
-        """FR : la fenêtre principale change la langue, puis l'assistant se retraduit
-             tout de suite (sans attendre l'avis de Qt, qui n'arrive qu'aux
-             fenêtres déjà affichées).
-        EN : the main window changes the language, then the wizard retranslates
+        """EN : the main window changes the language, then the wizard retranslates
              at once (without waiting for Qt's notice, which only reaches windows
              already shown).
+        FR : la fenêtre principale change la langue, puis l'assistant se retraduit
+             tout de suite (sans attendre l'avis de Qt, qui n'arrive qu'aux
+             fenêtres déjà affichées).
+        TR : ana pencere dili değiştirir, sonra sihirbaz hemen yeniden çevrilir (yalnızca zaten
+             gösterilen pencerelere ulaşan Qt bildirimini beklemeden).
         """
         self.language_chosen.emit(self.language_combo.currentData())
         self.retranslate()
 
-    def changeEvent(self, event: QEvent) -> None:  # noqa: N802 (nom imposé par Qt)
+    def changeEvent(self, event: QEvent) -> None:  # noqa: N802 (name required by Qt / nom imposé par Qt / Qt'nin zorunlu kıldığı ad)
         if event.type() == QEvent.Type.LanguageChange:
             self.retranslate()
         super().changeEvent(event)
 
     # ------------------------------------------------------------------
-    # FR : Modèle / EN : Model
+    # EN : Model / FR : Modèle / TR : Model
     # ------------------------------------------------------------------
     def _default_target(self) -> None:
-        """FR : propose la langue de l'interface (ou le français). EN : propose the UI language."""
+        """EN : propose the UI language.
+        FR : propose la langue de l'interface (ou le français).
+        TR : arayüz dilini öner.
+        """
         code = resolve_language(self.language_combo.currentData(), QLocale.system().name())
         index = self.target_combo.findData(code if code != GAME_LANGUAGE else "fr")
         self.target_combo.setCurrentIndex(max(index, 0))
 
     def argos_entry(self, target: str) -> CatalogEntry | None:
-        """FR : modèle Argos anglais → langue choisie. EN : Argos English → chosen language."""
+        """EN : Argos English → chosen language.
+        FR : modèle Argos anglais → langue choisie.
+        TR : Argos İngilizce → seçilen dil.
+        """
         return next(
             (e for e in self.catalog if (e.from_code, e.to_code) == (GAME_LANGUAGE, target)), None
         )
@@ -307,7 +339,10 @@ class FirstRunWizard(QWizard):
         return self.nllb.installed()
 
     def _update_model(self) -> None:
-        """FR : décrit le modèle conseillé. EN : describe the advised model."""
+        """EN : describe the advised model.
+        FR : décrit le modèle conseillé.
+        TR : önerilen modeli açıkla.
+        """
         target = self.target_combo.currentData()
         if target is None:
             return
@@ -334,7 +369,10 @@ class FirstRunWizard(QWizard):
         self.progress.setValue(0)
 
     def download(self) -> None:
-        """FR : télécharge le modèle conseillé, en arrière-plan. EN : download the advised model."""
+        """EN : download the advised model.
+        FR : télécharge le modèle conseillé, en arrière-plan.
+        TR : önerilen modeli indir.
+        """
         target = self.target_combo.currentData()
         entry = self.argos_entry(target)
         if entry is not None:
@@ -382,7 +420,7 @@ class FirstRunWizard(QWizard):
             self.download_button.setEnabled(True)
 
     # ------------------------------------------------------------------
-    # FR : Fin / EN : End
+    # EN : End / FR : Fin / TR : Bitiş
     # ------------------------------------------------------------------
     def mode(self) -> str:
         return MODE_LOCAL if self.local_radio.isChecked() else MODE_ONLINE
@@ -413,9 +451,11 @@ class FirstRunWizard(QWizard):
         self.summary_label.setText("\n\n".join(lines))
 
     def done(self, result: int) -> None:
-        """FR : fermeture : le téléchargement en cours est arrêté proprement.
+        """EN : closing: the running download is stopped cleanly.
 
-        EN : closing: the running download is stopped cleanly.
+        FR : fermeture : le téléchargement en cours est arrêté proprement.
+
+        TR : kapanış: süren indirme düzgün biçimde durdurulur.
         """
         if self.task is not None:
             self.task.cancel()

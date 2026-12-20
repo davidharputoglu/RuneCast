@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,29 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests des réglages et du journal / Settings and log tests."""
+"""Settings and log tests / Tests des réglages et du journal / Ayarlar ve günlük testleri."""
 
 import json
 import logging
@@ -37,15 +50,24 @@ from runecast.core.settings import SCHEMA_VERSION, Settings, load_settings, save
 
 
 def test_missing_file_gives_defaults(tmp_path: Path) -> None:
-    """FR : premier lancement : réglages par défaut. EN : first launch: defaults."""
+    """EN : first launch: defaults.
+    FR : premier lancement : réglages par défaut.
+    TR : ilk açılış: varsayılanlar.
+    """
     settings = load_settings(tmp_path / "settings.json")
     assert settings.theme == "turquoise"
-    assert settings.interface_language == ""  # FR : langue du système / EN : system language
+    # EN : system language
+    # FR : langue du système
+    # TR : sistem dili
+    assert settings.interface_language == ""
     assert settings.schema_version == SCHEMA_VERSION
 
 
 def test_settings_survive_a_restart(tmp_path: Path) -> None:
-    """FR : ce qui est enregistré est relu à l'identique. EN : saved = reloaded."""
+    """EN : saved = reloaded.
+    FR : ce qui est enregistré est relu à l'identique.
+    TR : kaydedilen = yeniden yüklenen.
+    """
     path = tmp_path / "settings.json"
     save_settings(Settings(theme="sombre", window_geometry="abc"), path)
     reloaded = load_settings(path)
@@ -55,7 +77,10 @@ def test_settings_survive_a_restart(tmp_path: Path) -> None:
 
 
 def test_previous_file_is_kept_as_backup(tmp_path: Path) -> None:
-    """FR : l'ancien fichier est gardé en .bak. EN : previous file kept as .bak."""
+    """EN : previous file kept as .bak.
+    FR : l'ancien fichier est gardé en .bak.
+    TR : önceki dosya .bak olarak korunuyor.
+    """
     path = tmp_path / "settings.json"
     save_settings(Settings(theme="clair"), path)
     save_settings(Settings(theme="noir"), path)
@@ -64,7 +89,10 @@ def test_previous_file_is_kept_as_backup(tmp_path: Path) -> None:
 
 
 def test_damaged_file_is_set_aside_not_deleted(tmp_path: Path) -> None:
-    """FR : un fichier abîmé est mis de côté, jamais effacé. EN : damaged file kept."""
+    """EN : damaged file kept.
+    FR : un fichier abîmé est mis de côté, jamais effacé.
+    TR : bozuk dosya korunuyor.
+    """
     path = tmp_path / "settings.json"
     path.write_text("{ ceci n'est pas du json", encoding="utf-8")
     settings = load_settings(path)
@@ -75,9 +103,11 @@ def test_damaged_file_is_set_aside_not_deleted(tmp_path: Path) -> None:
 
 
 def test_unknown_settings_are_preserved(tmp_path: Path) -> None:
-    """FR : les réglages d'une version plus récente ne sont pas perdus.
+    """EN : settings from a newer version are not lost.
 
-    EN : settings from a newer version are not lost.
+    FR : les réglages d'une version plus récente ne sont pas perdus.
+
+    TR : daha yeni bir sürümün ayarları kaybolmuyor.
     """
     path = tmp_path / "settings.json"
     path.write_text(json.dumps({"schema_version": 1, "futur": 42}), encoding="utf-8")
@@ -87,7 +117,10 @@ def test_unknown_settings_are_preserved(tmp_path: Path) -> None:
 
 
 def test_log_file_is_written(tmp_path: Path) -> None:
-    """FR : le journal est bien écrit dans le dossier des journaux. EN : log written."""
+    """EN : log written.
+    FR : le journal est bien écrit dans le dossier des journaux.
+    TR : günlük yazıldı.
+    """
     log_file = logs.setup_logging(tmp_path)
     logging.getLogger("runecast.test").info("bonjour")
     logs.stop_file_logging()
@@ -95,7 +128,7 @@ def test_log_file_is_written(tmp_path: Path) -> None:
 
 
 def test_log_is_not_duplicated_when_set_up_twice(tmp_path: Path) -> None:
-    """FR : pas de lignes en double. EN : no duplicated lines."""
+    """EN : no duplicated lines. FR : pas de lignes en double. TR : yinelenen satır yok."""
     log_file = logs.setup_logging(tmp_path)
     logs.setup_logging(tmp_path)
     logging.getLogger("runecast.test").info("une seule fois")
@@ -104,9 +137,10 @@ def test_log_is_not_duplicated_when_set_up_twice(tmp_path: Path) -> None:
 
 
 def test_log_files_rotate(tmp_path: Path) -> None:
-    """FR : au-delà de la taille maximale, de nouveaux fichiers sont créés, en
-    nombre limité. EN : beyond the maximum size, new files are created,
-    in a limited number.
+    """EN : beyond the maximum size, new files are created, in a limited number.
+    FR : au-delà de la taille maximale, de nouveaux fichiers sont créés, en
+         nombre limité.
+    TR : en büyük boyutun ötesinde, sınırlı sayıda yeni dosya oluşturulur.
     """
     logs.setup_logging(tmp_path, max_bytes=500, backup_count=2)
     for index in range(200):

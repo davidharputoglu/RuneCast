@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,19 +17,45 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests du banc d'essai et des réglages de performance (étape 14).
+"""Benchmark and performance settings tests (step 14) / Tests du banc d'essai et des
+réglages de performance (étape 14) / Hız testi ve performans ayarları testleri (14. adım).
 
-FR : Les vraies mesures se font sur tes PC (« runecast --benchmark ») et sur
-     la machine de GitHub (test « Modèles »). Ici, on vérifie la méthode avec
-     un faux moteur dont on connaît la vitesse : les bons réglages doivent
-     être conseillés, la mesure doit pouvoir s'annuler, et les réglages
-     choisis doivent être enregistrés et utilisés par le moteur local.
 EN : Real measures happen on your PCs ("runecast --benchmark") and on
      GitHub's machine ("Models" check). Here, the method is checked with a
      fake engine of known speed: the right settings must be recommended, the
      measure must be cancellable, and the chosen settings must be saved and
      used by the local engine.
+FR : Les vraies mesures se font sur tes PC (« runecast --benchmark ») et sur
+     la machine de GitHub (test « Modèles »). Ici, on vérifie la méthode avec
+     un faux moteur dont on connaît la vitesse : les bons réglages doivent
+     être conseillés, la mesure doit pouvoir s'annuler, et les réglages
+     choisis doivent être enregistrés et utilisés par le moteur local.
+TR : Gerçek ölçümler senin bilgisayarlarında ("runecast --benchmark") ve GitHub'ın makinesinde
+     ("Models" denetimi) yapılır. Burada yöntem, hızı bilinen sahte bir motorla denetlenir:
+     doğru ayarlar önerilmeli, ölçüm iptal edilebilmeli ve seçilen ayarlar kaydedilip yerel
+     motor tarafından kullanılmalıdır.
 """
 
 import json
@@ -64,9 +82,11 @@ from runecast.ui.models_page import ModelsPage
 
 
 class FakeEngine:
-    """FR : faux moteur : plus de cœurs = plus rapide, largeur 4 = plus lent.
+    """EN : fake engine: more cores = faster, width 4 = slower.
 
-    EN : fake engine: more cores = faster, width 4 = slower.
+    FR : faux moteur : plus de cœurs = plus rapide, largeur 4 = plus lent.
+
+    TR : sahte motor: daha fazla çekirdek = daha hızlı, genişlik 4 = daha yavaş.
     """
 
     made: list[tuple[int, int]] = []
@@ -84,7 +104,10 @@ class FakeEngine:
 
 
 def test_benchmark_tries_every_setting() -> None:
-    """FR : chaque réglage est essayé, avec la progression. EN : every setting is tried."""
+    """EN : every setting is tried.
+    FR : chaque réglage est essayé, avec la progression.
+    TR : her ayar deneniyor.
+    """
     FakeEngine.made = []
     steps: list[tuple[int, int]] = []
     results = run_benchmark(
@@ -99,7 +122,10 @@ def test_benchmark_tries_every_setting() -> None:
 
 
 def test_benchmark_can_be_cancelled() -> None:
-    """FR : la mesure s'arrête si on l'annule. EN : the measure stops when cancelled."""
+    """EN : the measure stops when cancelled.
+    FR : la mesure s'arrête si on l'annule.
+    TR : iptal edildiğinde ölçüm durur.
+    """
     calls = []
     results = run_benchmark(
         FakeEngine,
@@ -118,22 +144,32 @@ def _result(threads: int, beam: int, speed: float) -> BenchmarkResult:
 @pytest.mark.parametrize(
     ("results", "expected"),
     [
+        # EN : width 2 fast enough; 2 cores are enough (≥ 90 % of the best)
         # FR : largeur 2 assez rapide ; 2 cœurs suffisent (≥ 90 % du meilleur)
+        # TR : genişlik 2 yeterince hızlı; 2 çekirdek yeterli (en iyinin ≥ %90'ı)
         ([_result(1, 2, 5), _result(2, 2, 9.5), _result(4, 2, 10), _result(4, 1, 20)], (2, 2)),
+        # EN : width 2 too slow (< 4 sentences/s): width 1
         # FR : largeur 2 trop lente (< 4 phrases/s) : largeur 1
+        # TR : genişlik 2 çok yavaş (< 4 cümle/sn): genişlik 1
         ([_result(1, 2, 2), _result(2, 2, 3), _result(1, 1, 5), _result(2, 1, 6)], (2, 1)),
-        # FR : un seul cœur suffit / one core is enough
+        # EN : one core is enough / FR : un seul cœur suffit / TR : tek çekirdek yeterli
         ([_result(1, 2, 10), _result(2, 2, 10.5)], (1, 2)),
     ],
 )
 def test_recommendation(results, expected) -> None:
-    """FR : les réglages conseillés suivent la règle. EN : recommended settings follow the rule."""
+    """EN : recommended settings follow the rule.
+    FR : les réglages conseillés suivent la règle.
+    TR : önerilen ayarlar kurala uyuyor.
+    """
     advice = recommend(results)
     assert (advice.threads, advice.beam_size) == expected
 
 
 def test_memory_stability() -> None:
-    """FR : mémoire dite stable si elle grandit peu. EN : memory stable if it grows little."""
+    """EN : memory stable if it grows little.
+    FR : mémoire dite stable si elle grandit peu.
+    TR : az artıyorsa bellek sabit.
+    """
     assert recommend([_result(1, 2, 5)], growth_mb=12).memory_stable
     assert not recommend([_result(1, 2, 5)], growth_mb=300).memory_stable
     assert isinstance(memory_growth(FakeEngine(1, 1), "en", "fr", rounds=2), float)
@@ -142,7 +178,10 @@ def test_memory_stability() -> None:
 
 
 def test_thread_options() -> None:
-    """FR : nombres de cœurs essayés, jusqu'aux cœurs physiques. EN : core counts tried."""
+    """EN : core counts tried.
+    FR : nombres de cœurs essayés, jusqu'aux cœurs physiques.
+    TR : denenen çekirdek sayıları.
+    """
     options = thread_options()
     assert options == sorted(set(options))
     assert options[-1] == benchmark.physical_cores()
@@ -150,11 +189,17 @@ def test_thread_options() -> None:
 
 
 def test_engine_configure() -> None:
-    """FR : changer les réglages libère les modèles chargés. EN : changing settings frees models."""
+    """EN : changing settings frees models.
+    FR : changer les réglages libère les modèles chargés.
+    TR : ayarları değiştirmek modelleri serbest bırakır.
+    """
     engine = LocalEngine(lambda: {}, threads=2, beam_size=2)
     engine._loaded[object()] = object()
     engine.configure(2, 2)
-    assert len(engine._loaded) == 1  # FR : rien n'a changé / EN : nothing changed
+    # EN : nothing changed
+    # FR : rien n'a changé
+    # TR : hiçbir şey değişmedi
+    assert len(engine._loaded) == 1
     engine.configure(1, 4)
     assert (engine.threads, engine.beam_size) == (1, 4) and not engine._loaded
     engine.configure(None, 4)
@@ -162,18 +207,22 @@ def test_engine_configure() -> None:
 
 
 def test_command_line_without_model(monkeypatch, custom_paths) -> None:
-    """FR : « runecast --benchmark » sans modèle installé : explication claire.
+    """EN : "runecast --benchmark" with no installed model: clear explanation.
 
-    EN : "runecast --benchmark" with no installed model: clear explanation.
+    FR : « runecast --benchmark » sans modèle installé : explication claire.
+
+    TR : kurulu model yokken "runecast --benchmark": açık açıklama.
     """
     monkeypatch.setattr(cli, "resolve_paths", lambda force_portable=False: custom_paths)
     assert "Aucun modèle installé" in cli.benchmark_text([])
 
 
 def test_command_line_with_model(monkeypatch, custom_paths, capsys) -> None:
-    """FR : avec un modèle : tableau, réglages conseillés et rapport enregistré.
+    """EN : with a model: table, recommended settings and saved report.
 
-    EN : with a model: table, recommended settings and saved report.
+    FR : avec un modèle : tableau, réglages conseillés et rapport enregistré.
+
+    TR : bir modelle: tablo, önerilen ayarlar ve kaydedilen rapor.
     """
     from runecast.engines import argos
 
@@ -206,7 +255,9 @@ def test_command_line_with_model(monkeypatch, custom_paths, capsys) -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Réglages de performance dans les Paramètres / EN : Performance settings
+# EN : Performance settings
+# FR : Réglages de performance dans les Paramètres
+# TR : Performans ayarları
 # ----------------------------------------------------------------------
 @pytest.fixture
 def page(qtbot, custom_paths) -> ModelsPage:
@@ -217,7 +268,10 @@ def page(qtbot, custom_paths) -> ModelsPage:
 
 
 def test_page_shows_and_stores_performance(page: ModelsPage) -> None:
-    """FR : la page affiche et enregistre les réglages. EN : the page shows and stores settings."""
+    """EN : the page shows and stores settings.
+    FR : la page affiche et enregistre les réglages.
+    TR : sayfa ayarları gösterir ve saklar.
+    """
     page.load(Settings(local_threads=1, local_beam_size=4))
     assert page.threads_combo.currentData() == 1
     assert page.beam_combo.currentData() == 4
@@ -231,9 +285,11 @@ def test_page_shows_and_stores_performance(page: ModelsPage) -> None:
 
 
 def test_page_measure_selects_recommendation(page: ModelsPage, qtbot, monkeypatch) -> None:
-    """FR : « Mesurer la vitesse… » choisit les réglages conseillés et les explique.
+    """EN : "Measure the speed…" selects the recommended settings and explains them.
 
-    EN : "Measure the speed…" selects the recommended settings and explains them.
+    FR : « Mesurer la vitesse… » choisit les réglages conseillés et les explique.
+
+    TR : "Hızı ölç…" önerilen ayarları seçer ve açıklar.
     """
     shown: list[str] = []
     monkeypatch.setattr(
@@ -254,9 +310,11 @@ def test_page_measure_selects_recommendation(page: ModelsPage, qtbot, monkeypatc
 
 
 def test_settings_saved_from_dialog(qtbot, custom_paths, qapp) -> None:
-    """FR : « OK » dans les Paramètres enregistre les réglages de performance.
+    """EN : "OK" in the Settings saves the performance settings.
 
-    EN : "OK" in the Settings saves the performance settings.
+    FR : « OK » dans les Paramètres enregistre les réglages de performance.
+
+    TR : Ayarlar'daki "Tamam" performans ayarlarını kaydeder.
     """
     languages = LanguageManager(qapp)
     window = main_window.MainWindow(custom_paths, Settings(), languages)

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,36 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Fenêtre « Glossaires » / "Glossaries" window.
+""" "Glossaries" window / Fenêtre « Glossaires » / "Sözlükler" penceresi.
+
+EN : Tools → Glossaries… One glossary per game (and per language pair):
+     editable table (original term, imposed translation, note, "match
+     case"); CSV import and export (Excel, LibreOffice…); "Translate and
+     check": translates test sentences with the glossary and shows the
+     control report (each imposed term must appear, identical, in each
+     translation). Games (steps 21 and 28) will use these glossaries.
 
 FR : Outils → Glossaires… Un glossaire par jeu (et par paire de langues) :
        - tableau modifiable : terme d'origine, traduction imposée, note,
@@ -37,12 +57,11 @@ FR : Outils → Glossaires… Un glossaire par jeu (et par paire de langues) :
          doit apparaître, identique, dans chaque traduction).
      Les jeux (étapes 21 et 28) utiliseront ces glossaires.
 
-EN : Tools → Glossaries… One glossary per game (and per language pair):
-     editable table (original term, imposed translation, note, "match
-     case"); CSV import and export (Excel, LibreOffice…); "Translate and
-     check": translates test sentences with the glossary and shows the
-     control report (each imposed term must appear, identical, in each
-     translation). Games (steps 21 and 28) will use these glossaries.
+TR : Araçlar → Sözlükler… Oyun başına (ve dil çifti başına) bir sözlük: düzenlenebilir tablo
+     (özgün terim, dayatılan çeviri, not, "büyük/küçük harfe uy"); CSV içe ve dışa aktarma
+     (Excel, LibreOffice…); "Çevir ve denetle": test cümlelerini sözlükle çevirir ve denetim
+     raporunu gösterir (dayatılan her terim, her çeviride aynen görünmelidir). Oyunlar (21. ve
+     28. adımlar) bu sözlükleri kullanacak.
 """
 
 from collections.abc import Callable
@@ -86,12 +105,12 @@ from runecast.engines.nllb import NLLB_CODES
 from runecast.ui.i18n import keep_left_to_right, language_name
 from runecast.ui.tasks import TaskThread
 
-# FR : Colonnes du tableau. EN : Table columns.
+# EN : Table columns. FR : Colonnes du tableau. TR : Tablo sütunları.
 COLUMN_SOURCE, COLUMN_TARGET, COLUMN_NOTE, COLUMN_CASE = range(4)
 
 
 class GlossaryDialog(QDialog):
-    """Fenêtre « Glossaires » / "Glossaries" window."""
+    """ "Glossaries" window / Fenêtre « Glossaires » / "Sözlükler" penceresi."""
 
     def __init__(
         self,
@@ -109,7 +128,7 @@ class GlossaryDialog(QDialog):
         self._loading = False
         self.task: TaskThread | None = None
 
-        # FR : 1. Liste des glossaires. EN : 1. Glossary list.
+        # EN : 1. Glossary list. FR : 1. Liste des glossaires. TR : 1. Sözlük listesi.
         self.glossary_list = QListWidget()
         self.glossary_list.setObjectName("glossaryList")
         self.glossary_list.setFixedWidth(220)
@@ -125,7 +144,7 @@ class GlossaryDialog(QDialog):
         for button in (self.new_button, self.rename_button, self.delete_button):
             left.addWidget(button)
 
-        # FR : 2. Langues et termes. EN : 2. Languages and terms.
+        # EN : 2. Languages and terms. FR : 2. Langues et termes. TR : 2. Diller ve terimler.
         self.source_combo = QComboBox()
         self.target_combo = QComboBox()
         for combo in (self.source_combo, self.target_combo):
@@ -167,7 +186,7 @@ class GlossaryDialog(QDialog):
             table_buttons.addWidget(button)
         table_buttons.addStretch()
 
-        # FR : 3. Contrôle. EN : 3. Check.
+        # EN : 3. Check. FR : 3. Contrôle. TR : 3. Denetim.
         self.check_box = QGroupBox()
         self.check_lines = QPlainTextEdit()
         self.check_lines.setObjectName("checkLines")
@@ -214,7 +233,7 @@ class GlossaryDialog(QDialog):
         self._fill_list()
 
     # ------------------------------------------------------------------
-    # FR : Textes / EN : Texts
+    # EN : Texts / FR : Textes / TR : Metinler
     # ------------------------------------------------------------------
     def retranslate(self) -> None:
         self.setWindowTitle(self.tr("Glossaires"))
@@ -240,13 +259,13 @@ class GlossaryDialog(QDialog):
         self.close_button.setText(self.tr("Fermer"))
 
     def label(self, glossary: Glossary) -> str:
-        """FR : « Mon jeu (en → fr) ». EN : "My game (en → fr)"."""
+        """EN : "My game (en → fr)". FR : « Mon jeu (en → fr) ». TR : "Oyunum (en → fr)"."""
         return keep_left_to_right(
             f"{glossary.name} ({glossary.source_lang} → {glossary.target_lang})"
         )
 
     # ------------------------------------------------------------------
-    # FR : Liste / EN : List
+    # EN : List / FR : Liste / TR : Liste
     # ------------------------------------------------------------------
     def _fill_list(self, select: str | None = None) -> None:
         self._loading = True
@@ -277,7 +296,10 @@ class GlossaryDialog(QDialog):
         self._show(self.current_id())
 
     def _show(self, glossary_id: str | None) -> None:
-        """FR : affiche un glossaire dans l'éditeur. EN : show a glossary in the editor."""
+        """EN : show a glossary in the editor.
+        FR : affiche un glossaire dans l'éditeur.
+        TR : bir sözlüğü düzenleyicide göster.
+        """
         self.current = self.glossaries.get(glossary_id) if glossary_id else None
         self._loading = True
         self.table.setRowCount(0)
@@ -298,7 +320,10 @@ class GlossaryDialog(QDialog):
         self.report.setText("")
 
     def add_row(self, entry: GlossaryEntry) -> None:
-        """FR : ajoute une ligne au tableau. EN : add a row to the table."""
+        """EN : add a row to the table.
+        FR : ajoute une ligne au tableau.
+        TR : tabloya bir satır ekle.
+        """
         row = self.table.rowCount()
         loading = self._loading
         self._loading = True
@@ -321,7 +346,10 @@ class GlossaryDialog(QDialog):
             self.table.setCurrentCell(row, COLUMN_SOURCE)
 
     def remove_rows(self) -> None:
-        """FR : supprime les termes choisis. EN : delete the chosen terms."""
+        """EN : delete the chosen terms.
+        FR : supprime les termes choisis.
+        TR : seçilen terimleri sil.
+        """
         rows = sorted({index.row() for index in self.table.selectedIndexes()}, reverse=True)
         for row in rows:
             self.table.removeRow(row)
@@ -329,7 +357,10 @@ class GlossaryDialog(QDialog):
             self._mark_dirty()
 
     def entries(self) -> list[GlossaryEntry]:
-        """FR : termes du tableau (lignes vides ignorées). EN : table terms (empty rows skipped)."""
+        """EN : table terms (empty rows skipped).
+        FR : termes du tableau (lignes vides ignorées).
+        TR : tablonun terimleri (boş satırlar atlanır).
+        """
         result = []
         for row in range(self.table.rowCount()):
             cells = [self.table.item(row, c) for c in (COLUMN_SOURCE, COLUMN_TARGET, COLUMN_NOTE)]
@@ -348,7 +379,10 @@ class GlossaryDialog(QDialog):
         return result
 
     def edited(self) -> Glossary | None:
-        """FR : le glossaire tel qu'il est à l'écran. EN : the glossary as on screen."""
+        """EN : the glossary as on screen.
+        FR : le glossaire tel qu'il est à l'écran.
+        TR : ekrandaki haliyle sözlük.
+        """
         if self.current is None:
             return None
         return Glossary(
@@ -364,10 +398,13 @@ class GlossaryDialog(QDialog):
             self.dirty = True
 
     # ------------------------------------------------------------------
-    # FR : Actions / EN : Actions
+    # EN : Actions / FR : Actions / TR : Eylemler
     # ------------------------------------------------------------------
     def create(self) -> None:
-        """FR : nouveau glossaire (un par jeu). EN : new glossary (one per game)."""
+        """EN : new glossary (one per game).
+        FR : nouveau glossaire (un par jeu).
+        TR : yeni sözlük (oyun başına bir tane).
+        """
         if self.dirty and not self._handle_unsaved():
             return
         name, ok = QInputDialog.getText(
@@ -411,7 +448,10 @@ class GlossaryDialog(QDialog):
         self._fill_list()
 
     def save(self) -> bool:
-        """FR : enregistre le glossaire affiché. EN : save the displayed glossary."""
+        """EN : save the displayed glossary.
+        FR : enregistre le glossaire affiché.
+        TR : görüntülenen sözlüğü kaydet.
+        """
         glossary = self.edited()
         if glossary is None:
             return False
@@ -432,7 +472,10 @@ class GlossaryDialog(QDialog):
         return True
 
     def import_csv(self) -> None:
-        """FR : ajoute des termes depuis un fichier CSV. EN : add terms from a CSV file."""
+        """EN : add terms from a CSV file.
+        FR : ajoute des termes depuis un fichier CSV.
+        TR : bir CSV dosyasından terim ekle.
+        """
         path, _filter = QFileDialog.getOpenFileName(
             self, self.tr("Importer un CSV"), str(Path.home()), self.tr("Fichiers CSV (*.csv)")
         )
@@ -448,8 +491,9 @@ class GlossaryDialog(QDialog):
         except GlossaryError as error:
             QMessageBox.warning(self, self.tr("Import impossible"), str(error))
             return
-        # FR : un terme déjà présent est remplacé par celui du fichier.
         # EN : a term already present is replaced by the file's one.
+        # FR : un terme déjà présent est remplacé par celui du fichier.
+        # TR : zaten var olan bir terim, dosyadakiyle değiştirilir.
         known = {e.source.casefold(): e for e in self.entries()}
         for entry in imported:
             known[entry.source.casefold()] = entry
@@ -468,7 +512,10 @@ class GlossaryDialog(QDialog):
         )
 
     def export_csv(self) -> None:
-        """FR : enregistre les termes dans un fichier CSV. EN : save the terms to a CSV file."""
+        """EN : save the terms to a CSV file.
+        FR : enregistre les termes dans un fichier CSV.
+        TR : terimleri bir CSV dosyasına kaydet.
+        """
         glossary = self.edited()
         if glossary is None:
             return
@@ -483,14 +530,17 @@ class GlossaryDialog(QDialog):
         target = Path(path)
         if target.suffix.lower() != ".csv":
             target = target.with_name(target.name + ".csv")
-        # FR : avec « BOM » UTF-8 : Excel affiche alors bien les accents.
         # EN : with a UTF-8 "BOM": Excel then shows accents correctly.
+        # FR : avec « BOM » UTF-8 : Excel affiche alors bien les accents.
+        # TR : UTF-8 "BOM" ile: Excel bu sayede aksanlı harfleri doğru gösterir.
         target.write_text(glossary.to_csv(), encoding="utf-8-sig", newline="")
 
     def translate_and_check(self) -> None:
-        """FR : traduit les phrases d'essai avec le glossaire, puis contrôle.
+        """EN : translate the test sentences with the glossary, then check.
 
-        EN : translate the test sentences with the glossary, then check.
+        FR : traduit les phrases d'essai avec le glossaire, puis contrôle.
+
+        TR : test cümlelerini sözlükle çevir, sonra denetle.
         """
         glossary = self.edited()
         lines = [line for line in self.check_lines.toPlainText().splitlines() if line.strip()]
@@ -524,7 +574,10 @@ class GlossaryDialog(QDialog):
         self.check_button.setEnabled(self.make_chain is not None)
 
     def _show_report(self, glossary: Glossary, results) -> None:
-        """FR : affiche traductions et rapport de contrôle. EN : show translations and report."""
+        """EN : show translations and report.
+        FR : affiche traductions et rapport de contrôle.
+        TR : çevirileri ve raporu göster.
+        """
         lines = []
         problems = 0
         for result in results:
@@ -549,12 +602,14 @@ class GlossaryDialog(QDialog):
         self.report.setText("\n".join([*lines, summary]))
 
     # ------------------------------------------------------------------
-    # FR : Fermeture / EN : Closing
+    # EN : Closing / FR : Fermeture / TR : Kapanış
     # ------------------------------------------------------------------
     def _handle_unsaved(self) -> bool:
-        """FR : propose d'enregistrer. Renvoie False si l'utilisateur annule.
+        """EN : offer to save. Returns False if the user cancels.
 
-        EN : offer to save. Returns False if the user cancels.
+        FR : propose d'enregistrer. Renvoie False si l'utilisateur annule.
+
+        TR : kaydetmeyi öner. Kullanıcı iptal ederse False döndürür.
         """
         if not self.dirty or self.current is None:
             return True

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,40 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Glossaires par jeu / Per-game glossaries.
+"""Per-game glossaries / Glossaires par jeu / Oyun başına sözlükler.
+
+EN : A glossary imposes the translation of some terms (character names,
+     places, items…) for ONE game and ONE language pair. Forced application:
+     before a line is sent to the engine, each glossary term is replaced by a
+     protected marker (like Ren'Py tags, step 11); the engine never sees it,
+     and RuneCast puts the imposed translation back itself. Result: the term
+     is identical everywhere. The "control report" checks every line. Terms
+     match whole words ("Ann" does not touch "Anna"), ignoring case unless
+     asked, longest first ("Old Tom" before "Tom"). Storage: one JSON file
+     per glossary ("glossaires" folder of the settings), with a format
+     number. CSV import and export (Excel and LibreOffice compatible).
 
 FR : Un glossaire impose la traduction de certains termes (noms de
      personnages, lieux, objets…) pour UN jeu et UNE paire de langues.
@@ -42,18 +66,18 @@ FR : Un glossaire impose la traduction de certains termes (noms de
      réglages), avec numéro de format. Import et export en CSV (compatible
      Excel et LibreOffice).
 
-EN : A glossary imposes the translation of some terms (character names,
-     places, items…) for ONE game and ONE language pair. Forced application:
-     before a line is sent to the engine, each glossary term is replaced by a
-     protected marker (like Ren'Py tags, step 11); the engine never sees it,
-     and RuneCast puts the imposed translation back itself. Result: the term
-     is identical everywhere. The "control report" checks every line. Terms
-     match whole words ("Ann" does not touch "Anna"), ignoring case unless
-     asked, longest first ("Old Tom" before "Tom"). Storage: one JSON file
-     per glossary ("glossaires" folder of the settings), with a format
-     number. CSV import and export (Excel and LibreOffice compatible).
+TR : Bir sözlük, bazı terimlerin (karakter adları, yerler, eşyalar…) çevirisini TEK bir oyun ve
+     TEK bir dil çifti için dayatır. Zorunlu uygulama: bir replik motora gönderilmeden önce her
+     sözlük terimi korunan bir işaretçiyle değiştirilir (Ren'Py etiketleri gibi, 11. adım);
+     motor onu asla görmez ve RuneCast dayatılan çeviriyi kendisi geri koyar. Sonuç: terim her
+     yerde aynıdır. "Denetim raporu" her repliği kontrol eder. Terimler tam kelime olarak
+     eşleşir ("Ann", "Anna"ya dokunmaz), istenmedikçe büyük/küçük harf ayrımı yapılmaz, en uzunu
+     önce ("Old Tom", "Tom"dan önce). Saklama: sözlük başına bir JSON dosyası (ayarlar içindeki
+     "glossaires" klasörü), bir biçim numarasıyla. CSV içe ve dışa aktarma (Excel ve LibreOffice
+     uyumlu).
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import csv
@@ -67,23 +91,32 @@ from pathlib import Path
 from runecast.core.protect import Protected, marker, protect
 from runecast.core.themes import make_theme_id
 
-# FR : Format des fichiers de glossaire. EN : Glossary file format.
+# EN : Glossary file format.
+# FR : Format des fichiers de glossaire.
+# TR : Sözlük dosyasının biçimi.
 GLOSSARY_FORMAT = 1
-# FR : Dossier des glossaires (dans le dossier des réglages). EN : Glossaries folder.
+# EN : Glossaries folder.
+# FR : Dossier des glossaires (dans le dossier des réglages).
+# TR : Sözlükler klasörü.
 GLOSSARY_FOLDER = "glossaires"
-# FR : Colonnes du fichier CSV. EN : CSV file columns.
+# EN : CSV file columns. FR : Colonnes du fichier CSV. TR : CSV dosyasının sütunları.
 CSV_COLUMNS = ("source", "target", "note", "case_sensitive")
-# FR : Repères déjà présents (à ne pas toucher). EN : Markers already there (left alone).
+# EN : Markers already there (left alone).
+# FR : Repères déjà présents (à ne pas toucher).
+# TR : Zaten var olan işaretçiler (dokunulmaz).
 _ANY_MARKER = re.compile(r'\[\d+\]|<x id="\d+"/>')
 
 
 class GlossaryError(ValueError):
-    """FR : glossaire ou fichier CSV incorrect. EN : wrong glossary or CSV file."""
+    """EN : wrong glossary or CSV file.
+    FR : glossaire ou fichier CSV incorrect.
+    TR : hatalı sözlük veya CSV dosyası.
+    """
 
 
 @dataclass
 class GlossaryEntry:
-    """Un terme imposé / An imposed term."""
+    """An imposed term / Un terme imposé / Dayatılan bir terim."""
 
     source: str
     target: str
@@ -91,14 +124,17 @@ class GlossaryEntry:
     case_sensitive: bool = False
 
     def pattern(self) -> re.Pattern[str]:
-        """FR : recherche du terme en mot entier. EN : whole-word search of the term."""
+        """EN : whole-word search of the term.
+        FR : recherche du terme en mot entier.
+        TR : terimin tam kelime olarak aranması.
+        """
         flags = 0 if self.case_sensitive else re.IGNORECASE
         return re.compile(rf"(?<!\w){re.escape(self.source)}(?!\w)", flags)
 
 
 @dataclass
 class Glossary:
-    """Un glossaire / A glossary."""
+    """A glossary / Un glossaire / Bir sözlük."""
 
     glossary_id: str
     name: str
@@ -107,27 +143,40 @@ class Glossary:
     entries: list[GlossaryEntry] = field(default_factory=list)
 
     def usable_entries(self) -> list[GlossaryEntry]:
-        """FR : termes complets, les plus longs d'abord. EN : complete terms, longest first."""
+        """EN : complete terms, longest first.
+        FR : termes complets, les plus longs d'abord.
+        TR : eksiksiz terimler, en uzunu önce.
+        """
         entries = [e for e in self.entries if e.source.strip() and e.target.strip()]
         return sorted(entries, key=lambda e: len(e.source), reverse=True)
 
     def applies_to(self, source_lang: str, target_lang: str) -> bool:
-        """FR : glossaire fait pour ces langues ? EN : glossary made for these languages?"""
+        """EN : glossary made for these languages?
+        FR : glossaire fait pour ces langues ?
+        TR : bu diller için yapılmış bir sözlük mü?
+        """
         return (self.source_lang, self.target_lang) == (source_lang, target_lang)
 
     def matches(self, text: str) -> bool:
-        """FR : la ligne contient-elle un terme du glossaire ? EN : does the line hold a term?"""
+        """EN : does the line hold a term?
+        FR : la ligne contient-elle un terme du glossaire ?
+        TR : replik bir terim içeriyor mu?
+        """
         return any(entry.pattern().search(text) for entry in self.usable_entries())
 
     def apply(self, protected: Protected) -> Protected:
-        """Remplace les termes par des repères / Replace terms by markers.
+        """Replace terms by markers / Remplace les termes par des repères /
+        Terimleri işaretçilerle değiştir.
 
-        FR : Les termes sont cherchés hors des repères déjà posés (balises,
-             variables) ; chaque terme trouvé devient un nouveau repère dont la
-             valeur restaurée est la traduction imposée.
         EN : Terms are searched outside markers already set (tags, variables);
              each found term becomes a new marker whose restored value is the
              imposed translation.
+        FR : Les termes sont cherchés hors des repères déjà posés (balises,
+             variables) ; chaque terme trouvé devient un nouveau repère dont la
+             valeur restaurée est la traduction imposée.
+        TR : Terimler, önceden konmuş işaretçilerin (etiketler, değişkenler) dışında aranır;
+             bulunan her terim, geri konan değeri dayatılan çeviri olan yeni bir işaretçiye
+             dönüşür.
         """
         tokens = list(protected.tokens)
         masked = protected.masked
@@ -144,14 +193,17 @@ class Glossary:
         return replace(protected, masked=masked, tokens=tuple(tokens))
 
     def check(self, source: str, translation: str) -> list[GlossaryEntry]:
-        """Rapport de contrôle d'une ligne / Control report of one line.
+        """Control report of one line / Rapport de contrôle d'une ligne /
+        Bir repliğin denetim raporu.
 
-        FR : Termes imposés dans l'original (comptés comme lors de
-             l'application : hors balises et variables, plus longs d'abord)
-             dont la traduction imposée manque dans la traduction.
         EN : Imposed terms of the original (counted as when applying: outside
              tags and variables, longest first) whose imposed translation is
              missing from the translation.
+        FR : Termes imposés dans l'original (comptés comme lors de
+             l'application : hors balises et variables, plus longs d'abord)
+             dont la traduction imposée manque dans la traduction.
+        TR : Özgün metnin dayatılan terimleri (uygulamadaki gibi sayılır: etiketlerin ve
+             değişkenlerin dışında, en uzunu önce) ve dayatılan çevirisi çeviride eksik olanlar.
         """
         before = protect(source)
         added = self.apply(before).tokens[len(before.tokens) :]
@@ -163,7 +215,7 @@ class Glossary:
         return missing
 
     # ------------------------------------------------------------------
-    # FR : Fichiers / EN : Files
+    # EN : Files / FR : Fichiers / TR : Dosyalar
     # ------------------------------------------------------------------
     def to_dict(self) -> dict:
         return {
@@ -199,7 +251,7 @@ class Glossary:
             raise GlossaryError(f"glossaire incomplet / incomplete glossary: {error}") from error
 
     def to_csv(self) -> str:
-        """FR : contenu CSV (en-tête + une ligne par terme). EN : CSV content."""
+        """EN : CSV content. FR : contenu CSV (en-tête + une ligne par terme). TR : CSV içeriği."""
         buffer = io.StringIO()
         writer = csv.writer(buffer)
         writer.writerow(CSV_COLUMNS)
@@ -211,12 +263,14 @@ class Glossary:
 
 
 def read_csv(text: str) -> list[GlossaryEntry]:
-    """Lit des termes au format CSV / Read terms in CSV format.
+    """Read terms in CSV format / Lit des termes au format CSV / CSV biçimindeki terimleri oku.
 
-    FR : Accepte la virgule ou le point-virgule (Excel en français), avec ou
-         sans ligne d'en-tête. Colonnes : terme, traduction, note, casse.
     EN : Accepts comma or semicolon (French Excel), with or without a header
          row. Columns: term, translation, note, case.
+    FR : Accepte la virgule ou le point-virgule (Excel en français), avec ou
+         sans ligne d'en-tête. Colonnes : terme, traduction, note, casse.
+    TR : Virgül veya noktalı virgül (Fransızca Excel) kabul eder, başlık satırıyla veya onsuz.
+         Sütunlar: terim, çeviri, not, büyük/küçük harf.
     """
     text = text.lstrip("﻿")
     if not text.strip():
@@ -244,14 +298,16 @@ def read_csv(text: str) -> list[GlossaryEntry]:
 
 
 def glossary_folder(config_dir: Path) -> Path:
-    """FR : dossier des glossaires. EN : glossaries folder."""
+    """EN : glossaries folder. FR : dossier des glossaires. TR : sözlükler klasörü."""
     return config_dir / GLOSSARY_FOLDER
 
 
 def load_glossaries(folder: Path) -> dict[str, Glossary]:
-    """FR : tous les glossaires (un fichier abîmé est ignoré, jamais effacé).
+    """EN : all glossaries (a damaged file is skipped, never deleted).
 
-    EN : all glossaries (a damaged file is skipped, never deleted).
+    FR : tous les glossaires (un fichier abîmé est ignoré, jamais effacé).
+
+    TR : tüm sözlükler (bozuk bir dosya atlanır, asla silinmez).
     """
     glossaries: dict[str, Glossary] = {}
     if folder.is_dir():
@@ -265,7 +321,10 @@ def load_glossaries(folder: Path) -> dict[str, Glossary]:
 
 
 def save_glossary(glossary: Glossary, folder: Path) -> Path:
-    """FR : enregistre un glossaire (écriture atomique). EN : save a glossary (atomic write)."""
+    """EN : save a glossary (atomic write).
+    FR : enregistre un glossaire (écriture atomique).
+    TR : bir sözlüğü kaydet (bölünmez yazma).
+    """
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{glossary.glossary_id}.json"
     temporary = path.with_name(path.name + ".tmp")
@@ -277,10 +336,13 @@ def save_glossary(glossary: Glossary, folder: Path) -> Path:
 
 
 def delete_glossary(glossary_id: str, folder: Path) -> None:
-    """FR : supprime un glossaire. EN : delete a glossary."""
+    """EN : delete a glossary. FR : supprime un glossaire. TR : bir sözlüğü sil."""
     (folder / f"{glossary_id}.json").unlink(missing_ok=True)
 
 
 def new_glossary(name: str, taken: set[str], source_lang: str, target_lang: str) -> Glossary:
-    """FR : nouveau glossaire vide, avec un identifiant libre. EN : new empty glossary."""
+    """EN : new empty glossary.
+    FR : nouveau glossaire vide, avec un identifiant libre.
+    TR : yeni boş sözlük.
+    """
     return Glossary(make_theme_id(name, taken), name.strip(), source_lang, target_lang)

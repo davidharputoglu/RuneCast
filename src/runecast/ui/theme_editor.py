@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,36 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Éditeur de thèmes personnels / Custom theme editor.
+"""Custom theme editor / Éditeur de thèmes personnels / Özel tema düzenleyicisi.
+
+EN : "Manage themes" window (View → Theme menu). It lets the user start from
+     a theme (built-in or custom) and DUPLICATE it, change each colour (colour
+     picker or #RRGGBB code), the name and the dark/light flag, see the result
+     live in the preview with a warning when text becomes hard to read, and
+     SAVE, USE, DELETE, IMPORT and EXPORT a theme. Built-in themes are never
+     modified: a copy is made instead.
 
 FR : Fenêtre « Gérer les thèmes » (menu Affichage → Thème). Elle permet de :
        - partir d'un thème (intégré ou personnel) et le DUPLIQUER pour créer
@@ -38,12 +58,11 @@ FR : Fenêtre « Gérer les thèmes » (menu Affichage → Thème). Elle permet 
        - ENREGISTRER, UTILISER, SUPPRIMER, IMPORTER et EXPORTER un thème.
      Les thèmes intégrés ne sont jamais modifiés : on en fait une copie.
 
-EN : "Manage themes" window (View → Theme menu). It lets the user start from
-     a theme (built-in or custom) and DUPLICATE it, change each colour (colour
-     picker or #RRGGBB code), the name and the dark/light flag, see the result
-     live in the preview with a warning when text becomes hard to read, and
-     SAVE, USE, DELETE, IMPORT and EXPORT a theme. Built-in themes are never
-     modified: a copy is made instead.
+TR : "Temaları yönet" penceresi (Görünüm → Tema menüsü). Kullanıcının bir temadan (yerleşik veya
+     özel) başlayıp onu ÇOĞALTMASINA, her rengi (renk seçici veya #RRGGBB kodu), adı ve
+     koyu/açık işaretini değiştirmesine, metin okunması zorlaştığında uyarıyla birlikte sonucu
+     önizlemede canlı görmesine ve bir temayı KAYDETMESİNE, KULLANMASINA, SİLMESİNE, İÇE ve DIŞA
+     AKTARMASINA izin verir. Yerleşik temalar asla değiştirilmez: onun yerine bir kopya yapılır.
 """
 
 import logging
@@ -93,17 +112,21 @@ from runecast.ui.theme import build_palette
 
 logger = logging.getLogger(__name__)
 
-# FR : Taille des petits carrés de couleur. EN : Size of the small colour squares.
+# EN : Size of the small colour squares.
+# FR : Taille des petits carrés de couleur.
+# TR : Küçük renk karelerinin boyutu.
 SWATCH_SIZE = (32, 22)
 
 
 def preview_stylesheet(colors: dict[str, str]) -> str:
-    """Feuille de style de l'aperçu / Preview style sheet.
+    """Preview style sheet / Feuille de style de l'aperçu / Önizleme stil sayfası.
 
-    FR : Toutes les règles commencent par « #themePreview » : elles ne
-         touchent que l'aperçu, jamais le reste de RuneCast.
     EN : Every rule starts with "#themePreview": it only affects the preview,
          never the rest of RuneCast.
+    FR : Toutes les règles commencent par « #themePreview » : elles ne
+         touchent que l'aperçu, jamais le reste de RuneCast.
+    TR : Her kural "#themePreview" ile başlar: yalnızca önizlemeyi etkiler, RuneCast'in geri
+         kalanını asla.
     """
     c = colors
     return f"""
@@ -125,12 +148,15 @@ def preview_stylesheet(colors: dict[str, str]) -> str:
 
 
 class ThemeEditorDialog(QDialog):
-    """Fenêtre « Gérer les thèmes » / "Manage themes" window."""
+    """ "Manage themes" window / Fenêtre « Gérer les thèmes » / "Temaları yönet" penceresi."""
 
-    # FR : la liste des thèmes a changé (création, import, suppression…).
     # EN : the list of themes changed (creation, import, deletion…).
+    # FR : la liste des thèmes a changé (création, import, suppression…).
+    # TR : tema listesi değişti (oluşturma, içe aktarma, silme…).
     themes_changed = Signal()
-    # FR : l'utilisateur veut utiliser ce thème. EN : the user wants to use this theme.
+    # EN : the user wants to use this theme.
+    # FR : l'utilisateur veut utiliser ce thème.
+    # TR : kullanıcı bu temayı kullanmak istiyor.
     theme_chosen = Signal(str)
 
     def __init__(self, config_dir: Path, current_theme_id: str, parent: QWidget | None = None):
@@ -151,10 +177,12 @@ class ThemeEditorDialog(QDialog):
         self.setMinimumWidth(820)
 
     # ------------------------------------------------------------------
-    # FR : Construction de la fenêtre / EN : Building the window
+    # EN : Building the window / FR : Construction de la fenêtre / TR : Pencerenin oluşturulması
     # ------------------------------------------------------------------
     def _build(self) -> None:
-        # FR : 1. Choix du thème + actions. EN : 1. Theme choice + actions.
+        # EN : 1. Theme choice + actions.
+        # FR : 1. Choix du thème + actions.
+        # TR : 1. Tema seçimi + eylemler.
         self.theme_combo = QComboBox()
         self.theme_combo.currentIndexChanged.connect(self._on_combo_changed)
         self.duplicate_button = QPushButton(self.tr("Dupliquer"))
@@ -184,8 +212,9 @@ class ThemeEditorDialog(QDialog):
         )
         self.builtin_note.setWordWrap(True)
 
-        # FR : 2. Nom, sombre/clair et les 12 couleurs.
         # EN : 2. Name, dark/light and the 12 colours.
+        # FR : 2. Nom, sombre/clair et les 12 couleurs.
+        # TR : 2. Ad, koyu/açık ve 12 renk.
         self.name_edit = QLineEdit()
         self.name_edit.textEdited.connect(self._mark_dirty)
         self.dark_check = QCheckBox(self.tr("Thème sombre"))
@@ -221,14 +250,17 @@ class ThemeEditorDialog(QDialog):
         editor.addLayout(colors_grid)
         editor.addStretch()
 
-        # FR : 3. Aperçu en direct et lisibilité. EN : 3. Live preview and readability.
+        # EN : 3. Live preview and readability.
+        # FR : 3. Aperçu en direct et lisibilité.
+        # TR : 3. Canlı önizleme ve okunabilirlik.
         self.preview = self._build_preview()
         self.readability_label = QLabel()
         self.readability_label.setObjectName("readabilityLabel")
         self.readability_label.setWordWrap(True)
         right = QVBoxLayout()
-        # FR : texte traduit à part (l'outil de traduction ne lit pas les f-strings).
         # EN : text translated separately (the translation tool skips f-strings).
+        # FR : texte traduit à part (l'outil de traduction ne lit pas les f-strings).
+        # TR : ayrı çevrilen metin (çeviri aracı f-string'leri atlar).
         preview_title = self.tr("Aperçu")
         right.addWidget(QLabel(f"<b>{escape(preview_title)}</b>"))
         right.addWidget(self.preview)
@@ -240,7 +272,7 @@ class ThemeEditorDialog(QDialog):
         middle.addSpacing(16)
         middle.addLayout(right, stretch=1)
 
-        # FR : 4. Boutons du bas. EN : 4. Bottom buttons.
+        # EN : 4. Bottom buttons. FR : 4. Boutons du bas. TR : 4. Alttaki düğmeler.
         self.save_button = QPushButton(self.tr("Enregistrer"))
         self.save_button.clicked.connect(self.save)
         self.use_button = QPushButton(self.tr("Utiliser ce thème"))
@@ -259,9 +291,11 @@ class ThemeEditorDialog(QDialog):
         layout.addLayout(bottom)
 
     def _build_preview(self) -> QFrame:
-        """FR : petit échantillon d'interface coloré avec le thème édité.
+        """EN : small sample interface coloured with the edited theme.
 
-        EN : small sample interface coloured with the edited theme.
+        FR : petit échantillon d'interface coloré avec le thème édité.
+
+        TR : düzenlenen temayla renklendirilmiş küçük örnek arayüz.
         """
         frame = QFrame()
         frame.setObjectName("themePreview")
@@ -284,18 +318,22 @@ class ThemeEditorDialog(QDialog):
         layout = QVBoxLayout(frame)
         self.preview_field = field
         for widget in (sample, field, button, items, check, link, disabled):
-            # FR : simple échantillon : il ne réagit ni au clavier ni à la souris.
             # EN : just a sample: it reacts neither to the keyboard nor the mouse.
+            # FR : simple échantillon : il ne réagit ni au clavier ni à la souris.
+            # TR : yalnızca bir örnek: ne klavyeye ne fareye tepki verir.
             widget.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             widget.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
             layout.addWidget(widget)
         return frame
 
     # ------------------------------------------------------------------
-    # FR : Textes traduits / EN : Translated texts
+    # EN : Translated texts / FR : Textes traduits / TR : Çevrilen metinler
     # ------------------------------------------------------------------
     def role_labels(self) -> dict[str, str]:
-        """FR : nom affiché de chaque rôle de couleur. EN : display name of each colour role."""
+        """EN : display name of each colour role.
+        FR : nom affiché de chaque rôle de couleur.
+        TR : her renk rolünün görünen adı.
+        """
         return {
             "window": self.tr("Fond des fenêtres"),
             "base": self.tr("Fond des champs et tableaux"),
@@ -312,9 +350,11 @@ class ThemeEditorDialog(QDialog):
         }
 
     def theme_label(self, theme: Theme) -> str:
-        """FR : nom d'un thème, traduit pour les thèmes intégrés.
+        """EN : name of a theme, translated for built-in themes.
 
-        EN : name of a theme, translated for built-in themes.
+        FR : nom d'un thème, traduit pour les thèmes intégrés.
+
+        TR : bir temanın adı, yerleşik temalar için çevrilmiş.
         """
         builtin_names = {
             "turquoise": self.tr("Turquoise"),
@@ -327,19 +367,24 @@ class ThemeEditorDialog(QDialog):
         return theme.name
 
     def display_name(self, theme: Theme) -> str:
-        """FR : nom affiché dans la liste (« (intégré) » pour les thèmes fournis).
+        """EN : name shown in the list ("(built-in)" for shipped themes).
 
-        EN : name shown in the list ("(built-in)" for shipped themes).
+        FR : nom affiché dans la liste (« (intégré) » pour les thèmes fournis).
+
+        TR : listede gösterilen ad (gelen temalar için "(yerleşik)").
         """
         if theme.builtin:
             return self.tr("{name} (intégré)").format(name=self.theme_label(theme))
         return theme.name
 
     # ------------------------------------------------------------------
-    # FR : Choix du thème / EN : Theme choice
+    # EN : Theme choice / FR : Choix du thème / TR : Tema seçimi
     # ------------------------------------------------------------------
     def _fill_combo(self) -> None:
-        """FR : remplit la liste des thèmes. EN : fill the theme list."""
+        """EN : fill the theme list.
+        FR : remplit la liste des thèmes.
+        TR : tema listesini doldur.
+        """
         self.theme_combo.blockSignals(True)
         self.theme_combo.clear()
         for theme in self.themes.values():
@@ -352,10 +397,12 @@ class ThemeEditorDialog(QDialog):
             self.select_theme(theme_id)
 
     def select_theme(self, theme_id: str, ask: bool = True) -> bool:
-        """Affiche un thème dans l'éditeur / Show a theme in the editor.
+        """Show a theme in the editor / Affiche un thème dans l'éditeur /
+        Bir temayı düzenleyicide göster.
 
-        FR : S'il y a des modifications non enregistrées, on demande d'abord.
         EN : If there are unsaved changes, the user is asked first.
+        FR : S'il y a des modifications non enregistrées, on demande d'abord.
+        TR : Kaydedilmemiş değişiklikler varsa önce kullanıcıya sorulur.
         """
         if ask and not self._handle_unsaved_changes():
             self._show_current_in_combo()
@@ -391,10 +438,13 @@ class ThemeEditorDialog(QDialog):
         self.theme_combo.blockSignals(False)
 
     # ------------------------------------------------------------------
-    # FR : Couleurs / EN : Colours
+    # EN : Colours / FR : Couleurs / TR : Renkler
     # ------------------------------------------------------------------
     def _show_color(self, key: str) -> None:
-        """FR : affiche une couleur dans son carré et son champ. EN : show a colour."""
+        """EN : show a colour.
+        FR : affiche une couleur dans son carré et son champ.
+        TR : bir rengi göster.
+        """
         value = self.edited_colors[key]
         self.swatches[key].setStyleSheet(
             f"background: {value}; border: 1px solid #808080; border-radius: 3px;"
@@ -402,13 +452,19 @@ class ThemeEditorDialog(QDialog):
         self.hex_edits[key].setText(value)
 
     def set_color(self, key: str, value: str) -> None:
-        """FR : change une couleur du thème édité. EN : change a colour of the edited theme."""
+        """EN : change a colour of the edited theme.
+        FR : change une couleur du thème édité.
+        TR : düzenlenen temanın bir rengini değiştir.
+        """
         self.edited_colors[key] = value.upper()
         self._show_color(key)
         self._mark_dirty()
 
     def pick_color(self, key: str) -> None:
-        """FR : ouvre le sélecteur de couleurs. EN : open the colour picker."""
+        """EN : open the colour picker.
+        FR : ouvre le sélecteur de couleurs.
+        TR : renk seçiciyi aç.
+        """
         color = QColorDialog.getColor(
             QColor(self.edited_colors[key]), self, self.tr("Choisir une couleur")
         )
@@ -416,10 +472,11 @@ class ThemeEditorDialog(QDialog):
             self.set_color(key, color.name())
 
     def _on_hex_finished(self, key: str) -> None:
-        """FR : code #RRGGBB tapé à la main (le « # » peut être oublié) ; un
-             code incomplet est annulé.
-        EN : #RRGGBB code typed by hand (the "#" may be left out); an
+        """EN : #RRGGBB code typed by hand (the "#" may be left out); an
              incomplete code is reverted.
+        FR : code #RRGGBB tapé à la main (le « # » peut être oublié) ; un
+             code incomplet est annulé.
+        TR : elle yazılan #RRGGBB kodu ("#" yazılmayabilir); eksik bir kod geri alınır.
         """
         text = self.hex_edits[key].text().strip()
         if not text.startswith("#"):
@@ -436,7 +493,10 @@ class ThemeEditorDialog(QDialog):
         self._update_preview()
 
     def edited_theme(self) -> Theme:
-        """FR : le thème tel qu'il est dans l'éditeur. EN : the theme as in the editor."""
+        """EN : the theme as in the editor.
+        FR : le thème tel qu'il est dans l'éditeur.
+        TR : düzenleyicideki haliyle tema.
+        """
         return Theme(
             id=self.current.id,
             name=self.name_edit.text().strip(),
@@ -446,14 +506,20 @@ class ThemeEditorDialog(QDialog):
         )
 
     def _update_preview(self) -> None:
-        """FR : met à jour l'aperçu et l'avis de lisibilité. EN : update preview and readability."""
+        """EN : update preview and readability.
+        FR : met à jour l'aperçu et l'avis de lisibilité.
+        TR : önizlemeyi ve okunabilirliği güncelle.
+        """
         colors = self.edited_colors
-        # FR : RuneCast a déjà son propre thème : chaque élément de l'aperçu
-        #      reçoit donc ses couleurs une par une (palette + feuille de style
-        #      limitée à l'aperçu), sinon il garderait celles de RuneCast.
         # EN : RuneCast already has its own theme: each preview element is
         #      therefore given its colours one by one (palette + style sheet
         #      limited to the preview), otherwise it would keep RuneCast's.
+        # FR : RuneCast a déjà son propre thème : chaque élément de l'aperçu
+        #      reçoit donc ses couleurs une par une (palette + feuille de style
+        #      limitée à l'aperçu), sinon il garderait celles de RuneCast.
+        # TR : RuneCast'in zaten kendi teması var: bu yüzden önizlemenin her öğesine renkleri
+        #      tek tek verilir (palet + önizlemeyle sınırlı stil sayfası), aksi halde
+        #      RuneCast'inkini korurdu.
         palette = build_palette(colors)
         for widget in (self.preview, *self.preview.findChildren(QWidget)):
             widget.setPalette(palette)
@@ -483,20 +549,24 @@ class ThemeEditorDialog(QDialog):
 
     @staticmethod
     def ratio_text(ratio: float) -> str:
-        """FR : contraste écrit à la façon de la langue choisie (« 3,2:1 », « 3.2:1 »…).
+        """EN : contrast written the way of the chosen language ("3,2:1", "3.2:1"…).
 
-        EN : contrast written the way of the chosen language ("3,2:1", "3.2:1"…).
+        FR : contraste écrit à la façon de la langue choisie (« 3,2:1 », « 3.2:1 »…).
+
+        TR : seçilen dilin yazım biçimiyle karşıtlık ("3,2:1", "3.2:1"…).
         """
         locale = QLocale()
         return f"{locale.toString(ratio, 'f', 1)}:{locale.toString(1)}"
 
     # ------------------------------------------------------------------
-    # FR : Actions / EN : Actions
+    # EN : Actions / FR : Actions / TR : Eylemler
     # ------------------------------------------------------------------
     def duplicate(self) -> None:
-        """FR : crée un thème personnel à partir du thème affiché.
+        """EN : create a custom theme from the displayed theme.
 
-        EN : create a custom theme from the displayed theme.
+        FR : crée un thème personnel à partir du thème affiché.
+
+        TR : görüntülenen temadan bir özel tema oluştur.
         """
         if not self._handle_unsaved_changes():
             return
@@ -511,7 +581,10 @@ class ThemeEditorDialog(QDialog):
         self.themes_changed.emit()
 
     def save(self) -> bool:
-        """FR : enregistre le thème personnel affiché. EN : save the displayed custom theme."""
+        """EN : save the displayed custom theme.
+        FR : enregistre le thème personnel affiché.
+        TR : görüntülenen özel temayı kaydet.
+        """
         if self.current.builtin:
             return False
         theme = self.edited_theme()
@@ -535,18 +608,22 @@ class ThemeEditorDialog(QDialog):
         return True
 
     def use_current(self) -> None:
-        """FR : applique le thème affiché à RuneCast (en l'enregistrant d'abord).
+        """EN : apply the displayed theme to RuneCast (saving it first).
 
-        EN : apply the displayed theme to RuneCast (saving it first).
+        FR : applique le thème affiché à RuneCast (en l'enregistrant d'abord).
+
+        TR : görüntülenen temayı RuneCast'e uygula (önce kaydederek).
         """
         if self.dirty and not self.save():
             return
         self.theme_chosen.emit(self.current.id)
 
     def delete_current(self) -> None:
-        """FR : supprime le thème personnel affiché, après confirmation.
+        """EN : delete the displayed custom theme, after confirmation.
 
-        EN : delete the displayed custom theme, after confirmation.
+        FR : supprime le thème personnel affiché, après confirmation.
+
+        TR : onaydan sonra görüntülenen özel temayı sil.
         """
         if self.current.builtin:
             return
@@ -568,7 +645,10 @@ class ThemeEditorDialog(QDialog):
         self.themes_changed.emit()
 
     def import_file(self) -> None:
-        """FR : importe un fichier de thème (.json). EN : import a theme file (.json)."""
+        """EN : import a theme file (.json).
+        FR : importe un fichier de thème (.json).
+        TR : bir tema dosyasını (.json) içe aktar.
+        """
         if not self._handle_unsaved_changes():
             return
         path, _filter = QFileDialog.getOpenFileName(
@@ -603,9 +683,11 @@ class ThemeEditorDialog(QDialog):
         )
 
     def export_file(self) -> None:
-        """FR : exporte le thème affiché dans un fichier, pour le partager.
+        """EN : export the displayed theme to a file, to share it.
 
-        EN : export the displayed theme to a file, to share it.
+        FR : exporte le thème affiché dans un fichier, pour le partager.
+
+        TR : paylaşmak için görüntülenen temayı bir dosyaya dışa aktar.
         """
         path, _filter = QFileDialog.getSaveFileName(
             self,
@@ -617,10 +699,12 @@ class ThemeEditorDialog(QDialog):
             return
         destination = Path(path)
         if destination.suffix.lower() != ".json":
-            # FR : on ajoute « .json » ; si ce fichier existe déjà, on demande
-            #      avant de le remplacer (la fenêtre de Qt ne l'a pas fait).
             # EN : ".json" is added; if that file already exists, ask before
             #      replacing it (Qt's window did not).
+            # FR : on ajoute « .json » ; si ce fichier existe déjà, on demande
+            #      avant de le remplacer (la fenêtre de Qt ne l'a pas fait).
+            # TR : ".json" eklenir; o dosya zaten varsa değiştirmeden önce sorulur (Qt'nin
+            #      penceresi sormuyordu).
             destination = destination.with_name(destination.name + ".json")
             if destination.exists() and not self._confirm_replace(destination):
                 return
@@ -637,7 +721,10 @@ class ThemeEditorDialog(QDialog):
         logger.info("Thème exporté / Theme exported: %s -> %s", theme.id, destination)
 
     def _confirm_replace(self, path: Path) -> bool:
-        """FR : demande avant de remplacer un fichier. EN : ask before replacing a file."""
+        """EN : ask before replacing a file.
+        FR : demande avant de remplacer un fichier.
+        TR : bir dosyayı değiştirmeden önce sor.
+        """
         answer = QMessageBox.question(
             self,
             self.tr("Remplacer le fichier ?"),
@@ -648,12 +735,16 @@ class ThemeEditorDialog(QDialog):
         return answer == QMessageBox.StandardButton.Yes
 
     # ------------------------------------------------------------------
-    # FR : Modifications non enregistrées / EN : Unsaved changes
+    # EN : Unsaved changes
+    # FR : Modifications non enregistrées
+    # TR : Kaydedilmemiş değişiklikler
     # ------------------------------------------------------------------
     def _handle_unsaved_changes(self) -> bool:
-        """FR : propose d'enregistrer. Renvoie False si l'utilisateur annule.
+        """EN : offer to save. Returns False if the user cancels.
 
-        EN : offer to save. Returns False if the user cancels.
+        FR : propose d'enregistrer. Renvoie False si l'utilisateur annule.
+
+        TR : kaydetmeyi öner. Kullanıcı iptal ederse False döndürür.
         """
         if not self.dirty:
             return True
@@ -671,12 +762,17 @@ class ThemeEditorDialog(QDialog):
         if answer == QMessageBox.StandardButton.Save:
             return self.save()
         if answer == QMessageBox.StandardButton.Discard:
-            # FR : on revient à la version enregistrée. EN : back to the saved version.
+            # EN : back to the saved version.
+            # FR : on revient à la version enregistrée.
+            # TR : kaydedilmiş sürüme dönüş.
             self.select_theme(self.current.id, ask=False)
             return True
         return False
 
     def reject(self) -> None:
-        """FR : fermeture (bouton Fermer, Échap…). EN : closing (Close button, Esc…)."""
+        """EN : closing (Close button, Esc…).
+        FR : fermeture (bouton Fermer, Échap…).
+        TR : kapanış (Kapat düğmesi, Esc…).
+        """
         if self._handle_unsaved_changes():
             super().reject()

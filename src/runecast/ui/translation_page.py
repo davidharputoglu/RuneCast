@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,38 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Page « Traduction » / "Translation" page.
+""" "Translation" page / Page « Traduction » / "Çeviri" sayfası.
+
+EN : Choice of translation mode, and test of the whole chain: "Online"
+     (checked online engines, in order, falling back to the next one, then
+     to local translation) or "100 % local" (everything translated on this
+     PC, no sentence sent over the internet; internet is still used for
+     updates and model downloads). The page shows the order really used, and
+     allows a test: one line per sentence, "Translate", and each line says
+     which engine translated it. To check the fallback: start a long test,
+     then cut the Wi-Fi along the way.
 
 FR : Choix du mode de traduction, et essai de la chaîne complète :
        - « En ligne » : moteurs en ligne cochés, dans l'ordre, avec repli
@@ -39,14 +61,13 @@ FR : Choix du mode de traduction, et essai de la chaîne complète :
      l'a traduite. Pour vérifier le repli : lancer un long essai, puis
      couper le Wi-Fi en cours de route.
 
-EN : Choice of translation mode, and test of the whole chain: "Online"
-     (checked online engines, in order, falling back to the next one, then
-     to local translation) or "100 % local" (everything translated on this
-     PC, no sentence sent over the internet; internet is still used for
-     updates and model downloads). The page shows the order really used, and
-     allows a test: one line per sentence, "Translate", and each line says
-     which engine translated it. To check the fallback: start a long test,
-     then cut the Wi-Fi along the way.
+TR : Çeviri modunun seçimi ve tüm zincirin denenmesi: "Çevrim içi" (işaretli çevrim içi
+     motorlar, sırayla, gerekirse bir sonrakine, sonra yerel çeviriye geçilir) veya "%100 yerel"
+     (her şey bu bilgisayarda çevrilir, internet üzerinden hiçbir cümle gönderilmez; internet
+     yine de güncellemeler ve model indirmeleri için kullanılır). Sayfa gerçekten kullanılan
+     sırayı gösterir ve bir deneme yapmaya izin verir: cümle başına bir satır, "Çevir" ve her
+     satır onu hangi motorun çevirdiğini söyler. Yedeğe geçişi denetlemek için: uzun bir deneme
+     başlat, sonra yol üstünde Wi-Fi'yi kes.
 """
 
 from dataclasses import replace
@@ -92,7 +113,7 @@ from runecast.ui.tasks import TaskThread
 
 
 class TranslationPage(SettingsPage):
-    """Page « Traduction » / "Translation" page."""
+    """ "Translation" page / Page « Traduction » / "Çeviri" sayfası."""
 
     def __init__(self, paths: AppPaths) -> None:
         super().__init__()
@@ -194,7 +215,10 @@ class TranslationPage(SettingsPage):
         self._update_order()
 
     def engine_name(self, engine_id: str) -> str:
-        """FR : nom affiché d'un moteur. EN : display name of an engine."""
+        """EN : display name of an engine.
+        FR : nom affiché d'un moteur.
+        TR : bir motorun görünen adı.
+        """
         if engine_id in ENGINE_CLASSES:
             return ENGINE_CLASSES[engine_id].info.name
         names = {
@@ -208,7 +232,10 @@ class TranslationPage(SettingsPage):
         return MODE_LOCAL if self.local_radio.isChecked() else MODE_ONLINE
 
     def _update_order(self) -> None:
-        """FR : affiche l'ordre réellement utilisé. EN : show the order really used."""
+        """EN : show the order really used.
+        FR : affiche l'ordre réellement utilisé.
+        TR : gerçekten kullanılan sırayı göster.
+        """
         steps = []
         if self.mode() == MODE_ONLINE:
             steps = [
@@ -220,12 +247,14 @@ class TranslationPage(SettingsPage):
         self.order_label.setText(self.tr("Ordre utilisé : {order}").format(order=" → ".join(steps)))
 
     # ------------------------------------------------------------------
-    # FR : Essai / EN : Test
+    # EN : Test / FR : Essai / TR : Deneme
     # ------------------------------------------------------------------
     def start_test(self) -> None:
-        """FR : traduit les lignes avec la chaîne complète, en arrière-plan.
+        """EN : translate the lines with the whole chain, in the background.
 
-        EN : translate the lines with the whole chain, in the background.
+        FR : traduit les lignes avec la chaîne complète, en arrière-plan.
+
+        TR : replikleri tüm zincirle arka planda çevir.
         """
         lines = [line for line in self.lines_edit.toPlainText().splitlines() if line.strip()]
         if not lines or self.task is not None:
@@ -306,7 +335,7 @@ class TranslationPage(SettingsPage):
             self.task.wait()
 
     # ------------------------------------------------------------------
-    # FR : Réglages / EN : Settings
+    # EN : Settings / FR : Réglages / TR : Ayarlar
     # ------------------------------------------------------------------
     def load(self, settings: Settings) -> None:
         self.settings = settings

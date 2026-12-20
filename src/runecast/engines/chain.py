@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,42 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Chaîne de traduction avec repli automatique / Translation chain with automatic fallback.
+"""Translation chain with automatic fallback / Chaîne de traduction avec repli automatique /
+Otomatik yedeğe geçişli çeviri zinciri.
+
+EN : This is where everything meets: tag protection (step 11), cache (step
+     12), local engines (steps 13 and 15) and online engines (16). ONLINE
+     MODE: RuneCast tries the checked engines in the chosen order. If one
+     does not answer (internet cut, limit reached, key refused, service
+     down), it is set aside for the rest of the job and the next one takes
+     over; as a last resort, local translation. Work goes in small chunks:
+     if Wi-Fi is cut mid-translation, only the current chunk is redone,
+     locally. LOCAL MODE: only local engines are used, and a lock prevents
+     any connection to a translation service (internet stays usable for
+     updates and models). Each line says which engine translated it, or
+     "cache". A line whose tags did not survive is marked "to check".
 
 FR : C'est ici que tout se rejoint : protection des balises (étape 11),
      cache (étape 12), moteurs locaux (étapes 13 et 15) et en ligne (16).
@@ -43,19 +69,19 @@ FR : C'est ici que tout se rejoint : protection des balises (étape 11),
      Chaque ligne indique quel moteur l'a traduite, ou « cache ». Une ligne
      dont les balises n'ont pas survécu est marquée « à vérifier ».
 
-EN : This is where everything meets: tag protection (step 11), cache (step
-     12), local engines (steps 13 and 15) and online engines (16). ONLINE
-     MODE: RuneCast tries the checked engines in the chosen order. If one
-     does not answer (internet cut, limit reached, key refused, service
-     down), it is set aside for the rest of the job and the next one takes
-     over; as a last resort, local translation. Work goes in small chunks:
-     if Wi-Fi is cut mid-translation, only the current chunk is redone,
-     locally. LOCAL MODE: only local engines are used, and a lock prevents
-     any connection to a translation service (internet stays usable for
-     updates and models). Each line says which engine translated it, or
-     "cache". A line whose tags did not survive is marked "to check".
+TR : Her şey burada buluşur: etiket koruması (11. adım), önbellek (12. adım), yerel motorlar
+     (13. ve 15. adımlar) ve çevrim içi motorlar (16). ÇEVRİM İÇİ MOD: RuneCast işaretli
+     motorları seçilen sırayla dener. Biri yanıt vermezse (internet kesildi, sınıra ulaşıldı,
+     anahtar reddedildi, hizmet çöktü) işin geri kalanı için kenara alınır ve bir sonraki
+     devralır; son çare olarak yerel çeviri. Çalışma küçük parçalar halinde ilerler: çeviri
+     ortasında Wi-Fi kesilirse yalnızca o anki parça yerel olarak yeniden yapılır. YEREL MOD:
+     yalnızca yerel motorlar kullanılır ve bir kilit, bir çeviri hizmetine her türlü bağlantıyı
+     engeller (internet güncellemeler ve modeller için kullanılabilir kalır). Her replik onu
+     hangi motorun çevirdiğini veya "cache" olduğunu söyler. Etiketleri sağlam kalmayan bir
+     replik "kontrol edilecek" olarak işaretlenir.
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import logging
@@ -80,38 +106,47 @@ from runecast.engines.online import (
 
 logger = logging.getLogger(__name__)
 
-# FR : Modes de traduction. EN : Translation modes.
+# EN : Translation modes. FR : Modes de traduction. TR : Çeviri modları.
 MODE_ONLINE = "online"
 MODE_LOCAL = "local"
-# FR : Taille des paquets de lignes. EN : Size of line chunks.
+# EN : Size of line chunks. FR : Taille des paquets de lignes. TR : Replik parçalarının boyutu.
 CHUNK_SIZE = 20
-# FR : Nom donné aux traductions reprises du cache. EN : Name for cached translations.
+# EN : Name for cached translations.
+# FR : Nom donné aux traductions reprises du cache.
+# TR : Önbellekteki çeviriler için ad.
 FROM_CACHE = "cache"
-# FR : Problème : un terme imposé du glossaire manque. EN : Problem: an imposed term is missing.
+# EN : Problem: an imposed term is missing.
+# FR : Problème : un terme imposé du glossaire manque.
+# TR : Sorun: dayatılan bir terim eksik.
 PROBLEM_GLOSSARY = "glossary"
 
 
 @dataclass
 class LineResult:
-    """Résultat d'une ligne / Result of one line."""
+    """Result of one line / Résultat d'une ligne / Bir repliğin sonucu."""
 
     source: str
     text: str
     ok: bool
-    engine: str  # FR : moteur utilisé, ou « cache » / EN : engine used, or "cache"
+    # EN : engine used, or "cache"
+    # FR : moteur utilisé, ou « cache »
+    # TR : kullanılan motor veya "cache"
+    engine: str
     problems: list[str] = field(default_factory=list)
 
 
 @dataclass
 class ChainEvent:
-    """Un moteur mis de côté pendant le travail / An engine set aside during the job."""
+    """An engine set aside during the job / Un moteur mis de côté pendant le travail /
+    İş sırasında kenara alınan bir motor.
+    """
 
     engine: str
     reason: str
 
 
 class EngineChain:
-    """Moteurs à essayer dans l'ordre / Engines to try in order."""
+    """Engines to try in order / Moteurs à essayer dans l'ordre / Sırayla denenecek motorlar."""
 
     def __init__(
         self,
@@ -120,15 +155,19 @@ class EngineChain:
         mode: str = MODE_ONLINE,
     ) -> None:
         self.mode = mode
-        # FR : en mode local, les moteurs en ligne ne sont même pas gardés.
         # EN : in local mode, online engines are not even kept.
+        # FR : en mode local, les moteurs en ligne ne sont même pas gardés.
+        # TR : yerel modda çevrim içi motorlar tutulmaz bile.
         online = [] if mode == MODE_LOCAL else [e for e in online_engines if e.online]
         self.engines: list[Engine] = [*online, *[e for e in local_engines if not e.online]]
         self.events: list[ChainEvent] = []
         self._down: set[str] = set()
 
     def candidates(self, source_lang: str, target_lang: str) -> list[Engine]:
-        """FR : moteurs encore disponibles pour ces langues. EN : engines still available."""
+        """EN : engines still available.
+        FR : moteurs encore disponibles pour ces langues.
+        TR : hâlâ kullanılabilen motorlar.
+        """
         return [
             engine
             for engine in self.engines
@@ -136,7 +175,10 @@ class EngineChain:
         ]
 
     def set_aside(self, engine: Engine, reason: str) -> None:
-        """FR : met un moteur de côté pour la suite du travail. EN : set an engine aside."""
+        """EN : set an engine aside.
+        FR : met un moteur de côté pour la suite du travail.
+        TR : bir motoru kenara al.
+        """
         self._down.add(engine.engine_id)
         self.events.append(ChainEvent(engine.engine_id, reason))
         logger.warning(
@@ -152,14 +194,16 @@ class EngineChain:
         target_lang: str,
         glossary: Glossary | None = None,
     ) -> list[LineResult]:
-        """Traduit un paquet de lignes / Translate a chunk of lines.
+        """Translate a chunk of lines / Traduit un paquet de lignes / Bir replik parçasını çevir.
 
-        FR : Essaie chaque moteur disponible jusqu'à ce que l'un réussisse.
-             Les termes du glossaire sont protégés comme les balises, puis
-             remplacés par leur traduction imposée.
         EN : Tries each available engine until one succeeds. Glossary terms
              are protected like tags, then replaced by their imposed
              translation.
+        FR : Essaie chaque moteur disponible jusqu'à ce que l'un réussisse.
+             Les termes du glossaire sont protégés comme les balises, puis
+             remplacés par leur traduction imposée.
+        TR : Biri başarılı olana kadar kullanılabilen her motoru dener. Sözlük terimleri
+             etiketler gibi korunur, sonra dayatılan çevirileriyle değiştirilir.
         """
         use_glossary = glossary is not None and glossary.applies_to(source_lang, target_lang)
         for engine in self.candidates(source_lang, target_lang):
@@ -178,8 +222,9 @@ class EngineChain:
             results = []
             for line, item in zip(lines, protected, strict=True):
                 if not item.translatable:
-                    # FR : rien à traduire (balises, termes imposés seuls…).
                     # EN : nothing to translate (tags, imposed terms only…).
+                    # FR : rien à traduire (balises, termes imposés seuls…).
+                    # TR : çevrilecek bir şey yok (yalnızca etiketler, dayatılan terimler…).
                     restored = restore(item.masked, item)
                     results.append(LineResult(line, restored.text, True, engine.engine_id))
                     continue
@@ -208,17 +253,21 @@ def translate_texts(
     chunk_size: int = CHUNK_SIZE,
     glossary: Glossary | None = None,
 ) -> list[LineResult | None]:
-    """Traduit des lignes, avec cache et repli / Translate lines, with cache and fallback.
+    """Translate lines, with cache and fallback / Traduit des lignes, avec cache et repli /
+    Replikleri önbellek ve yedeğe geçişle çevir.
 
+    EN : Identical lines are translated once; those already in the cache are
+         taken from it. If cancelled, untranslated lines are None. Only
+         problem-free translations enter the cache. Lines holding a glossary
+         term skip the cache (their translation depends on the glossary).
     FR : Les lignes identiques ne sont traduites qu'une fois ; celles déjà
          dans le cache n'en sortent pas. En cas d'annulation, les lignes non
          traduites valent None. Seules les traductions sans problème entrent
          dans le cache. Les lignes qui contiennent un terme du glossaire ne
          passent pas par le cache (leur traduction dépend du glossaire).
-    EN : Identical lines are translated once; those already in the cache are
-         taken from it. If cancelled, untranslated lines are None. Only
-         problem-free translations enter the cache. Lines holding a glossary
-         term skip the cache (their translation depends on the glossary).
+    TR : Aynı replikler bir kez çevrilir; önbellekte olanlar oradan alınır. İptal edilirse
+         çevrilmemiş replikler None olur. Önbelleğe yalnızca sorunsuz çeviriler girer. Bir
+         sözlük terimi içeren replikler önbelleği atlar (çevirileri sözlüğe bağlıdır).
     """
     unique = list(dict.fromkeys(texts))
     results: dict[str, LineResult] = {}
@@ -274,12 +323,15 @@ def translate_texts(
 
 
 def build_chain(settings: Settings, paths: AppPaths) -> EngineChain:
-    """Prépare la chaîne selon les réglages / Build the chain from the settings.
+    """Build the chain from the settings / Prépare la chaîne selon les réglages /
+    Zinciri ayarlardan oluştur.
 
-    FR : Moteurs en ligne cochés (dans l'ordre), puis modèles Argos, puis
-         NLLB-200. En mode local, le verrou réseau est fermé.
     EN : Checked online engines (in order), then Argos models, then NLLB-200.
          In local mode, the network lock is closed.
+    FR : Moteurs en ligne cochés (dans l'ordre), puis modèles Argos, puis
+         NLLB-200. En mode local, le verrou réseau est fermé.
+    TR : İşaretli çevrim içi motorlar (sırayla), sonra Argos modelleri, sonra NLLB-200. Yerel
+         modda ağ kilidi kapalıdır.
     """
     local_only = settings.translation_mode == MODE_LOCAL
     allow_online_translation(not local_only)

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,15 +17,38 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests des thèmes / Theme tests.
+"""Theme tests / Tests des thèmes / Tema testleri.
 
-FR : Vérifie les 4 thèmes intégrés (complets, lisibles selon la norme WCAG),
-     la détection des fichiers de thème incorrects, et le changement de thème
-     en direct depuis le menu Affichage.
 EN : Checks the 4 built-in themes (complete, readable per the WCAG standard),
      detection of incorrect theme files, and live theme switching from the
      View menu.
+FR : Vérifie les 4 thèmes intégrés (complets, lisibles selon la norme WCAG),
+     la détection des fichiers de thème incorrects, et le changement de thème
+     en direct depuis le menu Affichage.
+TR : 4 yerleşik temayı (eksiksiz, WCAG standardına göre okunabilir), hatalı tema dosyalarının
+     algılanmasını ve Görünüm menüsünden canlı tema değişimini denetler.
 """
 
 import gc
@@ -54,13 +69,19 @@ BUILTIN = themes.builtin_themes()
 
 @pytest.fixture
 def back_to_turquoise(qapp: QApplication):
-    """FR : remet le thème Turquoise après le test. EN : restore Turquoise after the test."""
+    """EN : restore Turquoise after the test.
+    FR : remet le thème Turquoise après le test.
+    TR : testten sonra Turkuaz'ı geri getir.
+    """
     yield
     apply_theme(qapp, BUILTIN[themes.DEFAULT_THEME])
 
 
 def test_the_four_builtin_themes_exist() -> None:
-    """FR : Turquoise, Noir, Sombre et Clair, dans cet ordre. EN : the 4 themes, in order."""
+    """EN : the 4 themes, in order.
+    FR : Turquoise, Noir, Sombre et Clair, dans cet ordre.
+    TR : 4 tema, sırayla.
+    """
     assert list(BUILTIN) == ["turquoise", "noir", "sombre", "clair"]
     assert themes.DEFAULT_THEME == "turquoise"
     assert all(theme.builtin for theme in BUILTIN.values())
@@ -70,9 +91,11 @@ def test_the_four_builtin_themes_exist() -> None:
 
 @pytest.mark.parametrize("theme_id", themes.BUILTIN_THEME_IDS)
 def test_builtin_themes_are_readable(theme_id: str) -> None:
-    """FR : texte, liens et sélection sont bien lisibles (contraste ≥ 4,5).
+    """EN : text, links and selection are easily readable (contrast ≥ 4.5).
 
-    EN : text, links and selection are easily readable (contrast ≥ 4.5).
+    FR : texte, liens et sélection sont bien lisibles (contraste ≥ 4,5).
+
+    TR : metin, bağlantılar ve seçim kolayca okunuyor (karşıtlık ≥ 4,5).
     """
     colors = BUILTIN[theme_id].colors
     for foreground, background in (
@@ -89,13 +112,19 @@ def test_builtin_themes_are_readable(theme_id: str) -> None:
 
 
 def test_contrast_ratio_reference_values() -> None:
-    """FR : valeurs de référence de la norme. EN : reference values of the standard."""
+    """EN : reference values of the standard.
+    FR : valeurs de référence de la norme.
+    TR : standardın başvuru değerleri.
+    """
     assert themes.contrast_ratio("#000000", "#FFFFFF") == pytest.approx(21.0)
     assert themes.contrast_ratio("#777777", "#777777") == pytest.approx(1.0)
 
 
 def _valid_data() -> dict:
-    """FR : contenu d'un thème correct. EN : content of a valid theme."""
+    """EN : content of a valid theme.
+    FR : contenu d'un thème correct.
+    TR : geçerli bir temanın içeriği.
+    """
     turquoise = BUILTIN["turquoise"]
     return {
         "format": themes.THEME_FORMAT,
@@ -107,7 +136,7 @@ def _valid_data() -> dict:
 
 
 def test_valid_theme_file_is_read(tmp_path: Path) -> None:
-    """FR : un thème correct est lu. EN : a valid theme is read."""
+    """EN : a valid theme is read. FR : un thème correct est lu. TR : geçerli bir tema okunuyor."""
     path = tmp_path / "mon-theme.json"
     path.write_text(json.dumps(_valid_data()), encoding="utf-8")
     theme = themes.load_theme_file(path)
@@ -125,14 +154,20 @@ def test_valid_theme_file_is_read(tmp_path: Path) -> None:
     ],
 )
 def test_wrong_theme_is_refused(broken: dict) -> None:
-    """FR : un thème incorrect est refusé avec une explication. EN : refused with a reason."""
+    """EN : refused with a reason.
+    FR : un thème incorrect est refusé avec une explication.
+    TR : bir nedenle reddediliyor.
+    """
     data = _valid_data() | broken
     with pytest.raises(themes.ThemeError):
         themes.theme_from_dict(data)
 
 
 def test_theme_with_bad_colour_is_refused() -> None:
-    """FR : une couleur mal écrite est refusée. EN : a badly written colour is refused."""
+    """EN : a badly written colour is refused.
+    FR : une couleur mal écrite est refusée.
+    TR : kötü yazılmış bir renk reddediliyor.
+    """
     data = _valid_data()
     data["colors"]["text"] = "blanc"
     with pytest.raises(themes.ThemeError, match="text"):
@@ -140,7 +175,10 @@ def test_theme_with_bad_colour_is_refused() -> None:
 
 
 def test_unknown_theme_falls_back_to_turquoise() -> None:
-    """FR : thème inconnu : Turquoise. EN : unknown theme: Turquoise."""
+    """EN : unknown theme: Turquoise.
+    FR : thème inconnu : Turquoise.
+    TR : bilinmeyen tema: Turkuaz.
+    """
     assert themes.find_theme("n-existe-pas", BUILTIN).id == "turquoise"
 
 
@@ -148,9 +186,11 @@ def test_unknown_theme_falls_back_to_turquoise() -> None:
 def test_menu_switches_theme_live_and_saves_it(
     qtbot, custom_paths, qapp, back_to_turquoise, theme_id: str
 ) -> None:
-    """FR : le menu Affichage → Thème change le thème aussitôt et l'enregistre.
+    """EN : the View → Theme menu switches the theme immediately and saves it.
 
-    EN : the View → Theme menu switches the theme immediately and saves it.
+    FR : le menu Affichage → Thème change le thème aussitôt et l'enregistre.
+
+    TR : Görünüm → Tema menüsü temayı hemen değiştiriyor ve kaydediyor.
     """
     window = main_window.MainWindow(custom_paths, Settings())
     qtbot.addWidget(window)
@@ -165,9 +205,11 @@ def test_menu_switches_theme_live_and_saves_it(
 
 
 def test_theme_menu_names_are_translated(qtbot, custom_paths) -> None:
-    """FR : les noms des thèmes s'affichent (en français par défaut).
+    """EN : theme names are displayed (in French by default).
 
-    EN : theme names are displayed (in French by default).
+    FR : les noms des thèmes s'affichent (en français par défaut).
+
+    TR : tema adları gösteriliyor (varsayılan olarak Fransızca).
     """
     window = main_window.MainWindow(custom_paths, Settings())
     qtbot.addWidget(window)
@@ -178,17 +220,23 @@ def test_theme_menu_names_are_translated(qtbot, custom_paths) -> None:
 
 @pytest.mark.parametrize("theme_id", themes.BUILTIN_THEME_IDS)
 def test_check_boxes_are_visible(qtbot, qapp, back_to_turquoise, theme_id: str) -> None:
-    """FR : le contour d'une case à cocher vide se voit bien sur chaque thème
-         (avec Fusion seul, il disparaissait sur le thème Noir).
-    EN : the outline of an empty check box is clearly visible on every theme
+    """EN : the outline of an empty check box is clearly visible on every theme
          (with Fusion alone, it disappeared on the Black theme).
+    FR : le contour d'une case à cocher vide se voit bien sur chaque thème
+         (avec Fusion seul, il disparaissait sur le thème Noir).
+    TR : boş bir onay kutusunun kenar çizgisi her temada açıkça görünüyor (yalnızca Fusion ile
+         Siyah temada kayboluyordu).
     """
     theme = BUILTIN[theme_id]
     apply_theme(qapp, theme)
-    # FR : le style doit rester en vie même après un nettoyage de la mémoire.
     # EN : the style must stay alive even after a memory clean-up.
+    # FR : le style doit rester en vie même après un nettoyage de la mémoire.
+    # TR : stil bir bellek temizliğinden sonra bile canlı kalmalı.
     gc.collect()
-    box = QCheckBox()  # FR : sans texte : on ne mesure que la case / EN : no text: box only
+    # EN : no text: box only
+    # FR : sans texte : on ne mesure que la case
+    # TR : metin yok: yalnızca kutu
+    box = QCheckBox()
     qtbot.addWidget(box)
     box.show()
     image = box.grab().toImage()

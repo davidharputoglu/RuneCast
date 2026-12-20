@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,36 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Fenêtre « Paramètres » / "Settings" window.
+""" "Settings" window / Fenêtre « Paramètres » / "Ayarlar" penceresi.
+
+EN : Gathers all RuneCast settings, sorted into pages (list on the left,
+     content on the right). Three buttons, as in most software: "OK" applies
+     and closes; "Apply" applies without closing; "Cancel" closes without
+     changing anything that was not applied. Each page can read the settings
+     (load) and write its values into them (store). Later steps will add
+     their own pages (translation, models, engines…) the same way.
 
 FR : Rassemble tous les réglages de RuneCast, rangés par pages (liste à
      gauche, contenu à droite). Trois boutons, comme dans la plupart des
@@ -38,12 +58,11 @@ FR : Rassemble tous les réglages de RuneCast, rangés par pages (liste à
      (store). Les étapes suivantes ajouteront leurs propres pages
      (traduction, modèles, moteurs…) de la même façon.
 
-EN : Gathers all RuneCast settings, sorted into pages (list on the left,
-     content on the right). Three buttons, as in most software: "OK" applies
-     and closes; "Apply" applies without closing; "Cancel" closes without
-     changing anything that was not applied. Each page can read the settings
-     (load) and write its values into them (store). Later steps will add
-     their own pages (translation, models, engines…) the same way.
+TR : Tüm RuneCast ayarlarını sayfalara ayrılmış olarak toplar (solda liste, sağda içerik). Çoğu
+     yazılımda olduğu gibi üç düğme: "Tamam" uygular ve kapatır; "Uygula" kapatmadan uygular;
+     "İptal" uygulanmamış hiçbir şeyi değiştirmeden kapatır. Her sayfa ayarları okuyabilir
+     (load) ve değerlerini onlara yazabilir (store). Sonraki adımlar kendi sayfalarını (çeviri,
+     modeller, motorlar…) aynı şekilde ekleyecek.
 """
 
 from collections.abc import Callable
@@ -79,13 +98,16 @@ from runecast.ui.translation_page import TranslationPage
 
 
 class GeneralPage(SettingsPage):
-    """Page « Général » : langue et thème / "General" page: language and theme."""
+    """ "General" page: language and theme / Page « Général » : langue et thème /
+    "Genel" sayfası: dil ve tema.
+    """
 
     def __init__(self, theme_name: Callable[[Theme], str]) -> None:
         super().__init__()
         self.setObjectName("generalPage")
-        # FR : fonction qui donne le nom affiché d'un thème (traduit pour les
-        #      thèmes intégrés). EN : function giving a theme's display name.
+        # EN : function giving a theme's display name.
+        # FR : fonction qui donne le nom affiché d'un thème (traduit pour les thèmes intégrés).
+        # TR : bir temanın görünen adını veren işlev.
         self.theme_name = theme_name
         self.themes: dict[str, Theme] = {}
         self.language_combo = QComboBox()
@@ -130,7 +152,10 @@ class GeneralPage(SettingsPage):
         self.set_themes(self.themes, self.theme_combo.currentData())
 
     def set_themes(self, themes: dict[str, Theme], selected: str | None) -> None:
-        """FR : (re)remplit la liste des thèmes. EN : (re)fill the theme list."""
+        """EN : (re)fill the theme list.
+        FR : (re)remplit la liste des thèmes.
+        TR : tema listesini (yeniden) doldur.
+        """
         self.themes = themes
         self.theme_combo.clear()
         for theme in themes.values():
@@ -150,7 +175,7 @@ class GeneralPage(SettingsPage):
 
 
 class WindowPage(SettingsPage):
-    """Page « Fenêtre » / "Window" page."""
+    """ "Window" page / Page « Fenêtre » / "Pencere" sayfası."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -177,7 +202,7 @@ class WindowPage(SettingsPage):
 
 
 class FoldersLogPage(SettingsPage):
-    """Page « Dossiers et journal » / "Folders and log" page."""
+    """ "Folders and log" page / Page « Dossiers et journal » / "Klasörler ve günlük" sayfası."""
 
     def __init__(self, paths: AppPaths) -> None:
         super().__init__()
@@ -234,7 +259,10 @@ class FoldersLogPage(SettingsPage):
         self.show_paths(self.paths)
 
     def show_paths(self, paths: AppPaths) -> None:
-        """FR : affiche les dossiers utilisés. EN : show the folders in use."""
+        """EN : show the folders in use.
+        FR : affiche les dossiers utilisés.
+        TR : kullanılan klasörleri göster.
+        """
         self.paths = paths
         self.settings_folder_label.setText(
             self.tr("Réglages : {folder}").format(folder=keep_left_to_right(str(paths.config_dir)))
@@ -251,12 +279,14 @@ class FoldersLogPage(SettingsPage):
 
 
 class CachePage(SettingsPage):
-    """Page « Cache des traductions » / "Translation cache" page.
+    """ "Translation cache" page / Page « Cache des traductions » / "Çeviri önbelleği" sayfası.
 
-    FR : Montre ce que contient le cache et l'historique, et permet de les
-         vider (après confirmation). Ces boutons agissent tout de suite.
     EN : Shows what the cache and the history hold, and lets the user empty
          them (after confirmation). These buttons act at once.
+    FR : Montre ce que contient le cache et l'historique, et permet de les
+         vider (après confirmation). Ces boutons agissent tout de suite.
+    TR : Önbelleğin ve geçmişin içeriğini gösterir ve kullanıcının onları (onaydan sonra)
+         boşaltmasına izin verir. Bu düğmeler hemen etki eder.
     """
 
     def __init__(self, paths: AppPaths) -> None:
@@ -304,15 +334,17 @@ class CachePage(SettingsPage):
         self.refresh()
 
     def _cache(self) -> TranslationCache | None:
-        """FR : ouvre la base si elle existe déjà (sans la créer pour rien).
+        """EN : open the base if it already exists (without creating it for nothing).
 
-        EN : open the base if it already exists (without creating it for nothing).
+        FR : ouvre la base si elle existe déjà (sans la créer pour rien).
+
+        TR : veritabanı zaten varsa aç (boş yere oluşturmadan).
         """
         path = cache_file(self.paths.data_dir)
         return TranslationCache(path) if path.exists() else None
 
     def refresh(self) -> None:
-        """FR : met à jour les chiffres. EN : update the figures."""
+        """EN : update the figures. FR : met à jour les chiffres. TR : rakamları güncelle."""
         translations = history = size = 0
         cache = self._cache()
         if cache is not None:
@@ -336,7 +368,10 @@ class CachePage(SettingsPage):
         return answer == QMessageBox.StandardButton.Yes
 
     def clear_cache(self) -> None:
-        """FR : vide le cache, après confirmation. EN : empty the cache, after confirmation."""
+        """EN : empty the cache, after confirmation.
+        FR : vide le cache, après confirmation.
+        TR : onaydan sonra önbelleği boşalt.
+        """
         if not self._confirm(
             self.tr("Vider le cache ?"),
             self.tr(
@@ -352,7 +387,10 @@ class CachePage(SettingsPage):
         self.refresh()
 
     def clear_history(self) -> None:
-        """FR : vide l'historique (après confirmation). EN : empty the history (confirmed)."""
+        """EN : empty the history (confirmed).
+        FR : vide l'historique (après confirmation).
+        TR : geçmişi boşalt (onaylı).
+        """
         if not self._confirm(
             self.tr("Vider l'historique ?"),
             self.tr("L'historique des traductions sera effacé définitivement. Continuer ?"),
@@ -365,7 +403,7 @@ class CachePage(SettingsPage):
         self.refresh()
 
     def show_paths(self, paths: AppPaths) -> None:
-        """FR : les données ont changé de dossier. EN : the data moved."""
+        """EN : the data moved. FR : les données ont changé de dossier. TR : veriler taşındı."""
         self.paths = paths
         self.refresh()
 
@@ -373,16 +411,21 @@ class CachePage(SettingsPage):
         self.refresh()
 
     def store(self, settings: Settings) -> None:
-        """FR : aucun réglage sur cette page. EN : no setting on this page."""
+        """EN : no setting on this page.
+        FR : aucun réglage sur cette page.
+        TR : bu sayfada ayar yok.
+        """
 
 
 class SettingsDialog(QDialog):
-    """Fenêtre « Paramètres » / "Settings" window."""
+    """ "Settings" window / Fenêtre « Paramètres » / "Ayarlar" penceresi."""
 
-    # FR : nouveaux réglages à appliquer (une copie : les réglages en cours ne
-    #      sont jamais modifiés par la fenêtre elle-même).
     # EN : new settings to apply (a copy: the current settings are never
     #      changed by the window itself).
+    # FR : nouveaux réglages à appliquer (une copie : les réglages en cours ne
+    #      sont jamais modifiés par la fenêtre elle-même).
+    # TR : uygulanacak yeni ayarlar (bir kopya: geçerli ayarlar asla pencerenin kendisi
+    #      tarafından değiştirilmez).
     applied = Signal(object)
 
     def __init__(
@@ -448,15 +491,20 @@ class SettingsDialog(QDialog):
         return self.buttons.button(QDialogButtonBox.StandardButton.Apply)
 
     def load(self, settings: Settings) -> None:
-        """FR : affiche des réglages dans toutes les pages. EN : show settings in every page."""
+        """EN : show settings in every page.
+        FR : affiche des réglages dans toutes les pages.
+        TR : ayarları her sayfada göster.
+        """
         self.settings = settings
         for page in self.pages:
             page.load(settings)
 
     def edited_settings(self) -> Settings:
-        """FR : copie des réglages avec les valeurs de la fenêtre.
+        """EN : copy of the settings with the window's values.
 
-        EN : copy of the settings with the window's values.
+        FR : copie des réglages avec les valeurs de la fenêtre.
+
+        TR : pencerenin değerleriyle ayarların kopyası.
         """
         edited = replace(self.settings, extra=dict(self.settings.extra))
         for page in self.pages:
@@ -464,34 +512,48 @@ class SettingsDialog(QDialog):
         return edited
 
     def apply(self) -> None:
-        """FR : applique les changements, sans fermer. EN : apply the changes, without closing."""
+        """EN : apply the changes, without closing.
+        FR : applique les changements, sans fermer.
+        TR : değişiklikleri kapatmadan uygula.
+        """
         edited = self.edited_settings()
         self.settings = edited
         self.applied.emit(edited)
 
     def accept(self) -> None:
-        """FR : « OK » : appliquer puis fermer. EN : "OK": apply then close."""
+        """EN : "OK": apply then close.
+        FR : « OK » : appliquer puis fermer.
+        TR : "Tamam": uygula, sonra kapat.
+        """
         self.apply()
         super().accept()
 
     def done(self, result: int) -> None:
-        """FR : fermeture (OK, Annuler, Échap) : chaque page s'arrête proprement.
+        """EN : closing (OK, Cancel, Esc): every page stops cleanly.
 
-        EN : closing (OK, Cancel, Esc): every page stops cleanly.
+        FR : fermeture (OK, Annuler, Échap) : chaque page s'arrête proprement.
+
+        TR : kapanış (Tamam, İptal, Esc): her sayfa düzgünce durur.
         """
         for page in self.pages:
             page.shutdown()
         super().done(result)
 
     def retranslate(self) -> None:
-        """FR : (re)pose les textes dans la langue actuelle. EN : (re)set every text."""
+        """EN : (re)set every text.
+        FR : (re)pose les textes dans la langue actuelle.
+        TR : tüm metinleri (yeniden) ayarla.
+        """
         self.setWindowTitle(self.tr("Paramètres"))
         for index, page in enumerate(self.pages):
             page.retranslate()
             self.page_list.item(index).setText(page.title())
 
-    def changeEvent(self, event: QEvent) -> None:  # noqa: N802 (nom imposé par Qt)
-        """FR : la langue a changé (bouton Appliquer). EN : the language changed (Apply)."""
+    def changeEvent(self, event: QEvent) -> None:  # noqa: N802 (name required by Qt / nom imposé par Qt / Qt'nin zorunlu kıldığı ad)
+        """EN : the language changed (Apply).
+        FR : la langue a changé (bouton Appliquer).
+        TR : dil değişti (Uygula).
+        """
         if event.type() == QEvent.Type.LanguageChange:
             self.retranslate()
         super().changeEvent(event)

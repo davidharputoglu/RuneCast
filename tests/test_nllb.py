@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,18 +17,43 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests du modèle étendu NLLB-200 (étape 15).
+"""NLLB-200 extended model tests (step 15) / Tests du modèle étendu NLLB-200 (étape 15) /
+NLLB-200 genişletilmiş model testleri (15. adım).
 
+EN : The real model (630 MB) is tried by GitHub ("Models" check). Here, fake
+     files are used: pinned sheet, checked download, complete-or-nothing
+     installation, shape of the sentences sent to the model, and above all
+     that nothing is downloaded without the license being accepted.
 FR : Le vrai modèle (630 Mo) est essayé par GitHub (test « Modèles » :
      anglais → kazakh, ouzbek, turkmène, tatar, ouïghour). Ici, on vérifie
      avec des fichiers factices : fiche figée, téléchargement vérifié,
      installation complète ou rien, format des phrases envoyées au modèle,
      et surtout que rien n'est téléchargé sans acceptation de la licence.
-EN : The real model (630 MB) is tried by GitHub ("Models" check). Here, fake
-     files are used: pinned sheet, checked download, complete-or-nothing
-     installation, shape of the sentences sent to the model, and above all
-     that nothing is downloaded without the license being accepted.
+TR : Gerçek model (630 MB) GitHub tarafından denenir ("Models" denetimi). Burada sahte dosyalar
+     kullanılır: sabitlenmiş kart, denetlenen indirme, ya hep ya hiç kurulum, modele gönderilen
+     cümlelerin biçimi ve hepsinden önemlisi, lisans kabul edilmeden hiçbir şeyin indirilmemesi.
 """
 
 import hashlib
@@ -66,7 +83,10 @@ from runecast.ui.models_page import ModelsPage
 
 
 def test_catalog_is_pinned() -> None:
-    """FR : fiche figée sur une révision précise, avec licence. EN : pinned sheet, license."""
+    """EN : pinned sheet, license.
+    FR : fiche figée sur une révision précise, avec licence.
+    TR : sabitlenmiş kart, lisans.
+    """
     catalog = load_nllb_catalog()
     assert re.fullmatch(r"[0-9a-f]{40}", catalog.revision)
     assert catalog.license == "CC-BY-NC-4.0"
@@ -81,9 +101,11 @@ def test_catalog_is_pinned() -> None:
 
 
 def test_turkic_languages_are_covered() -> None:
-    """FR : les 8 langues turciques et les 15 langues de l'interface sont là.
+    """EN : the 8 Turkic languages and the 15 interface languages are there.
 
-    EN : the 8 Turkic languages and the 15 interface languages are there.
+    FR : les 8 langues turciques et les 15 langues de l'interface sont là.
+
+    TR : 8 Türk dili ve 15 arayüz dili mevcut.
     """
     for code in (
         "tr",
@@ -107,7 +129,10 @@ def test_turkic_languages_are_covered() -> None:
 
 @pytest.fixture
 def files(tmp_path: Path, tokenizer_file: Path) -> dict[str, bytes]:
-    """FR : contenu des 4 fichiers factices. EN : content of the 4 fake files."""
+    """EN : content of the 4 fake files.
+    FR : contenu des 4 fichiers factices.
+    TR : 4 sahte dosyanın içeriği.
+    """
     return {
         "config.json": b"{}",
         "shared_vocabulary.txt": b"a\nb\n",
@@ -117,9 +142,11 @@ def files(tmp_path: Path, tokenizer_file: Path) -> dict[str, bytes]:
 
 
 def _store(tmp_path: Path, files: dict[str, bytes], wrong: str | None = None) -> NllbStore:
-    """FR : modèle factice dont la fiche connaît les vraies empreintes.
+    """EN : fake model whose sheet knows the real fingerprints.
 
-    EN : fake model whose sheet knows the real fingerprints.
+    FR : modèle factice dont la fiche connaît les vraies empreintes.
+
+    TR : kartı gerçek parmak izlerini bilen sahte model.
     """
     catalog = load_nllb_catalog()
     sheet = replace(
@@ -144,22 +171,29 @@ def _server(files: dict[str, bytes]) -> httpx.Client:
 
 
 def test_install_and_remove(tmp_path, files) -> None:
-    """FR : les 4 fichiers sont téléchargés, vérifiés, puis installés ensemble.
+    """EN : the 4 files are downloaded, checked, then installed together.
 
-    EN : the 4 files are downloaded, checked, then installed together.
+    FR : les 4 fichiers sont téléchargés, vérifiés, puis installés ensemble.
+
+    TR : 4 dosya indiriliyor, denetleniyor, sonra birlikte kuruluyor.
     """
     store = _store(tmp_path, files)
     steps: list[tuple[int, int]] = []
     store.install(progress=lambda d, t: steps.append((d, t)), client=_server(files))
     assert store.installed() and store.verify()
     assert steps[-1] == (sum(map(len, files.values())), sum(map(len, files.values())))
-    assert store.size() > sum(map(len, files.values()))  # FR : + fiche d'installation
+    assert store.size() > sum(
+        map(len, files.values())
+    )  # EN : + install sheet / FR : + fiche d'installation / TR : + kurulum kartı
     store.remove()
     assert not store.installed()
 
 
 def test_bad_file_installs_nothing(tmp_path, files) -> None:
-    """FR : un fichier à l'empreinte fausse : rien n'est installé. EN : nothing installed."""
+    """EN : nothing installed.
+    FR : un fichier à l'empreinte fausse : rien n'est installé.
+    TR : hiçbir şey kurulmadı.
+    """
     store = _store(tmp_path, files, wrong="model.bin")
     with pytest.raises(ChecksumError):
         store.install(client=_server(files))
@@ -168,7 +202,10 @@ def test_bad_file_installs_nothing(tmp_path, files) -> None:
 
 
 class Seq2Seq:
-    """FR : faux CTranslate2 imitant NLLB. EN : fake CTranslate2 imitating NLLB."""
+    """EN : fake CTranslate2 imitating NLLB.
+    FR : faux CTranslate2 imitant NLLB.
+    TR : NLLB'yi taklit eden sahte CTranslate2.
+    """
 
     batches: list = []
 
@@ -182,9 +219,9 @@ class Seq2Seq:
             def __init__(self, tokens):
                 self.hypotheses = [tokens]
 
-        # FR : renvoie le préfixe de langue puis les morceaux, sans le code
-        #      source ni « </s ». EN : returns the language prefix then the
-        #      pieces, without the source code nor "</s>".
+        # EN : returns the language prefix then the pieces, without the source code nor "</s>".
+        # FR : renvoie le préfixe de langue puis les morceaux, sans le code source ni « </s ».
+        # TR : dil önekini, sonra parçaları döndürür; kaynak kod ve "</s>" olmadan.
         return [
             Result(prefix + tokens[1:-1])
             for prefix, tokens in zip(target_prefix, batch, strict=True)
@@ -199,7 +236,10 @@ def installed(tmp_path, files) -> NllbStore:
 
 
 def test_engine_translates(installed: NllbStore) -> None:
-    """FR : phrases envoyées au bon format, préfixe retiré. EN : right format, prefix removed."""
+    """EN : right format, prefix removed.
+    FR : phrases envoyées au bon format, préfixe retiré.
+    TR : doğru biçim, önek kaldırıldı.
+    """
     Seq2Seq.batches = []
     engine = NllbEngine(installed, translator_factory=Seq2Seq)
     assert engine.supports("en", "kk") and not engine.supports("en", "xx")
@@ -213,7 +253,10 @@ def test_engine_translates(installed: NllbStore) -> None:
 
 
 def test_engine_without_model(tmp_path) -> None:
-    """FR : pas de modèle : moteur indisponible. EN : no model: engine unavailable."""
+    """EN : no model: engine unavailable.
+    FR : pas de modèle : moteur indisponible.
+    TR : model yok: motor kullanılamıyor.
+    """
     engine = NllbEngine(NllbStore(tmp_path / "rien", tmp_path / "dl"))
     assert not engine.supports("en", "kk")
     with pytest.raises(EngineUnavailable):
@@ -221,12 +264,16 @@ def test_engine_without_model(tmp_path) -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Licence et page des Paramètres / EN : License and Settings page
+# EN : License and Settings page
+# FR : Licence et page des Paramètres
+# TR : Lisans ve Ayarlar sayfası
 # ----------------------------------------------------------------------
 def test_license_dialog_needs_the_box_checked(qtbot) -> None:
-    """FR : « Accepter et télécharger » reste grisé tant que la case n'est pas cochée.
+    """EN : "Accept and download" stays greyed until the box is checked.
 
-    EN : "Accept and download" stays greyed until the box is checked.
+    FR : « Accepter et télécharger » reste grisé tant que la case n'est pas cochée.
+
+    TR : "Kabul et ve indir" kutu işaretlenene kadar soluk kalıyor.
     """
     dialog = NllbLicenseDialog(load_nllb_catalog())
     qtbot.addWidget(dialog)
@@ -256,7 +303,10 @@ def _fake_install(page: ModelsPage, files: dict[str, bytes]):
 
 
 def test_no_download_without_license(page, monkeypatch, files) -> None:
-    """FR : licence refusée : rien n'est téléchargé. EN : license refused: nothing downloaded."""
+    """EN : license refused: nothing downloaded.
+    FR : licence refusée : rien n'est téléchargé.
+    TR : lisans reddedildi: hiçbir şey indirilmedi.
+    """
     started = []
     monkeypatch.setattr(page.nllb, "install", lambda *a, **k: started.append(1))
     monkeypatch.setattr(
@@ -267,9 +317,11 @@ def test_no_download_without_license(page, monkeypatch, files) -> None:
 
 
 def test_download_after_license(page, qtbot, monkeypatch, files) -> None:
-    """FR : licence acceptée : date notée, modèle installé, plus de question ensuite.
+    """EN : license accepted: date recorded, model installed, no more question afterwards.
 
-    EN : license accepted: date recorded, model installed, no more question afterwards.
+    FR : licence acceptée : date notée, modèle installé, plus de question ensuite.
+
+    TR : lisans kabul edildi: tarih kaydedildi, model kuruldu, ardından artık soru yok.
     """
     asked = []
     monkeypatch.setattr(page.nllb, "install", _fake_install(page, files))
@@ -284,18 +336,24 @@ def test_download_after_license(page, qtbot, monkeypatch, files) -> None:
     qtbot.waitUntil(lambda: page.task is None, timeout=10_000)
     assert page.nllb.installed()
     assert page.nllb_status.text().startswith("Installé")
-    assert page.try_from.findData("kk") >= 0  # FR : langues NLLB dans « Essayer »
+    # EN : NLLB languages in "Try" / FR : langues NLLB dans « Essayer » / TR : "Dene"de NLLB dilleri
+    assert page.try_from.findData("kk") >= 0
     shutil.rmtree(page.nllb.folder)
     page.refresh()
     page.install_nllb()
     qtbot.waitUntil(lambda: page.task is None, timeout=10_000)
-    assert asked == [1]  # FR : une seule question / EN : asked only once
+    # EN : asked only once
+    # FR : une seule question
+    # TR : yalnızca bir kez soruldu
+    assert asked == [1]
 
 
 def test_try_uses_nllb_when_argos_cannot(page, qtbot, monkeypatch, files) -> None:
-    """FR : « Essayer » anglais → kazakh passe par NLLB-200 (Argos ne l'a pas).
+    """EN : "Try" English → Kazakh goes through NLLB-200 (Argos does not have it).
 
-    EN : "Try" English → Kazakh goes through NLLB-200 (Argos does not have it).
+    FR : « Essayer » anglais → kazakh passe par NLLB-200 (Argos ne l'a pas).
+
+    TR : "Dene" İngilizce → Kazakça NLLB-200 üzerinden geçiyor (Argos'ta yok).
     """
     _fake_install(page, files)()
     page.refresh()
@@ -309,7 +367,10 @@ def test_try_uses_nllb_when_argos_cannot(page, qtbot, monkeypatch, files) -> Non
 
 
 def test_remove_after_confirmation(page, monkeypatch, files) -> None:
-    """FR : suppression de NLLB-200 après confirmation. EN : deletion after confirmation."""
+    """EN : deletion after confirmation.
+    FR : suppression de NLLB-200 après confirmation.
+    TR : onaydan sonra silme.
+    """
     _fake_install(page, files)()
     page.refresh()
     monkeypatch.setattr(QMessageBox, "question", lambda *a, **k: QMessageBox.StandardButton.No)
@@ -321,9 +382,11 @@ def test_remove_after_confirmation(page, monkeypatch, files) -> None:
 
 
 def test_license_acceptance_is_saved(qtbot, custom_paths, qapp, monkeypatch) -> None:
-    """FR : l'acceptation est enregistrée tout de suite dans les réglages.
+    """EN : the acceptance is saved at once in the settings.
 
-    EN : the acceptance is saved at once in the settings.
+    FR : l'acceptation est enregistrée tout de suite dans les réglages.
+
+    TR : kabul hemen ayarlara kaydediliyor.
     """
     window = main_window.MainWindow(custom_paths, Settings(), LanguageManager(qapp))
     qtbot.addWidget(window)

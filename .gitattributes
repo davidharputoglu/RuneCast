@@ -1,19 +1,31 @@
 # ============================================================
-# RuneCast : règles Git pour les fins de ligne et les binaires.
+# EN : RuneCast: Git rules for line endings and binary files.
+# FR : RuneCast : règles Git pour les fins de ligne et les binaires.
+# TR : RuneCast: satır sonları ve ikili dosyalar için Git kuralları.
 # ============================================================
 
-# Windows et Linux ne terminent pas les lignes de la même façon
-# (CRLF contre LF). Pour que les deux PC voient exactement les
-# mêmes fichiers, tout fichier texte est stocké avec des fins de
-# ligne Linux (LF), y compris sous Windows.
+# EN : Windows and Linux do not end lines the same way (CRLF versus LF).
+#      So that both PCs see exactly the same files, every text file is
+#      stored with Linux line endings (LF), even on Windows.
+# FR : Windows et Linux ne terminent pas les lignes de la même façon
+#      (CRLF contre LF). Pour que les deux PC voient exactement les
+#      mêmes fichiers, tout fichier texte est stocké avec des fins de
+#      ligne Linux (LF), y compris sous Windows.
+# TR : Windows ve Linux satırları aynı şekilde bitirmez (CRLF'ye karşı LF).
+#      İki bilgisayarın da tamamen aynı dosyaları görmesi için her metin
+#      dosyası, Windows'ta bile Linux satır sonlarıyla (LF) saklanır.
 * text=auto eol=lf
 
-# Exceptions : ces scripts Windows exigent des fins de ligne CRLF.
+# EN : Exceptions: these Windows scripts require CRLF line endings.
+# FR : Exceptions : ces scripts Windows exigent des fins de ligne CRLF.
+# TR : İstisnalar: bu Windows betikleri CRLF satır sonları gerektirir.
 *.bat   text eol=crlf
 *.cmd   text eol=crlf
 *.ps1   text eol=crlf
 
-# Fichiers binaires : Git ne doit jamais toucher à leur contenu.
+# EN : Binary files: Git must never touch their content.
+# FR : Fichiers binaires : Git ne doit jamais toucher à leur contenu.
+# TR : İkili dosyalar: Git içeriklerine asla dokunmamalıdır.
 *.png   binary
 *.ico   binary
 *.jpg   binary

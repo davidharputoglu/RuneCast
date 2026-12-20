@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,42 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Cache et historique des traductions / Translation cache and history.
+"""Translation cache and history / Cache et historique des traductions /
+Çeviri önbelleği ve geçmişi.
+
+EN : A SQLite database (translations.sqlite3 file in the data folder) keeps:
+       - the CACHE: every sentence already translated, per engine and per
+         language pair. An identical sentence is never translated again: the
+         translation comes from the cache (faster, and free with paid
+         engines). The log says how many sentences came from the cache;
+       - the HISTORY: what was translated, when, by which engine, for which
+         game, and where the translation comes from (engine, cache, manual
+         fix…).
+     Safety: the file carries a version number (lossless migrations); a
+     damaged file is set aside (never deleted) and a new one is created.
+     Several translations may use it at the same time.
 
 FR : Une base de données SQLite (fichier translations.sqlite3 du dossier des
      données) garde :
@@ -42,19 +68,17 @@ FR : Une base de données SQLite (fichier translations.sqlite3 du dossier des
      perte) ; un fichier abîmé est mis de côté (jamais effacé) et un nouveau
      est créé. Plusieurs traductions peuvent l'utiliser en même temps.
 
-EN : A SQLite database (translations.sqlite3 file in the data folder) keeps:
-       - the CACHE: every sentence already translated, per engine and per
-         language pair. An identical sentence is never translated again: the
-         translation comes from the cache (faster, and free with paid
-         engines). The log says how many sentences came from the cache;
-       - the HISTORY: what was translated, when, by which engine, for which
-         game, and where the translation comes from (engine, cache, manual
-         fix…).
-     Safety: the file carries a version number (lossless migrations); a
-     damaged file is set aside (never deleted) and a new one is created.
-     Several translations may use it at the same time.
+TR : Bir SQLite veritabanı (veri klasöründeki translations.sqlite3 dosyası) şunları saklar:
+     - ÖNBELLEK: daha önce çevrilmiş her cümle, motor ve dil çifti başına. Aynı cümle asla
+       yeniden çevrilmez: çeviri önbellekten gelir (daha hızlı ve ücretli motorlarda bedava).
+       Günlük, kaç cümlenin önbellekten geldiğini söyler;
+     - GEÇMİŞ: neyin, ne zaman, hangi motorla, hangi oyun için çevrildiği ve çevirinin nereden
+       geldiği (motor, önbellek, elle düzeltme…). Güvenlik: dosya bir sürüm numarası taşır
+       (kayıpsız geçişler); bozuk bir dosya kenara alınır (asla silinmez) ve yenisi oluşturulur.
+       Birden fazla çeviri onu aynı anda kullanabilir.
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import logging
@@ -68,17 +92,29 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-# FR : Nom du fichier de la base. EN : Database file name.
+# EN : Database file name. FR : Nom du fichier de la base. TR : Veritabanı dosyasının adı.
 CACHE_FILE_NAME = "translations.sqlite3"
 
-# FR : Version du format de la base. EN : Database format version.
+# EN : Database format version.
+# FR : Version du format de la base.
+# TR : Veritabanı biçiminin sürümü.
 SCHEMA_VERSION = 1
 
-# FR : D'où vient une traduction (colonne « origin » de l'historique).
 # EN : Where a translation comes from ("origin" column of the history).
-ORIGIN_ENGINE = "engine"  # FR : traduite par un moteur / EN : translated by an engine
-ORIGIN_CACHE = "cache"  # FR : reprise du cache / EN : taken from the cache
-ORIGIN_MANUAL = "manual"  # FR : écrite ou corrigée à la main / EN : written or fixed by hand
+# FR : D'où vient une traduction (colonne « origin » de l'historique).
+# TR : Bir çevirinin nereden geldiği (geçmişin "origin" sütunu).
+# EN : translated by an engine
+# FR : traduite par un moteur
+# TR : bir motor tarafından çevrildi
+ORIGIN_ENGINE = "engine"
+# EN : taken from the cache
+# FR : reprise du cache
+# TR : önbellekten alındı
+ORIGIN_CACHE = "cache"
+# EN : written or fixed by hand
+# FR : écrite ou corrigée à la main
+# TR : elle yazıldı veya düzeltildi
+ORIGIN_MANUAL = "manual"
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS translations (
@@ -108,24 +144,28 @@ CREATE TABLE IF NOT EXISTS history (
 CREATE INDEX IF NOT EXISTS history_by_game ON history (game, created_at);
 """
 
-# FR : Conversions d'un ancien format vers le suivant (vide pour l'instant).
 # EN : Conversions from an old format to the next one (empty for now).
+# FR : Conversions d'un ancien format vers le suivant (vide pour l'instant).
+# TR : Eski bir biçimden bir sonrakine dönüştürmeler (şimdilik boş).
 MIGRATIONS: dict[int, str] = {}
 
 
 def cache_file(data_dir: Path) -> Path:
-    """FR : emplacement de la base. EN : location of the database."""
+    """EN : location of the database. FR : emplacement de la base. TR : veritabanının konumu."""
     return data_dir / CACHE_FILE_NAME
 
 
 def _now() -> str:
-    """FR : date et heure (UTC, format ISO). EN : date and time (UTC, ISO format)."""
+    """EN : date and time (UTC, ISO format).
+    FR : date et heure (UTC, format ISO).
+    TR : tarih ve saat (UTC, ISO biçimi).
+    """
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 @dataclass(frozen=True)
 class HistoryEntry:
-    """Une ligne de l'historique / One history line."""
+    """One history line / Une ligne de l'historique / Bir geçmiş satırı."""
 
     created_at: str
     game: str
@@ -139,19 +179,23 @@ class HistoryEntry:
 
 @dataclass(frozen=True)
 class CacheStats:
-    """Chiffres du cache / Cache figures."""
+    """Cache figures / Chiffres du cache / Önbellek rakamları."""
 
-    translations: int  # FR : phrases en cache / EN : sentences in the cache
-    history: int  # FR : lignes d'historique / EN : history lines
-    size_bytes: int  # FR : taille du fichier / EN : file size
+    # EN : sentences in the cache
+    # FR : phrases en cache
+    # TR : önbellekteki cümleler
+    translations: int
+    history: int  # EN : history lines / FR : lignes d'historique / TR : geçmiş satırları
+    size_bytes: int  # EN : file size / FR : taille du fichier / TR : dosya boyutu
 
 
 class TranslationCache:
-    """Cache et historique / Cache and history.
+    """Cache and history / Cache et historique / Önbellek ve geçmiş.
 
+    EN : Use it with "with" to be sure the file is closed (see above).
     FR : S'utilise avec « with » pour être sûr de fermer le fichier :
              with TranslationCache(chemin) as cache: ...
-    EN : Use it with "with" to be sure the file is closed (see above).
+    TR : Dosyanın kapandığından emin olmak için "with" ile kullan (yukarıya bakın).
     """
 
     def __init__(self, path: Path) -> None:
@@ -161,8 +205,9 @@ class TranslationCache:
         try:
             self._connection = self._open()
         except sqlite3.DatabaseError as error:
-            # FR : fichier abîmé : mis de côté, jamais effacé, puis on repart à neuf.
             # EN : damaged file: set aside, never deleted, then start afresh.
+            # FR : fichier abîmé : mis de côté, jamais effacé, puis on repart à neuf.
+            # TR : bozuk dosya: kenara alınır, asla silinmez, sonra sıfırdan başlanır.
             damaged = path.with_name(f"{path.name}.abime-{datetime.now():%Y%m%d-%H%M%S}")
             path.replace(damaged)
             logger.error(
@@ -173,21 +218,27 @@ class TranslationCache:
             self._connection = self._open()
 
     def _open(self) -> sqlite3.Connection:
-        """FR : ouvre la base et la met au bon format. EN : open the base and update its format."""
+        """EN : open the base and update its format.
+        FR : ouvre la base et la met au bon format.
+        TR : veritabanını aç ve biçimini güncelle.
+        """
         connection = sqlite3.connect(self.path, check_same_thread=False, timeout=30)
         try:
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             if version > SCHEMA_VERSION:
-                # FR : écrit par une version plus récente : on lit sans rien convertir.
                 # EN : written by a newer version: read it without converting anything.
+                # FR : écrit par une version plus récente : on lit sans rien convertir.
+                # TR : daha yeni bir sürüm tarafından yazılmış: hiçbir şeyi dönüştürmeden oku.
                 logger.warning(
                     "Cache écrit par une version plus récente / Cache written by a newer "
                     "version (format %s)",
                     version,
                 )
             else:
-                # FR : tables créées si besoin, puis conversions d'un ancien format.
                 # EN : tables created if needed, then conversions from an old format.
+                # FR : tables créées si besoin, puis conversions d'un ancien format.
+                # TR : gerekirse tablolar oluşturulur, ardından eski bir biçimden dönüştürmeler
+                #      yapılır.
                 connection.executescript(_SCHEMA)
                 while 1 <= version < SCHEMA_VERSION:
                     connection.executescript(MIGRATIONS[version])
@@ -201,10 +252,10 @@ class TranslationCache:
         return connection
 
     # ------------------------------------------------------------------
-    # FR : Ouverture et fermeture / EN : Opening and closing
+    # EN : Opening and closing / FR : Ouverture et fermeture / TR : Açma ve kapama
     # ------------------------------------------------------------------
     def close(self) -> None:
-        """FR : ferme le fichier. EN : close the file."""
+        """EN : close the file. FR : ferme le fichier. TR : dosyayı kapat."""
         with self._lock:
             self._connection.close()
 
@@ -216,22 +267,28 @@ class TranslationCache:
 
     @contextmanager
     def _transaction(self) -> Iterator[sqlite3.Connection]:
-        """FR : une écriture à la fois, tout ou rien. EN : one write at a time, all or nothing."""
+        """EN : one write at a time, all or nothing.
+        FR : une écriture à la fois, tout ou rien.
+        TR : her seferinde tek bir yazma, ya hep ya hiç.
+        """
         with self._lock, self._connection:
             yield self._connection
 
     # ------------------------------------------------------------------
-    # FR : Cache / EN : Cache
+    # EN : Cache / FR : Cache / TR : Önbellek
     # ------------------------------------------------------------------
     def get(
         self, source: str, source_lang: str, target_lang: str, engine: str | None = None
     ) -> str | None:
-        """Cherche une traduction déjà faite / Look up an existing translation.
+        """Look up an existing translation / Cherche une traduction déjà faite /
+        Var olan bir çeviriyi ara.
 
-        FR : Avec « engine » : seulement celle de ce moteur. Sans : la plus
-             récente, quel que soit le moteur. Renvoie None si rien n'est trouvé.
         EN : With "engine": only that engine's. Without: the most recent one,
              whatever the engine. Returns None when nothing is found.
+        FR : Avec « engine » : seulement celle de ce moteur. Sans : la plus
+             récente, quel que soit le moteur. Renvoie None si rien n'est trouvé.
+        TR : "engine" ile: yalnızca o motorunkiler. Onsuz: motor ne olursa olsun en yenisi.
+             Hiçbir şey bulunamazsa None döndürür.
         """
         return self.get_many([source], source_lang, target_lang, engine).get(source)
 
@@ -242,7 +299,10 @@ class TranslationCache:
         target_lang: str,
         engine: str | None = None,
     ) -> dict[str, str]:
-        """FR : comme get(), pour plusieurs phrases d'un coup. EN : like get(), for many."""
+        """EN : like get(), for many.
+        FR : comme get(), pour plusieurs phrases d'un coup.
+        TR : get() gibi, çok sayıda için.
+        """
         found: dict[str, str] = {}
         unique = list(dict.fromkeys(sources))
         query = (
@@ -277,13 +337,16 @@ class TranslationCache:
         target_lang: str,
         engine: str,
     ) -> None:
-        """FR : garde une traduction. EN : keep a translation."""
+        """EN : keep a translation. FR : garde une traduction. TR : bir çeviriyi sakla."""
         self.put_many({source: translation}, source_lang, target_lang, engine)
 
     def put_many(
         self, pairs: dict[str, str], source_lang: str, target_lang: str, engine: str
     ) -> None:
-        """FR : garde plusieurs traductions d'un coup. EN : keep many translations at once."""
+        """EN : keep many translations at once.
+        FR : garde plusieurs traductions d'un coup.
+        TR : çok sayıda çeviriyi bir kerede sakla.
+        """
         now = _now()
         with self._transaction() as connection:
             connection.executemany(
@@ -299,14 +362,17 @@ class TranslationCache:
             )
 
     def clear_cache(self) -> None:
-        """FR : vide le cache (l'historique est gardé). EN : empty the cache (history kept)."""
+        """EN : empty the cache (history kept).
+        FR : vide le cache (l'historique est gardé).
+        TR : önbelleği boşalt (geçmiş korunur).
+        """
         with self._transaction() as connection:
             connection.execute("DELETE FROM translations")
         self._vacuum()
         logger.info("Cache des traductions vidé / Translation cache emptied")
 
     # ------------------------------------------------------------------
-    # FR : Historique / EN : History
+    # EN : History / FR : Historique / TR : Geçmiş
     # ------------------------------------------------------------------
     def record(
         self,
@@ -318,7 +384,10 @@ class TranslationCache:
         origin: str,
         game: str = "",
     ) -> None:
-        """FR : ajoute une ligne à l'historique. EN : add a line to the history."""
+        """EN : add a line to the history.
+        FR : ajoute une ligne à l'historique.
+        TR : geçmişe bir satır ekle.
+        """
         self.record_many([(source, translation)], source_lang, target_lang, engine, origin, game)
 
     def record_many(
@@ -330,7 +399,10 @@ class TranslationCache:
         origin: str,
         game: str = "",
     ) -> None:
-        """FR : ajoute plusieurs lignes à l'historique. EN : add many history lines."""
+        """EN : add many history lines.
+        FR : ajoute plusieurs lignes à l'historique.
+        TR : geçmişe çok sayıda satır ekle.
+        """
         now = _now()
         with self._transaction() as connection:
             connection.executemany(
@@ -343,9 +415,11 @@ class TranslationCache:
             )
 
     def history(self, game: str | None = None, limit: int = 1000) -> list[HistoryEntry]:
-        """FR : dernières lignes de l'historique (les plus récentes d'abord).
+        """EN : last history lines (most recent first).
 
-        EN : last history lines (most recent first).
+        FR : dernières lignes de l'historique (les plus récentes d'abord).
+
+        TR : geçmişin son satırları (en yenisi önce).
         """
         query = (
             "SELECT created_at, game, engine, source_lang, target_lang, source, translation, "
@@ -362,17 +436,23 @@ class TranslationCache:
         return [HistoryEntry(*row) for row in rows]
 
     def clear_history(self) -> None:
-        """FR : vide l'historique (le cache est gardé). EN : empty the history (cache kept)."""
+        """EN : empty the history (cache kept).
+        FR : vide l'historique (le cache est gardé).
+        TR : geçmişi boşalt (önbellek korunur).
+        """
         with self._transaction() as connection:
             connection.execute("DELETE FROM history")
         self._vacuum()
         logger.info("Historique des traductions vidé / Translation history emptied")
 
     # ------------------------------------------------------------------
-    # FR : Chiffres / EN : Figures
+    # EN : Figures / FR : Chiffres / TR : Rakamlar
     # ------------------------------------------------------------------
     def stats(self) -> CacheStats:
-        """FR : nombre de phrases, de lignes d'historique, taille. EN : counts and size."""
+        """EN : counts and size.
+        FR : nombre de phrases, de lignes d'historique, taille.
+        TR : sayılar ve boyut.
+        """
         with self._lock:
             translations = self._connection.execute("SELECT count(*) FROM translations").fetchone()
             history = self._connection.execute("SELECT count(*) FROM history").fetchone()
@@ -380,7 +460,10 @@ class TranslationCache:
         return CacheStats(translations[0], history[0], size)
 
     def _vacuum(self) -> None:
-        """FR : rend au disque la place libérée. EN : give freed space back to the disk."""
+        """EN : give freed space back to the disk.
+        FR : rend au disque la place libérée.
+        TR : boşaltılan alanı diske geri ver.
+        """
         with self._lock:
             self._connection.execute("VACUUM")
 
@@ -394,16 +477,19 @@ def translate_with_cache(
     translate: Callable[[list[str]], list[str]],
     game: str = "",
 ) -> list[str]:
-    """Traduit en réutilisant le cache / Translate reusing the cache.
+    """Translate reusing the cache / Traduit en réutilisant le cache / Önbelleği kullanarak çevir.
 
-    FR : Seules les phrases absentes du cache sont envoyées au moteur
-         (« translate »), et chacune une seule fois même si elle apparaît
-         plusieurs fois. Le journal dit combien viennent du cache. Les
-         traductions sont gardées dans le cache et notées dans l'historique.
     EN : Only sentences missing from the cache are sent to the engine
          ("translate"), each only once even if it appears several times. The
          log says how many came from the cache. Translations are kept in the
          cache and written to the history.
+    FR : Seules les phrases absentes du cache sont envoyées au moteur
+         (« translate »), et chacune une seule fois même si elle apparaît
+         plusieurs fois. Le journal dit combien viennent du cache. Les
+         traductions sont gardées dans le cache et notées dans l'historique.
+    TR : Motora ("translate") yalnızca önbellekte olmayan cümleler gönderilir; her biri, birkaç
+         kez geçse bile, yalnızca bir kez. Günlük, kaç tanesinin önbellekten geldiğini söyler.
+         Çeviriler önbellekte saklanır ve geçmişe yazılır.
     """
     known = cache.get_many(sources, source_lang, target_lang)
     missing = [source for source in dict.fromkeys(sources) if source not in known]

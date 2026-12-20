@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,9 +17,37 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests du moteur local et du gestionnaire de modèles (étape 13).
+"""Local engine and model manager tests (step 13) / Tests du moteur local et du
+gestionnaire de modèles (étape 13) / Yerel motor ve model yöneticisi testleri (13. adım).
 
+EN : Real models (60 to 160 MB each) are tried by GitHub. Here, small fake
+     models are used: a real SentencePiece splitter trained in one second,
+     and a fake CTranslate2 returning what it is given. Checked: catalogue,
+     safe installation, fingerprints, download with resume and cancel,
+     offline pack, going through English, limited memory, and the
+     "Translation models" Settings page.
 FR : Les vrais modèles (60 à 160 Mo chacun) sont essayés par GitHub (fichier
      .github/workflows/models.yml). Ici, on utilise de petits modèles
      factices : un vrai découpeur SentencePiece entraîné en une seconde, et
@@ -35,12 +55,11 @@ FR : Les vrais modèles (60 à 160 Mo chacun) sont essayés par GitHub (fichier
      catalogue, installation sûre, empreintes, téléchargement avec reprise et
      annulation, pack hors-ligne, passage par l'anglais, mémoire limitée, et
      la page « Modèles de traduction » des Paramètres.
-EN : Real models (60 to 160 MB each) are tried by GitHub. Here, small fake
-     models are used: a real SentencePiece splitter trained in one second,
-     and a fake CTranslate2 returning what it is given. Checked: catalogue,
-     safe installation, fingerprints, download with resume and cancel,
-     offline pack, going through English, limited memory, and the
-     "Translation models" Settings page.
+TR : Gerçek modeller (her biri 60 ile 160 MB) GitHub tarafından denenir. Burada küçük sahte
+     modeller kullanılır: bir saniyede eğitilmiş gerçek bir SentencePiece bölücüsü ve kendisine
+     verileni döndüren sahte bir CTranslate2. Denetlenenler: katalog, güvenli kurulum, parmak
+     izleri, kaldığı yerden devam eden ve iptal edilebilen indirme, çevrim dışı paket, İngilizce
+     üzerinden geçiş, sınırlı bellek ve "Çeviri modelleri" Ayarlar sayfası.
 """
 
 import hashlib
@@ -79,7 +98,7 @@ from runecast.ui.models_page import ModelsPage, model_store
 
 
 # ----------------------------------------------------------------------
-# FR : Petits modèles factices / EN : Small fake models
+# EN : Small fake models / FR : Petits modèles factices / TR : Küçük sahte modeller
 # ----------------------------------------------------------------------
 def make_archive(
     folder: Path,
@@ -89,7 +108,10 @@ def make_archive(
     extra: dict | None = None,
     weights: bytes = b"poids",
 ) -> Path:
-    """FR : fabrique un fichier .argosmodel factice. EN : build a fake .argosmodel file."""
+    """EN : build a fake .argosmodel file.
+    FR : fabrique un fichier .argosmodel factice.
+    TR : sahte bir .argosmodel dosyası oluştur.
+    """
     name = f"translate-{from_code}_{to_code}-1_9"
     archive = folder / f"{name}.argosmodel"
     metadata = {
@@ -108,7 +130,10 @@ def make_archive(
 
 @pytest.fixture
 def store(tmp_path: Path) -> ModelStore:
-    """FR : un dossier de modèles vide. EN : an empty models folder."""
+    """EN : an empty models folder.
+    FR : un dossier de modèles vide.
+    TR : boş bir modeller klasörü.
+    """
     return ModelStore(tmp_path / "models", tmp_path / "downloads")
 
 
@@ -118,7 +143,10 @@ class Result:
 
 
 class EchoTranslator:
-    """FR : faux CTranslate2 : renvoie les morceaux reçus. EN : fake CTranslate2: echoes pieces."""
+    """EN : fake CTranslate2: echoes pieces.
+    FR : faux CTranslate2 : renvoie les morceaux reçus.
+    TR : sahte CTranslate2: parçaları aynen geri verir.
+    """
 
     loads = 0
 
@@ -136,12 +164,14 @@ class EchoTranslator:
 
 
 # ----------------------------------------------------------------------
-# FR : Catalogue / EN : Catalogue
+# EN : Catalogue / FR : Catalogue / TR : Katalog
 # ----------------------------------------------------------------------
 def test_bundled_catalogue() -> None:
-    """FR : le catalogue livré est complet : adresse, taille et empreinte de chaque modèle.
+    """EN : the shipped catalogue is complete: address, size and fingerprint of each model.
 
-    EN : the shipped catalogue is complete: address, size and fingerprint of each model.
+    FR : le catalogue livré est complet : adresse, taille et empreinte de chaque modèle.
+
+    TR : gelen katalog eksiksiz: her modelin adresi, boyutu ve parmak izi.
     """
     catalog = load_catalog()
     assert len(catalog) >= 80
@@ -157,29 +187,41 @@ def test_bundled_catalogue() -> None:
 
 
 def test_language_codes() -> None:
-    """FR : codes Argos ↔ codes RuneCast. EN : Argos codes ↔ RuneCast codes."""
+    """EN : Argos codes ↔ RuneCast codes.
+    FR : codes Argos ↔ codes RuneCast.
+    TR : Argos kodları ↔ RuneCast kodları.
+    """
     assert to_argos("pt-BR") == "pb" and from_argos("pb") == "pt-BR"
     assert to_argos("zh-Hant") == "zt" and from_argos("zt") == "zh-Hant"
     assert to_argos("fr") == "fr" and from_argos("tr") == "tr"
 
 
 # ----------------------------------------------------------------------
-# FR : Installation / EN : Installation
+# EN : Installation / FR : Installation / TR : Kurulum
 # ----------------------------------------------------------------------
 def test_install_archive(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> None:
-    """FR : un modèle s'installe et apparaît dans la liste. EN : a model installs and is listed."""
+    """EN : a model installs and is listed.
+    FR : un modèle s'installe et apparaît dans la liste.
+    TR : bir model kuruluyor ve listeleniyor.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     model = store.install_archive(archive, file_sha256(archive))
     assert model.key == ("en", "fr")
     assert model.sha256 == file_sha256(archive)
     assert (store.folder / "en_fr" / INSTALL_FILE).is_file()
     assert set(store.installed()) == {("en", "fr")}
-    assert archive.is_file()  # FR : le fichier d'origine reste / EN : the original stays
+    # EN : the original stays
+    # FR : le fichier d'origine reste
+    # TR : özgün dosya kalıyor
+    assert archive.is_file()
     assert not [p for p in store.folder.iterdir() if p.name.startswith(".")]
 
 
 def test_reinstall_replaces_model(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> None:
-    """FR : réinstaller remplace l'ancien modèle. EN : reinstalling replaces the old model."""
+    """EN : reinstalling replaces the old model.
+    FR : réinstaller remplace l'ancien modèle.
+    TR : yeniden kurmak eski modelin yerini alıyor.
+    """
     store.install_archive(make_archive(tmp_path, tokenizer_file, weights=b"ancien"))
     second = make_archive(tmp_path / "..", tokenizer_file, weights=b"nouveau")
     store.install_archive(second)
@@ -188,7 +230,10 @@ def test_reinstall_replaces_model(store: ModelStore, tmp_path: Path, tokenizer_f
 
 
 def test_wrong_fingerprint_is_refused(store: ModelStore, tmp_path: Path, tokenizer_file) -> None:
-    """FR : empreinte incorrecte : rien d'installé. EN : wrong fingerprint: nothing installed."""
+    """EN : wrong fingerprint: nothing installed.
+    FR : empreinte incorrecte : rien d'installé.
+    TR : yanlış parmak izi: hiçbir şey kurulmuyor.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     with pytest.raises(ChecksumError):
         store.install_archive(archive, "0" * 64)
@@ -196,7 +241,10 @@ def test_wrong_fingerprint_is_refused(store: ModelStore, tmp_path: Path, tokeniz
 
 
 def test_incomplete_model_is_refused(store: ModelStore, tmp_path: Path) -> None:
-    """FR : un modèle incomplet est refusé, sans laisser de fichiers. EN : refused, no leftovers."""
+    """EN : refused, no leftovers.
+    FR : un modèle incomplet est refusé, sans laisser de fichiers.
+    TR : reddedildi, artık kalmadı.
+    """
     archive = tmp_path / "incomplet.argosmodel"
     with zipfile.ZipFile(archive, "w") as content:
         content.writestr("x/metadata.json", json.dumps({"from_code": "en", "to_code": "fr"}))
@@ -208,9 +256,11 @@ def test_incomplete_model_is_refused(store: ModelStore, tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("bad_name", ["../evil.txt", "/etc/evil", "C:/evil.txt", "a/../../evil"])
 def test_trapped_archive_is_refused(store: ModelStore, tmp_path: Path, bad_name: str) -> None:
-    """FR : une archive piégée (chemins qui sortent du dossier) est refusée.
+    """EN : a booby-trapped archive (paths leaving the folder) is refused.
 
-    EN : a booby-trapped archive (paths leaving the folder) is refused.
+    FR : une archive piégée (chemins qui sortent du dossier) est refusée.
+
+    TR : tuzaklı bir arşiv (klasörden çıkan yollar) reddediliyor.
     """
     archive = tmp_path / "piege.argosmodel"
     with zipfile.ZipFile(archive, "w") as content:
@@ -221,7 +271,10 @@ def test_trapped_archive_is_refused(store: ModelStore, tmp_path: Path, bad_name:
 
 
 def test_not_an_archive(store: ModelStore, tmp_path: Path) -> None:
-    """FR : un fichier qui n'est pas un modèle est refusé. EN : a non-model file is refused."""
+    """EN : a non-model file is refused.
+    FR : un fichier qui n'est pas un modèle est refusé.
+    TR : model olmayan bir dosya reddediliyor.
+    """
     fake = tmp_path / "faux.argosmodel"
     fake.write_text("pas un zip", encoding="utf-8")
     with pytest.raises(ModelError):
@@ -229,22 +282,28 @@ def test_not_an_archive(store: ModelStore, tmp_path: Path) -> None:
 
 
 def test_remove(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> None:
-    """FR : suppression d'un modèle. EN : deleting a model."""
+    """EN : deleting a model. FR : suppression d'un modèle. TR : bir modelin silinmesi."""
     store.install_archive(make_archive(tmp_path, tokenizer_file))
     store.remove("en", "fr")
     assert store.installed() == {}
-    store.remove("en", "fr")  # FR : sans erreur s'il n'existe plus / EN : no error if gone
+    # EN : no error if gone
+    # FR : sans erreur s'il n'existe plus
+    # TR : yoksa hata yok
+    store.remove("en", "fr")
 
 
 def test_damaged_install_is_skipped(store: ModelStore, tmp_path: Path, tokenizer_file) -> None:
-    """FR : un modèle installé abîmé est ignoré, sans planter. EN : a damaged one is skipped."""
+    """EN : a damaged one is skipped.
+    FR : un modèle installé abîmé est ignoré, sans planter.
+    TR : bozuk olan atlanıyor.
+    """
     store.install_archive(make_archive(tmp_path, tokenizer_file))
     (store.folder / "en_fr" / "sentencepiece.model").unlink()
     assert store.installed() == {}
 
 
 # ----------------------------------------------------------------------
-# FR : Téléchargement (faux serveur) / EN : Download (fake server)
+# EN : Download (fake server) / FR : Téléchargement (faux serveur) / TR : İndirme (sahte sunucu)
 # ----------------------------------------------------------------------
 def _entry(archive: Path, sha256: str | None = "auto") -> CatalogEntry:
     return CatalogEntry(
@@ -262,7 +321,7 @@ def _entry(archive: Path, sha256: str | None = "auto") -> CatalogEntry:
 
 
 def _server(content: bytes, honour_range: bool = True, status: int = 200, requests=None):
-    """FR : faux serveur web. EN : fake web server."""
+    """EN : fake web server. FR : faux serveur web. TR : sahte web sunucusu."""
 
     def handler(request: httpx.Request) -> httpx.Response:
         if requests is not None:
@@ -279,7 +338,10 @@ def _server(content: bytes, honour_range: bool = True, status: int = 200, reques
 
 
 def test_download(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> None:
-    """FR : téléchargement avec progression et empreinte vérifiée. EN : download with progress."""
+    """EN : download with progress.
+    FR : téléchargement avec progression et empreinte vérifiée.
+    TR : ilerlemeli indirme.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     steps: list[tuple[int, int]] = []
     path = store.download(
@@ -293,7 +355,10 @@ def test_download(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> No
 
 
 def test_download_resumes(store: ModelStore, tmp_path: Path, tokenizer_file: Path) -> None:
-    """FR : un téléchargement coupé reprend où il s'était arrêté. EN : resumes where it stopped."""
+    """EN : resumes where it stopped.
+    FR : un téléchargement coupé reprend où il s'était arrêté.
+    TR : kaldığı yerden devam ediyor.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     content = archive.read_bytes()
     store.download_folder.mkdir(parents=True)
@@ -305,9 +370,11 @@ def test_download_resumes(store: ModelStore, tmp_path: Path, tokenizer_file: Pat
 
 
 def test_download_restarts_if_server_ignores_resume(store, tmp_path, tokenizer_file) -> None:
-    """FR : si le serveur ne sait pas reprendre, on recommence au début.
+    """EN : if the server cannot resume, start again from the beginning.
 
-    EN : if the server cannot resume, start again from the beginning.
+    FR : si le serveur ne sait pas reprendre, on recommence au début.
+
+    TR : sunucu devam ettiremiyorsa baştan başla.
     """
     archive = make_archive(tmp_path, tokenizer_file)
     content = archive.read_bytes()
@@ -318,7 +385,10 @@ def test_download_restarts_if_server_ignores_resume(store, tmp_path, tokenizer_f
 
 
 def test_download_with_wrong_fingerprint(store, tmp_path, tokenizer_file) -> None:
-    """FR : fichier modifié en route : refusé. EN : file altered on the way: refused."""
+    """EN : file altered on the way: refused.
+    FR : fichier modifié en route : refusé.
+    TR : yolda değiştirilmiş dosya: reddediliyor.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     with pytest.raises(ChecksumError):
         store.download(_entry(archive, "f" * 64), client=_server(archive.read_bytes()))
@@ -326,7 +396,10 @@ def test_download_with_wrong_fingerprint(store, tmp_path, tokenizer_file) -> Non
 
 
 def test_download_cancel_keeps_partial_file(store, tmp_path, tokenizer_file) -> None:
-    """FR : annuler garde le début, pour reprendre plus tard. EN : cancel keeps the start."""
+    """EN : cancel keeps the start.
+    FR : annuler garde le début, pour reprendre plus tard.
+    TR : iptal, başlangıcı koruyor.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     with pytest.raises(DownloadCancelled):
         store.download(
@@ -336,16 +409,21 @@ def test_download_cancel_keeps_partial_file(store, tmp_path, tokenizer_file) -> 
 
 
 def test_download_server_error(store, tmp_path, tokenizer_file) -> None:
-    """FR : erreur du serveur : message clair. EN : server error: clear message."""
+    """EN : server error: clear message.
+    FR : erreur du serveur : message clair.
+    TR : sunucu hatası: açık ileti.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     with pytest.raises(ModelError, match="404"):
         store.download(_entry(archive), client=_server(b"", status=404))
 
 
 def test_download_and_install(store, tmp_path, tokenizer_file) -> None:
-    """FR : télécharger et installer ; le fichier téléchargé est ensuite effacé.
+    """EN : download and install; the downloaded file is then erased.
 
-    EN : download and install; the downloaded file is then erased.
+    FR : télécharger et installer ; le fichier téléchargé est ensuite effacé.
+
+    TR : indir ve kur; indirilen dosya ardından siliniyor.
     """
     archive = make_archive(tmp_path, tokenizer_file)
     model = store.download_and_install(_entry(archive), client=_server(archive.read_bytes()))
@@ -354,9 +432,11 @@ def test_download_and_install(store, tmp_path, tokenizer_file) -> None:
 
 
 def test_offline_pack_import(store, tmp_path, tokenizer_file) -> None:
-    """FR : pack hors-ligne : fichiers vérifiés avec le catalogue, originaux intacts.
+    """EN : offline pack: files checked against the catalogue, originals intact.
 
-    EN : offline pack: files checked against the catalogue, originals intact.
+    FR : pack hors-ligne : fichiers vérifiés avec le catalogue, originaux intacts.
+
+    TR : çevrim dışı paket: dosyalar katalogla denetleniyor, özgün dosyalar sağlam.
     """
     good = make_archive(tmp_path, tokenizer_file)
     other_dir = tmp_path / "autre"
@@ -371,11 +451,14 @@ def test_offline_pack_import(store, tmp_path, tokenizer_file) -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Moteur local / EN : Local engine
+# EN : Local engine / FR : Moteur local / TR : Yerel motor
 # ----------------------------------------------------------------------
 @pytest.fixture
 def installed(store, tmp_path, tokenizer_file) -> ModelStore:
-    """FR : modèles en→fr, fr→en et en→tr installés. EN : three installed models."""
+    """EN : three installed models.
+    FR : modèles en→fr, fr→en et en→tr installés.
+    TR : üç kurulu model.
+    """
     for index, (source, target) in enumerate((("en", "fr"), ("fr", "en"), ("en", "tr"))):
         folder = tmp_path / f"a{index}"
         folder.mkdir()
@@ -384,7 +467,10 @@ def installed(store, tmp_path, tokenizer_file) -> ModelStore:
 
 
 def test_route(installed: ModelStore) -> None:
-    """FR : modèle direct, ou passage par l'anglais. EN : direct model, or through English."""
+    """EN : direct model, or through English.
+    FR : modèle direct, ou passage par l'anglais.
+    TR : doğrudan model veya İngilizce üzerinden.
+    """
     engine = LocalEngine(installed.packages, translator_factory=EchoTranslator)
     assert [p.to_code for p in engine.route("en", "fr")] == ["fr"]
     assert [(p.from_code, p.to_code) for p in engine.route("fr", "tr")] == [
@@ -399,34 +485,50 @@ def test_route(installed: ModelStore) -> None:
 
 
 def test_translate_with_real_tokenizer(installed: ModelStore) -> None:
-    """FR : texte découpé, traduit (ici recopié) puis recollé, phrase par phrase.
+    """EN : text split, translated (here copied) then joined back, sentence by sentence.
 
-    EN : text split, translated (here copied) then joined back, sentence by sentence.
+    FR : texte découpé, traduit (ici recopié) puis recollé, phrase par phrase.
+
+    TR : metin bölünüyor, çevriliyor (burada kopyalanıyor) ve cümle cümle yeniden
+         birleştiriliyor.
     """
     engine = LocalEngine(installed.packages, translator_factory=EchoTranslator)
     texts = ["Hello, how are you today? The quick brown fox jumps.", "", "  ", "Bonjour."]
     assert engine.translate(texts, "en", "fr") == texts
-    assert engine.translate(["Hello."], "fr", "tr") == ["Hello."]  # FR : par l'anglais
+    assert engine.translate(["Hello."], "fr", "tr") == [
+        "Hello."
+    ]  # EN : through English / FR : par l'anglais / TR : İngilizce üzerinden
     assert engine.translate(["Same"], "fr", "fr") == ["Same"]
 
 
 def test_models_kept_in_memory_are_limited(installed: ModelStore) -> None:
-    """FR : au plus deux modèles en mémoire (PC de 8 Go). EN : at most two models in memory."""
+    """EN : at most two models in memory.
+    FR : au plus deux modèles en mémoire (PC de 8 Go).
+    TR : bellekte en fazla iki model.
+    """
     EchoTranslator.loads = 0
     engine = LocalEngine(installed.packages, max_loaded=2, translator_factory=EchoTranslator)
     engine.translate(["Hello."], "en", "fr")
     engine.translate(["Hello."], "en", "fr")
-    assert EchoTranslator.loads == 1  # FR : chargé une seule fois / EN : loaded once
-    engine.translate(["Hello."], "fr", "tr")  # FR : 2 modèles de plus / EN : 2 more models
+    # EN : loaded once
+    # FR : chargé une seule fois
+    # TR : bir kez yüklendi
+    assert EchoTranslator.loads == 1
+    # EN : 2 more models
+    # FR : 2 modèles de plus
+    # TR : 2 model daha
+    engine.translate(["Hello."], "fr", "tr")
     assert len(engine._loaded) == 2
     engine.unload()
     assert len(engine._loaded) == 0
 
 
 def test_target_prefix(tmp_path, store, tokenizer_file) -> None:
-    """FR : modèles à « préfixe de langue » : le préfixe est retiré du résultat.
+    """EN : models with a "language prefix": the prefix is removed from the result.
 
-    EN : models with a "language prefix": the prefix is removed from the result.
+    FR : modèles à « préfixe de langue » : le préfixe est retiré du résultat.
+
+    TR : "dil önekli" modeller: önek sonuçtan kaldırılıyor.
     """
     store.install_archive(make_archive(tmp_path, tokenizer_file, extra={"target_prefix": "__fr__"}))
     engine = LocalEngine(store.packages, translator_factory=EchoTranslator)
@@ -434,7 +536,10 @@ def test_target_prefix(tmp_path, store, tokenizer_file) -> None:
 
 
 def test_detokenize_and_sentences() -> None:
-    """FR : recollage des morceaux et découpage en phrases. EN : joining pieces and sentences."""
+    """EN : joining pieces and sentences.
+    FR : recollage des morceaux et découpage en phrases.
+    TR : parçaların ve cümlelerin birleştirilmesi.
+    """
     assert (
         detokenize(["▁Bonjour", ",", "▁comment", "▁allez-vous", "▁?"])
         == "Bonjour, comment allez-vous ?"
@@ -447,19 +552,26 @@ def test_detokenize_and_sentences() -> None:
 
 
 def test_package_read_errors(tmp_path: Path) -> None:
-    """FR : dossier de modèle incomplet : erreur claire. EN : incomplete folder: clear error."""
+    """EN : incomplete folder: clear error.
+    FR : dossier de modèle incomplet : erreur claire.
+    TR : eksik klasör: açık hata.
+    """
     with pytest.raises(argos.ModelFormatError):
         ArgosPackage.read(tmp_path)
 
 
 # ----------------------------------------------------------------------
-# FR : Page « Modèles de traduction » / EN : "Translation models" page
+# EN : "Translation models" page
+# FR : Page « Modèles de traduction »
+# TR : "Çeviri modelleri" sayfası
 # ----------------------------------------------------------------------
 @pytest.fixture(autouse=True)
 def no_blocking_dialogs(monkeypatch) -> list[str]:
-    """FR : aucune fenêtre de message ne bloque les tests : elles sont notées.
+    """EN : no message window blocks the tests: they are recorded instead.
 
-    EN : no message window blocks the tests: they are recorded instead.
+    FR : aucune fenêtre de message ne bloque les tests : elles sont notées.
+
+    TR : hiçbir ileti penceresi testleri engellemiyor: onun yerine kaydediliyorlar.
     """
     shown: list[str] = []
     for name in ("warning", "information", "critical"):
@@ -476,12 +588,18 @@ def page(qtbot, custom_paths) -> ModelsPage:
 
 
 def _wait(qtbot, page: ModelsPage) -> None:
-    """FR : attend la fin du travail en arrière-plan. EN : wait for the background job."""
+    """EN : wait for the background job.
+    FR : attend la fin du travail en arrière-plan.
+    TR : arka plan işini bekle.
+    """
     qtbot.waitUntil(lambda: page.task is None, timeout=10_000)
 
 
 def test_page_lists_catalogue(page: ModelsPage) -> None:
-    """FR : la page liste les modèles, avec les noms des langues. EN : the page lists the models."""
+    """EN : the page lists the models.
+    FR : la page liste les modèles, avec les noms des langues.
+    TR : sayfa modelleri listeliyor.
+    """
     assert page.table.rowCount() == len(load_catalog())
     page.search_edit.setText("türk")
     visible = [
@@ -491,14 +609,19 @@ def test_page_lists_catalogue(page: ModelsPage) -> None:
     ]
     assert visible and all("Türkçe" in text for text in visible)
     assert keep_left_to_right("English → Türkçe") in visible
-    assert not page.install_button.isEnabled()  # FR : rien de choisi / EN : nothing chosen
+    # EN : nothing chosen
+    # FR : rien de choisi
+    # TR : hiçbir şey seçilmedi
+    assert not page.install_button.isEnabled()
     assert page.try_result.text() == "Installe d'abord un modèle."
 
 
 def test_page_install_try_and_remove(page, qtbot, monkeypatch, tmp_path, tokenizer_file) -> None:
-    """FR : installer, essayer, puis supprimer un modèle depuis la page.
+    """EN : install, try, then delete a model from the page.
 
-    EN : install, try, then delete a model from the page.
+    FR : installer, essayer, puis supprimer un modèle depuis la page.
+
+    TR : sayfadan bir modeli kur, dene, sonra sil.
     """
     archive = make_archive(tmp_path, tokenizer_file)
 
@@ -531,9 +654,11 @@ def test_page_install_try_and_remove(page, qtbot, monkeypatch, tmp_path, tokeniz
 
 
 def test_page_import_and_export(page, qtbot, monkeypatch, tmp_path, tokenizer_file) -> None:
-    """FR : pack hors-ligne depuis la page : enregistrer pour un autre PC, puis importer.
+    """EN : offline pack from the page: save for another PC, then import.
 
-    EN : offline pack from the page: save for another PC, then import.
+    FR : pack hors-ligne depuis la page : enregistrer pour un autre PC, puis importer.
+
+    TR : sayfadan çevrim dışı paket: başka bir bilgisayar için kaydet, sonra içe aktar.
     """
     archive = make_archive(tmp_path, tokenizer_file)
     usb = tmp_path / "cle-usb"
@@ -542,8 +667,9 @@ def test_page_import_and_export(page, qtbot, monkeypatch, tmp_path, tokenizer_fi
     monkeypatch.setattr(QMessageBox, "information", lambda _p, title, *a, **k: shown.append(title))
     monkeypatch.setattr(QFileDialog, "getExistingDirectory", lambda *a, **k: str(usb))
 
-    # FR : nom inconnu du catalogue (sinon son empreinte, factice, serait refusée).
     # EN : name unknown to the catalogue (otherwise its fake fingerprint is refused).
+    # FR : nom inconnu du catalogue (sinon son empreinte, factice, serait refusée).
+    # TR : katalogda bilinmeyen ad (yoksa sahte parmak izi reddedilir).
     saved_name = "modele-factice.argosmodel"
 
     def fake_download(entry, destination=None, progress=None, should_cancel=None, client=None):
@@ -570,12 +696,17 @@ def test_page_import_and_export(page, qtbot, monkeypatch, tmp_path, tokenizer_fi
 def test_page_refuses_altered_catalogue_file(
     page, qtbot, monkeypatch, tmp_path, tokenizer_file, no_blocking_dialogs
 ) -> None:
-    """FR : un fichier qui porte le nom d'un modèle du catalogue mais dont le
-         contenu diffère est refusé à l'import (empreinte vérifiée).
-    EN : a file named like a catalogue model but with different content is
+    """EN : a file named like a catalogue model but with different content is
          refused on import (fingerprint checked).
+    FR : un fichier qui porte le nom d'un modèle du catalogue mais dont le
+         contenu diffère est refusé à l'import (empreinte vérifiée).
+    TR : bir katalog modeli gibi adlandırılmış ama içeriği farklı bir dosya içe aktarmada
+         reddediliyor (parmak izi denetleniyor).
     """
-    archive = make_archive(tmp_path, tokenizer_file)  # FR : nom réel / EN : real name
+    # EN : real name
+    # FR : nom réel
+    # TR : gerçek ad
+    archive = make_archive(tmp_path, tokenizer_file)
     monkeypatch.setattr(QFileDialog, "getOpenFileNames", lambda *a, **k: ([str(archive)], ""))
     page.import_button.click()
     _wait(qtbot, page)
@@ -584,7 +715,10 @@ def test_page_refuses_altered_catalogue_file(
 
 
 def test_page_reports_bad_download(page, qtbot, monkeypatch) -> None:
-    """FR : un fichier abîmé est signalé clairement. EN : a damaged file is clearly reported."""
+    """EN : a damaged file is clearly reported.
+    FR : un fichier abîmé est signalé clairement.
+    TR : bozuk bir dosya açıkça bildiriliyor.
+    """
     shown: list[str] = []
     monkeypatch.setattr(QMessageBox, "warning", lambda _p, _t, text, *a, **k: shown.append(text))
 
@@ -599,9 +733,11 @@ def test_page_reports_bad_download(page, qtbot, monkeypatch) -> None:
 
 
 def test_page_cancel(page, qtbot, monkeypatch) -> None:
-    """FR : « Annuler » arrête le téléchargement, sans message d'erreur.
+    """EN : "Cancel" stops the download, without an error message.
 
-    EN : "Cancel" stops the download, without an error message.
+    FR : « Annuler » arrête le téléchargement, sans message d'erreur.
+
+    TR : "İptal" indirmeyi hata iletisi olmadan durduruyor.
     """
     shown: list[str] = []
     monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: shown.append("warning"))
@@ -621,14 +757,20 @@ def test_page_cancel(page, qtbot, monkeypatch) -> None:
 
 
 def test_page_model_store_follows_data_folder(custom_paths) -> None:
-    """FR : modèles rangés dans le dossier des données. EN : models live in the data folder."""
+    """EN : models live in the data folder.
+    FR : modèles rangés dans le dossier des données.
+    TR : modeller veri klasöründe duruyor.
+    """
     store = model_store(custom_paths)
     assert store.folder == custom_paths.data_dir / "models" / "argos"
     assert models_page_module.LocalEngine is LocalEngine
 
 
 def test_entry_helpers(tmp_path, tokenizer_file) -> None:
-    """FR : nom du fichier d'un modèle du catalogue. EN : catalogue model file name."""
+    """EN : catalogue model file name.
+    FR : nom du fichier d'un modèle du catalogue.
+    TR : katalog modelinin dosya adı.
+    """
     archive = make_archive(tmp_path, tokenizer_file)
     entry = _entry(archive)
     assert entry.file_name == archive.name

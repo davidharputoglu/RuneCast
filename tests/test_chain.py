@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,18 +17,44 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests du repli automatique et du mode local (étape 17).
+"""Automatic fallback and local mode tests (step 17) / Tests du repli automatique et du
+mode local (étape 17) / Otomatik yedeğe geçiş ve yerel mod testleri (17. adım).
 
+EN : With fake engines whose failures are controlled: an engine failing mid-
+     job (like a Wi-Fi cut) hands over to the next one, then to local,
+     without losing a line; in local mode, NO connection to a translation
+     service is attempted, even if an online engine is given by mistake.
 FR : Avec de faux moteurs dont on contrôle les pannes : un moteur qui tombe
      en plein travail (comme un Wi-Fi coupé) passe la main au suivant, puis
      au local, sans perdre de ligne ; en mode local, AUCUNE connexion n'est
      tentée vers un service de traduction, même si un moteur en ligne est
      fourni par erreur.
-EN : With fake engines whose failures are controlled: an engine failing mid-
-     job (like a Wi-Fi cut) hands over to the next one, then to local,
-     without losing a line; in local mode, NO connection to a translation
-     service is attempted, even if an online engine is given by mistake.
+TR : Başarısızlıkları denetlenen sahte motorlarla: iş ortasında başarısız olan bir motor (Wi-Fi
+     kesintisi gibi) hiçbir replik kaybetmeden işi bir sonrakine, sonra yerele devreder; yerel
+     modda, yanlışlıkla bir çevrim içi motor verilse bile bir çeviri hizmetine HİÇBİR bağlantı
+     denenmez.
 """
 
 import httpx
@@ -69,9 +87,11 @@ from runecast.ui.translation_page import TranslationPage
 
 
 class FakeEngine(Engine):
-    """FR : faux moteur : préfixe ses traductions, tombe en panne quand on veut.
+    """EN : fake engine: prefixes its translations, fails when told to.
 
-    EN : fake engine: prefixes its translations, fails when told to.
+    FR : faux moteur : préfixe ses traductions, tombe en panne quand on veut.
+
+    TR : sahte motor: çevirilerinin başına önek koyar, söylendiğinde başarısız olur.
     """
 
     def __init__(self, engine_id, online=True, fail_after=None, reason=REASON_OFFLINE, style=None):
@@ -97,7 +117,10 @@ LINES = [f"Line {n}." for n in range(50)]
 
 
 def test_first_engine_does_everything() -> None:
-    """FR : tant que le premier moteur répond, il fait tout. EN : the first engine does it all."""
+    """EN : the first engine does it all.
+    FR : tant que le premier moteur répond, il fait tout.
+    TR : ilk motor hepsini yapıyor.
+    """
     google = FakeEngine("google_free")
     chain = EngineChain([google, FakeEngine("deepl")], [FakeEngine("local", online=False)])
     results = translate_texts(LINES, "en", "fr", chain, chunk_size=10)
@@ -107,12 +130,17 @@ def test_first_engine_does_everything() -> None:
 
 
 def test_wifi_cut_mid_translation_continues_locally() -> None:
-    """FR : Wi-Fi coupé au 3e paquet : la suite est traduite en local, sans perte.
+    """EN : Wi-Fi cut at the 3rd chunk: the rest is translated locally, nothing lost.
 
-    EN : Wi-Fi cut at the 3rd chunk: the rest is translated locally, nothing lost.
+    FR : Wi-Fi coupé au 3e paquet : la suite est traduite en local, sans perte.
+
+    TR : 3. parçada Wi-Fi kesildi: geri kalanı yerel olarak çevriliyor, hiçbir şey kaybolmuyor.
     """
     google = FakeEngine("google_free", fail_after=2)
-    yandex = FakeEngine("yandex_free", fail_after=0)  # FR : déjà coupé aussi / EN : also cut
+    # EN : also cut
+    # FR : déjà coupé aussi
+    # TR : o da kesildi
+    yandex = FakeEngine("yandex_free", fail_after=0)
     local = FakeEngine("local", online=False)
     chain = EngineChain([google, yandex], [local])
     results = translate_texts(LINES, "en", "fr", chain, chunk_size=10)
@@ -121,13 +149,18 @@ def test_wifi_cut_mid_translation_continues_locally() -> None:
     assert engines[20:] == ["local"] * 30
     assert [e.engine for e in chain.events] == ["google_free", "yandex_free"]
     assert all(e.reason == REASON_OFFLINE for e in chain.events)
-    assert google.calls == 3  # FR : plus réessayé ensuite / EN : not retried afterwards
+    # EN : not retried afterwards
+    # FR : plus réessayé ensuite
+    # TR : ardından yeniden denenmiyor
+    assert google.calls == 3
 
 
 def test_each_failure_moves_to_the_next() -> None:
-    """FR : limite atteinte, puis clé refusée : le 3e moteur prend le relais.
+    """EN : limit reached, then key refused: the 3rd engine takes over.
 
-    EN : limit reached, then key refused: the 3rd engine takes over.
+    FR : limite atteinte, puis clé refusée : le 3e moteur prend le relais.
+
+    TR : sınıra ulaşıldı, sonra anahtar reddedildi: 3. motor devralıyor.
     """
     chain = EngineChain(
         [
@@ -146,14 +179,20 @@ def test_each_failure_moves_to_the_next() -> None:
 
 
 def test_no_engine_left() -> None:
-    """FR : plus aucun moteur : erreur claire. EN : no engine left: clear error."""
+    """EN : no engine left: clear error.
+    FR : plus aucun moteur : erreur claire.
+    TR : motor kalmadı: açık hata.
+    """
     chain = EngineChain([FakeEngine("google_free", fail_after=0)], [])
     with pytest.raises(EngineUnavailable):
         translate_texts(["Hi"], "en", "fr", chain)
 
 
 def test_incomplete_answer_moves_on() -> None:
-    """FR : un moteur qui « perd » des lignes est mis de côté. EN : line-losing engine set aside."""
+    """EN : line-losing engine set aside.
+    FR : un moteur qui « perd » des lignes est mis de côté.
+    TR : replik kaybeden motor kenara alınıyor.
+    """
 
     class Lossy(FakeEngine):
         def translate(self, texts, source_lang, target_lang):
@@ -165,24 +204,32 @@ def test_incomplete_answer_moves_on() -> None:
 
 
 def test_tags_survive_the_chain() -> None:
-    """FR : balises et variables protégées, quel que soit le style de repères du moteur.
+    """EN : tags and variables protected, whatever the engine's marker style.
 
-    EN : tags and variables protected, whatever the engine's marker style.
+    FR : balises et variables protégées, quel que soit le style de repères du moteur.
+
+    TR : motorun işaretçi biçimi ne olursa olsun etiketler ve değişkenler korunuyor.
     """
     line = "{b}Hello{/b}, [player]! {w}"
     for engine in (FakeEngine("google_free"), FakeEngine("deepl", style=STYLE_XML)):
         chain = EngineChain([engine], [])
         result = translate_texts([line, "{w}"], "en", "fr", chain)
-        # FR : le faux moteur ajoute « NOM: » devant ; tout le reste revient intact.
         # EN : the fake engine adds "NAME:" in front; everything else comes back intact.
+        # FR : le faux moteur ajoute « NOM: » devant ; tout le reste revient intact.
+        # TR : sahte motor başa "AD:" ekler; geri kalan her şey sağlam geri gelir.
         assert result[0].ok and result[0].text == f"{engine.engine_id.upper()}:{line}"
-        assert result[1].text == "{w}"  # FR : rien à traduire / EN : nothing to translate
+        # EN : nothing to translate
+        # FR : rien à traduire
+        # TR : çevrilecek bir şey yok
+        assert result[1].text == "{w}"
 
 
 def test_lost_markers_are_marked_to_check() -> None:
-    """FR : un moteur qui perd une balise : ligne « à vérifier », pas mise en cache.
+    """EN : an engine losing a tag: line "to check", not cached.
 
-    EN : an engine losing a tag: line "to check", not cached.
+    FR : un moteur qui perd une balise : ligne « à vérifier », pas mise en cache.
+
+    TR : bir etiketi kaybeden motor: replik "kontrol edilecek", önbelleğe alınmıyor.
     """
 
     class Careless(FakeEngine):
@@ -204,9 +251,11 @@ def _cache_path():
 
 
 def test_cache_and_duplicates(tmp_path) -> None:
-    """FR : lignes en double traduites une fois ; la 2e fois, tout vient du cache.
+    """EN : duplicate lines translated once; the 2nd time, everything comes from the cache.
 
-    EN : duplicate lines translated once; the 2nd time, everything comes from the cache.
+    FR : lignes en double traduites une fois ; la 2e fois, tout vient du cache.
+
+    TR : yinelenen replikler bir kez çevriliyor; 2. seferde her şey önbellekten geliyor.
     """
     google = FakeEngine("google_free")
     with TranslationCache(tmp_path / "c.sqlite3") as cache:
@@ -222,9 +271,11 @@ def test_cache_and_duplicates(tmp_path) -> None:
 
 
 def test_cancel_keeps_what_is_done() -> None:
-    """FR : arrêt en cours : les lignes faites sont gardées, les autres valent None.
+    """EN : stopped mid-way: done lines are kept, the others are None.
 
-    EN : stopped mid-way: done lines are kept, the others are None.
+    FR : arrêt en cours : les lignes faites sont gardées, les autres valent None.
+
+    TR : yarıda durduruldu: yapılan replikler korunuyor, diğerleri None.
     """
     calls = []
     chain = EngineChain([FakeEngine("google_free")], [])
@@ -241,7 +292,9 @@ def test_cancel_keeps_what_is_done() -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Mode local : aucune connexion / EN : Local mode: no connection
+# EN : Local mode: no connection
+# FR : Mode local : aucune connexion
+# TR : Yerel mod: bağlantı yok
 # ----------------------------------------------------------------------
 def _recording_client():
     requests: list[httpx.Request] = []
@@ -254,9 +307,11 @@ def _recording_client():
 
 
 def test_local_mode_never_connects() -> None:
-    """FR : mode local : même un moteur en ligne fourni par erreur n'est jamais appelé.
+    """EN : local mode: even an online engine given by mistake is never called.
 
-    EN : local mode: even an online engine given by mistake is never called.
+    FR : mode local : même un moteur en ligne fourni par erreur n'est jamais appelé.
+
+    TR : yerel mod: yanlışlıkla verilen bir çevrim içi motor bile asla çağrılmıyor.
     """
     factory, requests = _recording_client()
     google = create_engine("google_free", client_factory=factory)
@@ -268,9 +323,11 @@ def test_local_mode_never_connects() -> None:
 
 
 def test_network_lock_blocks_online_engines() -> None:
-    """FR : verrou fermé : un moteur en ligne refuse de se connecter.
+    """EN : lock closed: an online engine refuses to connect.
 
-    EN : lock closed: an online engine refuses to connect.
+    FR : verrou fermé : un moteur en ligne refuse de se connecter.
+
+    TR : kilit kapalı: çevrim içi bir motor bağlanmayı reddediyor.
     """
     factory, requests = _recording_client()
     google = create_engine("google_free", client_factory=factory)
@@ -284,9 +341,11 @@ def test_network_lock_blocks_online_engines() -> None:
 
 
 def test_build_chain_from_settings(custom_paths) -> None:
-    """FR : la chaîne suit les réglages : moteurs cochés dans l'ordre, puis le local.
+    """EN : the chain follows the settings: checked engines in order, then local.
 
-    EN : the chain follows the settings: checked engines in order, then local.
+    FR : la chaîne suit les réglages : moteurs cochés dans l'ordre, puis le local.
+
+    TR : zincir ayarları izliyor: işaretli motorlar sırayla, sonra yerel.
     """
     KeyStore(custom_paths.config_dir).set("deepl", "cle:fx")
     settings = Settings(engines_enabled=["deepl", "google_free"])
@@ -301,7 +360,7 @@ def test_build_chain_from_settings(custom_paths) -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Page « Traduction » / EN : "Translation" page
+# EN : "Translation" page / FR : Page « Traduction » / TR : "Çeviri" sayfası
 # ----------------------------------------------------------------------
 @pytest.fixture
 def page(qtbot, custom_paths) -> TranslationPage:
@@ -313,7 +372,10 @@ def page(qtbot, custom_paths) -> TranslationPage:
 
 
 def test_page_mode_and_order(page: TranslationPage) -> None:
-    """FR : mode affiché et ordre réellement utilisé. EN : mode shown and order really used."""
+    """EN : mode shown and order really used.
+    FR : mode affiché et ordre réellement utilisé.
+    TR : gösterilen mod ve gerçekten kullanılan sıra.
+    """
     assert page.online_radio.isChecked()
     assert (
         page.order_label.text()
@@ -327,9 +389,11 @@ def test_page_mode_and_order(page: TranslationPage) -> None:
 
 
 def test_page_test_shows_engines_and_fallback(page, qtbot, monkeypatch) -> None:
-    """FR : l'essai montre le moteur de chaque ligne et les relais.
+    """EN : the test shows each line's engine and the hand-overs.
 
-    EN : the test shows each line's engine and the hand-overs.
+    FR : l'essai montre le moteur de chaque ligne et les relais.
+
+    TR : deneme her repliğin motorunu ve devirleri gösteriyor.
     """
     chain = EngineChain(
         [FakeEngine("google_free", fail_after=1)], [FakeEngine("local", online=False)]

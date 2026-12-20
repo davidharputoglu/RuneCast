@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,40 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Moteur local : modèles Argos / Local engine: Argos models.
+"""Local engine: Argos models / Moteur local : modèles Argos / Yerel motor: Argos modelleri.
+
+EN : Translates on the PC, without internet, with the free models of the
+     Argos Translate project. RuneCast does not use the argostranslate
+     library (too heavy: it pulls PyTorch) but reads its model files
+     directly with two small libraries: CTranslate2 runs the model on the
+     processor in "int8" (compact numbers: less memory, faster, no GPU);
+     SentencePiece cuts the text into pieces the model understands. Each
+     model translates ONE way (English → French, for instance). When no
+     direct model exists, RuneCast goes through English (French → English →
+     Turkish). At most two models are kept in memory at the same time, to
+     stay light on an 8 GB PC.
 
 FR : Traduit sur le PC, sans internet, avec les modèles libres du projet
      Argos Translate. RuneCast n'utilise pas la bibliothèque argostranslate
@@ -40,16 +64,14 @@ FR : Traduit sur le PC, sans internet, avec les modèles libres du projet
      (français → anglais → turc). Au plus deux modèles sont gardés en mémoire
      en même temps, pour rester léger sur un PC de 8 Go.
 
-EN : Translates on the PC, without internet, with the free models of the
-     Argos Translate project. RuneCast does not use the argostranslate
-     library (too heavy: it pulls PyTorch) but reads its model files
-     directly with two small libraries: CTranslate2 runs the model on the
-     processor in "int8" (compact numbers: less memory, faster, no GPU);
-     SentencePiece cuts the text into pieces the model understands. Each
-     model translates ONE way (English → French, for instance). When no
-     direct model exists, RuneCast goes through English (French → English →
-     Turkish). At most two models are kept in memory at the same time, to
-     stay light on an 8 GB PC.
+TR : Argos Translate projesinin ücretsiz modelleriyle, internetsiz olarak bilgisayarda çevirir.
+     RuneCast argostranslate kitaplığını kullanmaz (çok ağır: PyTorch'u getirir), model
+     dosyalarını iki küçük kitaplıkla doğrudan okur: CTranslate2 modeli işlemcide "int8" ile
+     çalıştırır (sıkı sayılar: daha az bellek, daha hızlı, GPU gerekmez); SentencePiece metni
+     modelin anladığı parçalara böler. Her model TEK yönde çevirir (örneğin İngilizce →
+     Fransızca). Doğrudan model yoksa RuneCast İngilizce üzerinden geçer (Fransızca → İngilizce
+     → Türkçe). 8 GB'lık bir bilgisayarda hafif kalmak için bellekte aynı anda en fazla iki
+     model tutulur.
 """
 
 import json
@@ -67,59 +89,77 @@ from runecast.engines.base import Engine, EngineUnavailable, TranslationError
 
 logger = logging.getLogger(__name__)
 
-# FR : Langue de passage quand il n'y a pas de modèle direct.
 # EN : Go-between language when there is no direct model.
+# FR : Langue de passage quand il n'y a pas de modèle direct.
+# TR : Doğrudan model olmadığında aracı dil.
 PIVOT_LANGUAGE = "en"
 
-# FR : Fichiers d'un modèle Argos. EN : Files of an Argos model.
+# EN : Files of an Argos model.
+# FR : Fichiers d'un modèle Argos.
+# TR : Bir Argos modelinin dosyaları.
 METADATA_FILE = "metadata.json"
 MODEL_FOLDER = "model"
 MODEL_WEIGHTS = "model.bin"
 SENTENCEPIECE_FILE = "sentencepiece.model"
 
-# FR : Codes de langue d'Argos qui diffèrent de ceux de RuneCast.
 # EN : Argos language codes that differ from RuneCast's.
+# FR : Codes de langue d'Argos qui diffèrent de ceux de RuneCast.
+# TR : RuneCast'inkinden farklı olan Argos dil kodları.
 ARGOS_CODES = {"pt-BR": "pb", "zh-Hant": "zt"}
 RUNECAST_CODES = {argos: runecast for runecast, argos in ARGOS_CODES.items()}
 
-# FR : Langues écrites sans espace entre les phrases. EN : Languages without spaces.
+# EN : Languages without spaces.
+# FR : Langues écrites sans espace entre les phrases.
+# TR : Boşluksuz diller.
 NO_SPACE_LANGUAGES = frozenset({"ja", "zh", "zh-Hant", "th"})
 
-# FR : Fin de phrase : . ! ? … (et leurs versions chinoises/japonaises).
 # EN : End of sentence: . ! ? … (and their Chinese/Japanese versions).
+# FR : Fin de phrase : . ! ? … (et leurs versions chinoises/japonaises).
+# TR : Cümle sonu: . ! ? … (ve Çince/Japonca biçimleri).
 _SENTENCE_END = re.compile(r"(?<=[.!?…。！？])\s+")
 
 
 class ModelFormatError(TranslationError):
-    """FR : fichiers de modèle incomplets ou d'un format inconnu.
+    """EN : model files incomplete or of an unknown format.
 
-    EN : model files incomplete or of an unknown format.
+    FR : fichiers de modèle incomplets ou d'un format inconnu.
+
+    TR : model dosyaları eksik veya bilinmeyen biçimde.
     """
 
 
 def to_argos(code: str) -> str:
-    """FR : code RuneCast → code Argos (« pt-BR » → « pb »). EN : RuneCast → Argos code."""
+    """EN : RuneCast → Argos code.
+    FR : code RuneCast → code Argos (« pt-BR » → « pb »).
+    TR : RuneCast → Argos kodu.
+    """
     return ARGOS_CODES.get(code, code)
 
 
 def from_argos(code: str) -> str:
-    """FR : code Argos → code RuneCast (« pb » → « pt-BR »). EN : Argos → RuneCast code."""
+    """EN : Argos → RuneCast code.
+    FR : code Argos → code RuneCast (« pb » → « pt-BR »).
+    TR : Argos → RuneCast kodu.
+    """
     return RUNECAST_CODES.get(code, code)
 
 
 @dataclass(frozen=True)
 class ArgosPackage:
-    """Un modèle Argos installé / An installed Argos model."""
+    """An installed Argos model / Un modèle Argos installé / Kurulu bir Argos modeli."""
 
     folder: Path
-    from_code: str  # FR : code RuneCast / EN : RuneCast code
+    from_code: str  # EN : RuneCast code / FR : code RuneCast / TR : RuneCast kodu
     to_code: str
     version: str
     target_prefix: str = ""
 
     @classmethod
     def read(cls, folder: Path) -> "ArgosPackage":
-        """FR : lit et vérifie un dossier de modèle. EN : read and check a model folder."""
+        """EN : read and check a model folder.
+        FR : lit et vérifie un dossier de modèle.
+        TR : bir model klasörünü oku ve denetle.
+        """
         try:
             metadata: dict[str, Any] = json.loads(
                 (folder / METADATA_FILE).read_text(encoding="utf-8")
@@ -142,41 +182,50 @@ class ArgosPackage:
 
 
 def default_threads() -> int:
-    """Nombre de cœurs utilisés / Number of cores used.
+    """Number of cores used / Nombre de cœurs utilisés / Kullanılan çekirdek sayısı.
 
-    FR : La moitié des cœurs logiques (environ les cœurs physiques), entre 1
-         et 4 : RuneCast traduit vite sans figer le reste du PC. Réglé
-         finement à l'étape 14 (banc d'essai).
     EN : Half of the logical cores (about the physical cores), between 1 and
          4: RuneCast translates fast without freezing the rest of the PC.
          Fine-tuned in step 14 (benchmark).
+    FR : La moitié des cœurs logiques (environ les cœurs physiques), entre 1
+         et 4 : RuneCast traduit vite sans figer le reste du PC. Réglé
+         finement à l'étape 14 (banc d'essai).
+    TR : Mantıksal çekirdeklerin yarısı (yaklaşık fiziksel çekirdekler), 1 ile 4 arasında:
+         RuneCast bilgisayarın geri kalanını dondurmadan hızlı çevirir. 14. adımda (hız testi)
+         ince ayar yapıldı.
     """
     return max(1, min(4, (os.cpu_count() or 2) // 2))
 
 
 def detokenize(pieces: Sequence[str]) -> str:
-    """Recolle les morceaux traduits / Join the translated pieces.
+    """Join the translated pieces / Recolle les morceaux traduits / Çevrilen parçaları birleştir.
 
-    FR : Le modèle renvoie des morceaux où « ▁ » marque un début de mot :
-         ["▁Bonjour", ",", "▁comment"] → « Bonjour, comment ». On recolle à
-         la main (comme Argos) : le découpeur de la langue d'origine ne
-         connaît pas forcément les morceaux de la langue traduite.
     EN : The model returns pieces where "▁" marks the start of a word:
          ["▁Bonjour", ",", "▁comment"] → "Bonjour, comment". They are joined
          by hand (as Argos does): the source language's splitter does not
          necessarily know the translated language's pieces.
+    FR : Le modèle renvoie des morceaux où « ▁ » marque un début de mot :
+         ["▁Bonjour", ",", "▁comment"] → « Bonjour, comment ». On recolle à
+         la main (comme Argos) : le découpeur de la langue d'origine ne
+         connaît pas forcément les morceaux de la langue traduite.
+    TR : Model, "▁" işaretinin bir kelimenin başlangıcını gösterdiği parçalar döndürür:
+         ["▁Bonjour", ",", "▁comment"] → "Bonjour, comment". Parçalar elle birleştirilir
+         (Argos'un yaptığı gibi): kaynak dilin bölücüsü çevrilen dilin parçalarını bilmeyebilir.
     """
     return "".join(pieces).replace("▁", " ").strip()
 
 
 def split_sentences(text: str) -> list[str]:
-    """FR : découpe un texte en phrases. EN : split a text into sentences."""
+    """EN : split a text into sentences.
+    FR : découpe un texte en phrases.
+    TR : bir metni cümlelere böl.
+    """
     parts = [part for part in _SENTENCE_END.split(text.strip()) if part]
     return parts or [text]
 
 
 class ArgosTranslator:
-    """Un modèle chargé en mémoire / A model loaded in memory."""
+    """A model loaded in memory / Un modèle chargé en mémoire / Bellekte yüklü bir model."""
 
     def __init__(
         self,
@@ -203,7 +252,10 @@ class ArgosTranslator:
         )
 
     def translate(self, texts: Sequence[str]) -> list[str]:
-        """FR : traduit des textes (découpés en phrases). EN : translate texts (by sentence)."""
+        """EN : translate texts (by sentence).
+        FR : traduit des textes (découpés en phrases).
+        TR : metinleri çevir (cümle cümle).
+        """
         sentences: list[str] = []
         spans: list[tuple[int, int]] = []
         for text in texts:
@@ -235,7 +287,7 @@ class ArgosTranslator:
 
 
 class LocalEngine(Engine):
-    """Moteur de traduction locale / Local translation engine."""
+    """Local translation engine / Moteur de traduction locale / Yerel çeviri motoru."""
 
     engine_id = "local"
     online = False
@@ -248,10 +300,12 @@ class LocalEngine(Engine):
         max_loaded: int = 2,
         translator_factory: Callable[..., Any] | None = None,
     ) -> None:
-        # FR : « packages » donne les modèles installés (relu à chaque fois :
-        #      un modèle peut être installé pendant que RuneCast tourne).
         # EN : "packages" gives the installed models (read every time: a
         #      model can be installed while RuneCast is running).
+        # FR : « packages » donne les modèles installés (relu à chaque fois :
+        #      un modèle peut être installé pendant que RuneCast tourne).
+        # TR : "packages" kurulu modelleri verir (her seferinde okunur: RuneCast çalışırken bir
+        #      model kurulabilir).
         self.packages = packages
         self.threads = threads or default_threads()
         self.beam_size = beam_size
@@ -261,9 +315,11 @@ class LocalEngine(Engine):
         self._lock = threading.Lock()
 
     def route(self, source_lang: str, target_lang: str) -> list[ArgosPackage] | None:
-        """FR : modèles à enchaîner (direct, ou par l'anglais), ou None.
+        """EN : models to chain (direct, or through English), or None.
 
-        EN : models to chain (direct, or through English), or None.
+        FR : modèles à enchaîner (direct, ou par l'anglais), ou None.
+
+        TR : zincirlenecek modeller (doğrudan veya İngilizce üzerinden) ya da None.
         """
         installed = self.packages()
         direct = installed.get((source_lang, target_lang))
@@ -293,9 +349,11 @@ class LocalEngine(Engine):
         return results
 
     def _translator(self, package: ArgosPackage) -> ArgosTranslator:
-        """FR : modèle chargé (au plus « max_loaded » en mémoire).
+        """EN : loaded model (at most "max_loaded" in memory).
 
-        EN : loaded model (at most "max_loaded" in memory).
+        FR : modèle chargé (au plus « max_loaded » en mémoire).
+
+        TR : yüklü model (bellekte en fazla "max_loaded").
         """
         if package.folder in self._loaded:
             self._loaded.move_to_end(package.folder)
@@ -319,15 +377,20 @@ class LocalEngine(Engine):
         return translator
 
     def unload(self) -> None:
-        """FR : libère la mémoire des modèles chargés. EN : free the loaded models' memory."""
+        """EN : free the loaded models' memory.
+        FR : libère la mémoire des modèles chargés.
+        TR : yüklü modellerin belleğini serbest bırak.
+        """
         with self._lock:
             self._loaded.clear()
 
     def configure(self, threads: int | None, beam_size: int) -> None:
-        """FR : change les réglages (cœurs, largeur de recherche) ; les modèles
-             chargés sont libérés pour être rechargés avec ces réglages.
-        EN : change the settings (cores, search width); loaded models are
+        """EN : change the settings (cores, search width); loaded models are
              freed to be reloaded with these settings.
+        FR : change les réglages (cœurs, largeur de recherche) ; les modèles
+             chargés sont libérés pour être rechargés avec ces réglages.
+        TR : ayarları değiştir (çekirdekler, arama genişliği); yüklü modeller bu ayarlarla
+             yeniden yüklenmek üzere serbest bırakılır.
         """
         new_threads = threads or default_threads()
         if (new_threads, beam_size) != (self.threads, self.beam_size):

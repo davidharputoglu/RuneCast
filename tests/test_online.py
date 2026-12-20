@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,17 +17,42 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests des moteurs en ligne et du rangement des clés (étape 16).
+"""Online engine and key storage tests (step 16) / Tests des moteurs en ligne et du
+rangement des clés (étape 16) / Çevrim içi motor ve anahtar saklama testleri (16. adım).
 
-FR : Ici, un faux serveur répond à la place de Yandex, Google, DeepL… : on
-     vérifie que chaque moteur envoie la bonne demande, lit bien la réponse,
-     et transforme chaque panne en raison claire. Les vrais Yandex et Google
-     gratuits sont essayés par GitHub (test « Moteurs en ligne »).
 EN : Here, a fake server answers instead of Yandex, Google, DeepL…: each
      engine must send the right request, read the answer correctly, and turn
      every failure into a clear reason. The real free Yandex and Google are
      tried by GitHub ("Online engines" check).
+FR : Ici, un faux serveur répond à la place de Yandex, Google, DeepL… : on
+     vérifie que chaque moteur envoie la bonne demande, lit bien la réponse,
+     et transforme chaque panne en raison claire. Les vrais Yandex et Google
+     gratuits sont essayés par GitHub (test « Moteurs en ligne »).
+TR : Burada Yandex, Google, DeepL… yerine sahte bir sunucu yanıt verir: her motor doğru isteği
+     göndermeli, yanıtı doğru okumalı ve her başarısızlığı açık bir nedene dönüştürmelidir.
+     Gerçek ücretsiz Yandex ve Google GitHub tarafından denenir ("Online engines" denetimi).
 """
 
 import json
@@ -65,7 +82,10 @@ from runecast.engines.online import (
 
 
 def fake(handler):
-    """FR : client relié à un faux serveur. EN : client connected to a fake server."""
+    """EN : client connected to a fake server.
+    FR : client relié à un faux serveur.
+    TR : sahte bir sunucuya bağlı istemci.
+    """
     requests: list[httpx.Request] = []
 
     def recorder(request: httpx.Request) -> httpx.Response:
@@ -76,9 +96,11 @@ def fake(handler):
 
 
 def test_default_order_and_enabled() -> None:
-    """FR : Yandex à clé avant Yandex gratuit ; Yandex et Google gratuits activés.
+    """EN : Yandex key before Yandex free; free Yandex and Google enabled.
 
-    EN : Yandex key before Yandex free; free Yandex and Google enabled.
+    FR : Yandex à clé avant Yandex gratuit ; Yandex et Google gratuits activés.
+
+    TR : anahtarlı Yandex, ücretsiz Yandex'ten önce; ücretsiz Yandex ve Google etkin.
     """
     assert DEFAULT_ORDER[:3] == ("yandex_key", "yandex_free", "google_free")
     assert DEFAULT_ENABLED == ("yandex_free", "google_free")
@@ -87,10 +109,12 @@ def test_default_order_and_enabled() -> None:
 
 
 def test_yandex_free_browser_service() -> None:
-    """FR : Yandex gratuit : service du navigateur Yandex, en GET, textes échappés en HTML,
-         sans aller chercher de session.
-    EN : Yandex free: Yandex Browser's service, as GET, texts HTML-escaped, without
+    """EN : Yandex free: Yandex Browser's service, as GET, texts HTML-escaped, without
          fetching any session.
+    FR : Yandex gratuit : service du navigateur Yandex, en GET, textes échappés en HTML,
+         sans aller chercher de session.
+    TR : ücretsiz Yandex: Yandex Browser'ın hizmeti, GET olarak, metinler HTML kaçışlı, oturum
+         almadan.
     """
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -116,9 +140,11 @@ def test_yandex_free_browser_service() -> None:
 
 
 def test_yandex_free_falls_back_to_widget() -> None:
-    """FR : service du navigateur refusé (429) : le widget prend le relais, puis il est retenu.
+    """EN : browser service refused (429): the widget takes over, then it is kept.
 
-    EN : browser service refused (429): the widget takes over, then it is kept.
+    FR : service du navigateur refusé (429) : le widget prend le relais, puis il est retenu.
+
+    TR : tarayıcı hizmeti reddetti (429): parçacık devralıyor, sonra o tutuluyor.
     """
     calls = {"browser": 0, "widget": 0, "translate": 0}
 
@@ -142,9 +168,11 @@ def test_yandex_free_falls_back_to_widget() -> None:
 
 
 def test_yandex_free_refreshes_expired_widget_id() -> None:
-    """FR : widget : identifiant périmé (403) : on en redemande un, une seule fois.
+    """EN : widget: expired id (403): a new one is asked for, only once.
 
-    EN : widget: expired id (403): a new one is asked for, only once.
+    FR : widget : identifiant périmé (403) : on en redemande un, une seule fois.
+
+    TR : parçacık: süresi dolmuş kimlik (403): yalnızca bir kez yenisi isteniyor.
     """
     calls = {"translate": 0, "widget": 0}
 
@@ -166,9 +194,11 @@ def test_yandex_free_refreshes_expired_widget_id() -> None:
 
 
 def test_yandex_free_both_doors_closed() -> None:
-    """FR : les deux portes refusent : raison claire, le repli prend le relais.
+    """EN : both entrances refuse: clear reason, the fallback takes over.
 
-    EN : both entrances refuse: clear reason, the fallback takes over.
+    FR : les deux portes refusent : raison claire, le repli prend le relais.
+
+    TR : iki giriş de reddediyor: açık neden, yedeğe geçiş devralıyor.
     """
 
     def handler(request):
@@ -183,7 +213,10 @@ def test_yandex_free_both_doors_closed() -> None:
 
 
 def test_yandex_free_offline_does_not_try_twice() -> None:
-    """FR : pas d'internet : pas d'autre essai inutile. EN : no internet: no useless retry."""
+    """EN : no internet: no useless retry.
+    FR : pas d'internet : pas d'autre essai inutile.
+    TR : internet yok: gereksiz yeniden deneme yok.
+    """
     factory, requests = fake(
         lambda request: (_ for _ in ()).throw(httpx.ConnectError("x", request=request))
     )
@@ -193,9 +226,11 @@ def test_yandex_free_offline_does_not_try_twice() -> None:
 
 
 def test_yandex_free_languages() -> None:
-    """FR : direction non prise en charge (501) ; chinois traditionnel refusé d'avance.
+    """EN : unsupported direction (501); Traditional Chinese refused beforehand.
 
-    EN : unsupported direction (501); Traditional Chinese refused beforehand.
+    FR : direction non prise en charge (501) ; chinois traditionnel refusé d'avance.
+
+    TR : desteklenmeyen yön (501); Geleneksel Çince önceden reddediliyor.
     """
     factory, _r = fake(lambda request: httpx.Response(200, json={"code": 501, "message": "x"}))
     engine = create_engine("yandex_free", client_factory=factory)
@@ -208,7 +243,10 @@ def test_yandex_free_languages() -> None:
 
 
 def test_yandex_cloud() -> None:
-    """FR : Yandex Cloud : clé API et dossier. EN : Yandex Cloud: API key and folder."""
+    """EN : Yandex Cloud: API key and folder.
+    FR : Yandex Cloud : clé API et dossier.
+    TR : Yandex Cloud: API anahtarı ve klasör.
+    """
 
     def handler(request):
         assert request.headers["Authorization"] == "Api-Key secret"
@@ -222,9 +260,11 @@ def test_yandex_cloud() -> None:
 
 
 def test_google_free() -> None:
-    """FR : Google gratuit : morceaux recollés ; portugais du Portugal = « pt-PT ».
+    """EN : Google free: pieces joined; Portugal Portuguese = "pt-PT".
 
-    EN : Google free: pieces joined; Portugal Portuguese = "pt-PT".
+    FR : Google gratuit : morceaux recollés ; portugais du Portugal = « pt-PT ».
+
+    TR : ücretsiz Google: parçalar birleştiriliyor; Portekiz Portekizcesi = "pt-PT".
     """
 
     def handler(request):
@@ -240,13 +280,18 @@ def test_google_free() -> None:
         "Olá. Tudo bem?",
         "Olá. Tudo bem?",
     ]
-    assert len(requests) == 2  # FR : un texte par requête / EN : one text per request
+    # EN : one text per request
+    # FR : un texte par requête
+    # TR : istek başına bir metin
+    assert len(requests) == 2
 
 
 def test_deepl_free_key_and_xml_markers() -> None:
-    """FR : DeepL : clé « :fx » = API gratuite ; repères XML gardés tels quels.
+    """EN : DeepL: ":fx" key = free API; XML markers kept as they are.
 
-    EN : DeepL: ":fx" key = free API; XML markers kept as they are.
+    FR : DeepL : clé « :fx » = API gratuite ; repères XML gardés tels quels.
+
+    TR : DeepL: ":fx" anahtarı = ücretsiz API; XML işaretçileri olduğu gibi korunuyor.
     """
     protected = protect("{b}Tom & Jerry{/b} [player]", style=STYLE_XML)
 
@@ -271,7 +316,10 @@ def test_deepl_free_key_and_xml_markers() -> None:
 
 
 def test_google_cloud_microsoft_libretranslate() -> None:
-    """FR : les trois autres moteurs à clé. EN : the three other key engines."""
+    """EN : the three other key engines.
+    FR : les trois autres moteurs à clé.
+    TR : diğer üç anahtarlı motor.
+    """
 
     def handler(request):
         host = request.url.host
@@ -309,7 +357,10 @@ def test_google_cloud_microsoft_libretranslate() -> None:
     ],
 )
 def test_errors_become_clear_reasons(status: int, reason: str) -> None:
-    """FR : chaque panne devient une raison claire. EN : every failure becomes a clear reason."""
+    """EN : every failure becomes a clear reason.
+    FR : chaque panne devient une raison claire.
+    TR : her başarısızlık açık bir nedene dönüşüyor.
+    """
     factory, _r = fake(lambda request: httpx.Response(status))
     with pytest.raises(OnlineError) as caught:
         create_engine("google_cloud", "k", client_factory=factory).translate(["x"], "en", "fr")
@@ -317,7 +368,10 @@ def test_errors_become_clear_reasons(status: int, reason: str) -> None:
 
 
 def test_no_internet() -> None:
-    """FR : pas d'internet : raison « offline ». EN : no internet: "offline" reason."""
+    """EN : no internet: "offline" reason.
+    FR : pas d'internet : raison « offline ».
+    TR : internet yok: "offline" nedeni.
+    """
 
     def handler(request):
         raise httpx.ConnectError("réseau coupé", request=request)
@@ -329,7 +383,10 @@ def test_no_internet() -> None:
 
 
 def test_missing_key() -> None:
-    """FR : moteur payant sans clé : rien envoyé. EN : paid engine without key: nothing sent."""
+    """EN : paid engine without key: nothing sent.
+    FR : moteur payant sans clé : rien envoyé.
+    TR : anahtarsız ücretli motor: hiçbir şey gönderilmiyor.
+    """
     factory, requests = fake(lambda request: httpx.Response(200))
     with pytest.raises(OnlineError) as caught:
         create_engine("deepl", client_factory=factory).translate(["x"], "en", "fr")
@@ -337,7 +394,10 @@ def test_missing_key() -> None:
 
 
 def test_batches_respect_limits() -> None:
-    """FR : les lots respectent le nombre de textes et de caractères. EN : batch limits."""
+    """EN : batch limits.
+    FR : les lots respectent le nombre de textes et de caractères.
+    TR : grup sınırları.
+    """
     sizes: list[int] = []
 
     def handler(request):
@@ -352,15 +412,24 @@ def test_batches_respect_limits() -> None:
     engine.max_texts, engine.max_chars = 3, 20
     texts = [f"phrase {n}" for n in range(8)]
     assert engine.translate(texts, "en", "fr") == texts
-    assert sizes == [2, 2, 2, 2]  # FR : 20 caractères au plus / EN : at most 20 characters
+    # EN : at most 20 characters
+    # FR : 20 caractères au plus
+    # TR : en fazla 20 karakter
+    assert sizes == [2, 2, 2, 2]
     engine.max_chars = 1000
     sizes.clear()
     engine.translate(texts, "en", "fr")
-    assert sizes == [3, 3, 2]  # FR : 3 textes au plus / EN : at most 3 texts
+    # EN : at most 3 texts
+    # FR : 3 textes au plus
+    # TR : en fazla 3 metin
+    assert sizes == [3, 3, 2]
 
 
 def test_escape_and_cost() -> None:
-    """FR : échappement hors repères ; coût estimé. EN : escaping outside markers; cost."""
+    """EN : escaping outside markers; cost.
+    FR : échappement hors repères ; coût estimé.
+    TR : işaretçilerin dışında kaçış; maliyet.
+    """
     assert escape_outside_markers('a < b <x id="0"/> & c') == 'a &lt; b <x id="0"/> &amp; c'
     deepl = ENGINE_CLASSES["deepl"].info
     assert estimate_cost(deepl, 1_000_000) == 25.0
@@ -368,10 +437,13 @@ def test_escape_and_cost() -> None:
 
 
 # ----------------------------------------------------------------------
-# FR : Rangement des clés / EN : Key storage
+# EN : Key storage / FR : Rangement des clés / TR : Anahtarların saklanması
 # ----------------------------------------------------------------------
 def test_keys_in_system_keyring(tmp_path: Path, memory_keyring) -> None:
-    """FR : les clés vont dans le trousseau, jamais dans un fichier. EN : keys go to the keyring."""
+    """EN : keys go to the keyring.
+    FR : les clés vont dans le trousseau, jamais dans un fichier.
+    TR : anahtarlar anahtarlığa gidiyor.
+    """
     store = KeyStore(tmp_path)
     assert store.secure
     store.set("deepl", " ma-cle ")
@@ -383,9 +455,12 @@ def test_keys_in_system_keyring(tmp_path: Path, memory_keyring) -> None:
 
 
 def test_keys_in_portable_mode(tmp_path: Path, memory_keyring) -> None:
-    """FR : mode portable : clés dans le dossier portable, lisibles par toi seul.
+    """EN : portable mode: keys in the portable folder, readable by you only.
 
-    EN : portable mode: keys in the portable folder, readable by you only.
+    FR : mode portable : clés dans le dossier portable, lisibles par toi seul.
+
+    TR : taşınabilir mod: anahtarlar taşınabilir klasörde, yalnızca senin okuyabileceğin
+         şekilde.
     """
     store = KeyStore(tmp_path, portable=True)
     assert not store.secure
@@ -397,7 +472,10 @@ def test_keys_in_portable_mode(tmp_path: Path, memory_keyring) -> None:
 
 
 def test_keys_without_system_keyring(tmp_path: Path, monkeypatch) -> None:
-    """FR : pas de trousseau sur ce système : fichier de repli. EN : no keyring: fallback file."""
+    """EN : no keyring: fallback file.
+    FR : pas de trousseau sur ce système : fichier de repli.
+    TR : anahtarlık yok: yedek dosya.
+    """
     from runecast.core import secrets
 
     monkeypatch.setattr(secrets, "_system_keyring", lambda: None)

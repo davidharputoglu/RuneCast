@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,43 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Page « Modèles de traduction » / "Translation models" page.
+""" "Translation models" page / Page « Modèles de traduction » / "Çeviri modelleri" sayfası.
+
+EN : Settings page managing the local (offline) translation models: list of
+     every catalogue model with a language search, each translating one way
+     (English → Français); "Download and install" (with progress bar and
+     "Cancel" button; an interrupted download resumes where it stopped),
+     "Delete"; offline pack: "Download for another PC…" saves the model file
+     into a folder (USB stick…), "Import files…" installs it on a PC without
+     internet; "Try": translates a sentence with the installed models, to
+     check everything works, even with Wi-Fi off; "NLLB-200 extended model":
+     200 languages, downloaded only after its license is accepted (step 15);
+     "Performance": processor cores used and search width (fast, balanced,
+     accurate), with a "Measure the speed…" button that tries each setting on
+     this PC and picks the best (step 14). Long jobs run in the background:
+     the window never freezes.
 
 FR : Page des Paramètres qui gère les modèles de traduction locale (sans
      internet) :
@@ -49,19 +76,17 @@ FR : Page des Paramètres qui gère les modèles de traduction locale (sans
          (étape 14).
      Les travaux longs tournent en arrière-plan : la fenêtre ne se fige pas.
 
-EN : Settings page managing the local (offline) translation models: list of
-     every catalogue model with a language search, each translating one way
-     (English → Français); "Download and install" (with progress bar and
-     "Cancel" button; an interrupted download resumes where it stopped),
-     "Delete"; offline pack: "Download for another PC…" saves the model file
-     into a folder (USB stick…), "Import files…" installs it on a PC without
-     internet; "Try": translates a sentence with the installed models, to
-     check everything works, even with Wi-Fi off; "NLLB-200 extended model":
-     200 languages, downloaded only after its license is accepted (step 15);
-     "Performance": processor cores used and search width (fast, balanced,
-     accurate), with a "Measure the speed…" button that tries each setting on
-     this PC and picks the best (step 14). Long jobs run in the background:
-     the window never freezes.
+TR : Yerel (çevrim dışı) çeviri modellerini yöneten ayarlar sayfası: dil aramalı tüm katalog
+     modellerinin listesi, her biri tek yönde çeviri yapar (English → Français); "İndir ve kur"
+     (ilerleme çubuğu ve "İptal" düğmesiyle; yarıda kalan bir indirme kaldığı yerden devam
+     eder), "Sil"; çevrim dışı paket: "Başka bir bilgisayar için indir…" model dosyasını bir
+     klasöre (USB bellek…) kaydeder, "Dosyaları içe aktar…" onu internetsiz bir bilgisayara
+     kurar; "Dene": her şeyin çalıştığını denetlemek için, Wi-Fi kapalıyken bile kurulu
+     modellerle bir cümle çevirir; "NLLB-200 genişletilmiş model": 200 dil, yalnızca lisansı
+     kabul edildikten sonra indirilir (15. adım); "Performans": kullanılan işlemci çekirdekleri
+     ve arama genişliği (hızlı, dengeli, doğru), her ayarı bu bilgisayarda deneyip en iyisini
+     seçen "Hızı ölç…" düğmesiyle (14. adım). Uzun işler arka planda çalışır: pencere asla
+     donmaz.
 """
 
 import logging
@@ -107,25 +132,32 @@ from runecast.ui.tasks import TaskThread
 
 logger = logging.getLogger(__name__)
 
-# FR : Colonnes du tableau. EN : Table columns.
+# EN : Table columns. FR : Colonnes du tableau. TR : Tablo sütunları.
 COLUMN_DIRECTION, COLUMN_SIZE, COLUMN_STATE = range(3)
 
 
 def model_store(paths: AppPaths) -> ModelStore:
-    """FR : les modèles installés pour ces dossiers. EN : installed models for these folders."""
+    """EN : installed models for these folders.
+    FR : les modèles installés pour ces dossiers.
+    TR : bu klasörler için kurulu modeller.
+    """
     return ModelStore(models_folder(paths.data_dir), paths.cache_dir / "downloads")
 
 
 def nllb_store(paths: AppPaths) -> NllbStore:
-    """FR : le modèle NLLB-200 pour ces dossiers. EN : the NLLB-200 model for these folders."""
+    """EN : the NLLB-200 model for these folders.
+    FR : le modèle NLLB-200 pour ces dossiers.
+    TR : bu klasörler için NLLB-200 modeli.
+    """
     return NllbStore(nllb_folder(paths.data_dir), paths.cache_dir / "downloads")
 
 
 class ModelsPage(SettingsPage):
-    """Page « Modèles de traduction » / "Translation models" page."""
+    """ "Translation models" page / Page « Modèles de traduction » / "Çeviri modelleri" sayfası."""
 
-    # FR : licence NLLB acceptée (date ISO), à enregistrer tout de suite.
     # EN : NLLB license accepted (ISO date), to be saved at once.
+    # FR : licence NLLB acceptée (date ISO), à enregistrer tout de suite.
+    # TR : NLLB lisansı kabul edildi (ISO tarih), hemen kaydedilecek.
     nllb_license_accepted = Signal(str)
 
     def __init__(self, paths: AppPaths) -> None:
@@ -250,7 +282,7 @@ class ModelsPage(SettingsPage):
         self.retranslate()
 
     # ------------------------------------------------------------------
-    # FR : Textes et tableau / EN : Texts and table
+    # EN : Texts and table / FR : Textes et tableau / TR : Metinler ve tablo
     # ------------------------------------------------------------------
     def title(self) -> str:
         return self.tr("Modèles de traduction")
@@ -298,16 +330,21 @@ class ModelsPage(SettingsPage):
 
     @staticmethod
     def direction(from_code: str, to_code: str, from_name: str = "", to_name: str = "") -> str:
-        """FR : « English → Français », toujours écrit de gauche à droite (sinon, en
-             arabe, la flèche semblerait pointer dans le mauvais sens).
-        EN : "English → Français", always written left to right (otherwise, in
+        """EN : "English → Français", always written left to right (otherwise, in
              Arabic, the arrow would seem to point the wrong way).
+        FR : « English → Français », toujours écrit de gauche à droite (sinon, en
+             arabe, la flèche semblerait pointer dans le mauvais sens).
+        TR : "English → Français", her zaman soldan sağa yazılır (aksi halde Arapçada ok ters
+             yönü gösteriyor gibi görünürdü).
         """
         source, target = language_name(from_code, from_name), language_name(to_code, to_name)
         return keep_left_to_right(f"{source} → {target}")
 
     def refresh(self) -> None:
-        """FR : relit les modèles et remplit le tableau. EN : reload and fill the table."""
+        """EN : reload and fill the table.
+        FR : relit les modèles et remplit le tableau.
+        TR : yeniden yükle ve tabloyu doldur.
+        """
         installed = self.models.installed()
         selected = self.selected_entry()
         self.table.setRowCount(0)
@@ -348,9 +385,11 @@ class ModelsPage(SettingsPage):
         self._update_buttons()
 
     def _apply_filter(self) -> None:
-        """FR : n'affiche que les modèles qui correspondent à la recherche.
+        """EN : show only the models matching the search.
 
-        EN : show only the models matching the search.
+        FR : n'affiche que les modèles qui correspondent à la recherche.
+
+        TR : yalnızca aramaya uyan modelleri göster.
         """
         words = self.search_edit.text().strip().casefold()
         for row in range(self.table.rowCount()):
@@ -369,14 +408,20 @@ class ModelsPage(SettingsPage):
             self.table.setRowHidden(row, bool(words) and words not in haystack)
 
     def selected_entry(self) -> CatalogEntry | None:
-        """FR : modèle choisi dans le tableau. EN : model chosen in the table."""
+        """EN : model chosen in the table.
+        FR : modèle choisi dans le tableau.
+        TR : tabloda seçilen model.
+        """
         rows = self.table.selectionModel().selectedRows() if self.table.selectionModel() else []
         if not rows:
             return None
         return self.table.item(rows[0].row(), COLUMN_DIRECTION).data(Qt.ItemDataRole.UserRole)
 
     def select(self, from_code: str, to_code: str) -> None:
-        """FR : choisit un modèle dans le tableau. EN : select a model in the table."""
+        """EN : select a model in the table.
+        FR : choisit un modèle dans le tableau.
+        TR : tabloda bir model seç.
+        """
         for row in range(self.table.rowCount()):
             entry = self.table.item(row, COLUMN_DIRECTION).data(Qt.ItemDataRole.UserRole)
             if (entry.from_code, entry.to_code) == (from_code, to_code):
@@ -401,7 +446,10 @@ class ModelsPage(SettingsPage):
         self.nllb_remove_button.setEnabled(not busy and nllb_installed)
 
     def _fill_try_languages(self, installed) -> None:
-        """FR : langues des modèles installés, pour « Essayer ». EN : languages for "Try"."""
+        """EN : languages for "Try".
+        FR : langues des modèles installés, pour « Essayer ».
+        TR : "Dene" için diller.
+        """
         sources = {key[0] for key in installed}
         targets = {key[1] for key in installed}
         if self.nllb.installed():
@@ -427,7 +475,7 @@ class ModelsPage(SettingsPage):
             self.try_result.setText(self.tr("Installe d'abord un modèle."))
 
     # ------------------------------------------------------------------
-    # FR : Travaux en arrière-plan / EN : Background jobs
+    # EN : Background jobs / FR : Travaux en arrière-plan / TR : Arka plan işleri
     # ------------------------------------------------------------------
     def _show_progress(self, visible: bool, text: str = "") -> None:
         self.progress_label.setText(text)
@@ -442,10 +490,16 @@ class ModelsPage(SettingsPage):
             self.progress_bar.setValue(int(done * 1000 / total))
             self.progress_bar.setFormat(f"{format_size(done)} / {format_size(total)}")
         else:
-            self.progress_bar.setRange(0, 0)  # FR : taille inconnue / EN : unknown size
+            # EN : unknown size
+            # FR : taille inconnue
+            # TR : bilinmeyen boyut
+            self.progress_bar.setRange(0, 0)
 
     def _start(self, work, text: str, on_success) -> TaskThread:
-        """FR : lance un travail en arrière-plan. EN : start a background job."""
+        """EN : start a background job.
+        FR : lance un travail en arrière-plan.
+        TR : arka planda bir iş başlat.
+        """
         task = TaskThread(work, self)
         task.progress.connect(self._on_progress)
         task.succeeded.connect(on_success)
@@ -475,14 +529,16 @@ class ModelsPage(SettingsPage):
         QMessageBox.warning(self, self.tr("Modèles de traduction"), message)
 
     def cancel(self) -> None:
-        """FR : annule le travail en cours. EN : cancel the running job."""
+        """EN : cancel the running job. FR : annule le travail en cours. TR : süren işi iptal et."""
         if self.task is not None:
             self.task.cancel()
 
     def shutdown(self) -> None:
-        """FR : fermeture : arrête proprement le travail en cours et libère la mémoire.
+        """EN : closing: stop the running job cleanly and free the memory.
 
-        EN : closing: stop the running job cleanly and free the memory.
+        FR : fermeture : arrête proprement le travail en cours et libère la mémoire.
+
+        TR : kapanış: süren işi düzgünce durdur ve belleği serbest bırak.
         """
         if self.task is not None:
             self.task.cancel()
@@ -491,10 +547,13 @@ class ModelsPage(SettingsPage):
         self.nllb_engine.unload()
 
     # ------------------------------------------------------------------
-    # FR : Actions / EN : Actions
+    # EN : Actions / FR : Actions / TR : Eylemler
     # ------------------------------------------------------------------
     def install_selected(self) -> None:
-        """FR : télécharge et installe le modèle choisi. EN : download and install the selection."""
+        """EN : download and install the selection.
+        FR : télécharge et installe le modèle choisi.
+        TR : seçimi indir ve kur.
+        """
         entry = self.selected_entry()
         if entry is None:
             return
@@ -508,7 +567,10 @@ class ModelsPage(SettingsPage):
         )
 
     def remove_selected(self) -> None:
-        """FR : supprime le modèle choisi (confirmé). EN : delete it (confirmed)."""
+        """EN : delete it (confirmed).
+        FR : supprime le modèle choisi (confirmé).
+        TR : onu sil (onaylı).
+        """
         entry = self.selected_entry()
         if entry is None or not self._is_installed(entry):
             return
@@ -528,9 +590,11 @@ class ModelsPage(SettingsPage):
         self.refresh()
 
     def download_for_other_pc(self) -> None:
-        """FR : enregistre le fichier du modèle dans un dossier (pack hors-ligne).
+        """EN : save the model file into a folder (offline pack).
 
-        EN : save the model file into a folder (offline pack).
+        FR : enregistre le fichier du modèle dans un dossier (pack hors-ligne).
+
+        TR : model dosyasını bir klasöre kaydet (çevrim dışı paket).
         """
         entry = self.selected_entry()
         if entry is None:
@@ -562,7 +626,10 @@ class ModelsPage(SettingsPage):
         )
 
     def import_files(self) -> None:
-        """FR : installe des fichiers de modèles (pack hors-ligne). EN : install model files."""
+        """EN : install model files.
+        FR : installe des fichiers de modèles (pack hors-ligne).
+        TR : model dosyalarını kur.
+        """
         files, _filter = QFileDialog.getOpenFileNames(
             self,
             self.tr("Importer des modèles"),
@@ -583,13 +650,17 @@ class ModelsPage(SettingsPage):
         )
 
     def try_translation(self) -> None:
-        """FR : traduit la phrase d'essai en arrière-plan. EN : translate the test sentence."""
+        """EN : translate the test sentence.
+        FR : traduit la phrase d'essai en arrière-plan.
+        TR : test cümlesini çevir.
+        """
         text = self.try_text.text().strip()
         source, target = self.try_from.currentData(), self.try_to.currentData()
         if not text or source is None or target is None:
             return
-        # FR : modèles Argos d'abord (plus légers), sinon NLLB-200.
         # EN : Argos models first (lighter), otherwise NLLB-200.
+        # FR : modèles Argos d'abord (plus légers), sinon NLLB-200.
+        # TR : Önce Argos modelleri (daha hafif), aksi halde NLLB-200.
         engine = next(
             (e for e in (self.engine, self.nllb_engine) if e.supports(source, target)), None
         )
@@ -608,9 +679,11 @@ class ModelsPage(SettingsPage):
         )
 
     def install_nllb(self) -> None:
-        """FR : télécharge NLLB-200, après acceptation de sa licence.
+        """EN : download NLLB-200, after its license is accepted.
 
-        EN : download NLLB-200, after its license is accepted.
+        FR : télécharge NLLB-200, après acceptation de sa licence.
+
+        TR : lisansı kabul edildikten sonra NLLB-200'ü indir.
         """
         if not self.license_date:
             dialog = NllbLicenseDialog(self.nllb.catalog, self)
@@ -625,7 +698,10 @@ class ModelsPage(SettingsPage):
         )
 
     def remove_nllb(self) -> None:
-        """FR : supprime NLLB-200, après confirmation. EN : delete NLLB-200, after confirmation."""
+        """EN : delete NLLB-200, after confirmation.
+        FR : supprime NLLB-200, après confirmation.
+        TR : onaydan sonra NLLB-200'ü sil.
+        """
         answer = QMessageBox.question(
             self,
             self.tr("Supprimer le modèle ?"),
@@ -641,17 +717,22 @@ class ModelsPage(SettingsPage):
         self.refresh()
 
     def _select_performance(self, threads: int, beam: int) -> None:
-        """FR : affiche des réglages de performance. EN : show performance settings."""
+        """EN : show performance settings.
+        FR : affiche des réglages de performance.
+        TR : performans ayarlarını göster.
+        """
         index = self.threads_combo.findData(threads)
         self.threads_combo.setCurrentIndex(max(index, 0))
         index = self.beam_combo.findData(beam)
         self.beam_combo.setCurrentIndex(index if index >= 0 else self.beam_combo.findData(2))
 
     def benchmark_pair(self) -> tuple[str, str] | None:
-        """FR : sens de traduction utilisé pour la mesure (anglais → français si
-             possible, sinon le premier modèle installé).
-        EN : direction used for the measure (English → French if possible,
+        """EN : direction used for the measure (English → French if possible,
              otherwise the first installed model).
+        FR : sens de traduction utilisé pour la mesure (anglais → français si
+             possible, sinon le premier modèle installé).
+        TR : ölçüm için kullanılan yön (mümkünse İngilizce → Fransızca, aksi halde kurulu ilk
+             model).
         """
         installed = sorted(self.models.installed())
         if not installed:
@@ -659,9 +740,11 @@ class ModelsPage(SettingsPage):
         return ("en", "fr") if ("en", "fr") in installed else installed[0]
 
     def measure_speed(self) -> None:
-        """FR : banc d'essai en arrière-plan, puis réglages conseillés choisis.
+        """EN : background benchmark, then recommended settings selected.
 
-        EN : background benchmark, then recommended settings selected.
+        FR : banc d'essai en arrière-plan, puis réglages conseillés choisis.
+
+        TR : arka planda hız testi, ardından önerilen ayarlar seçilir.
         """
         pair = self.benchmark_pair()
         if pair is None:
@@ -687,7 +770,10 @@ class ModelsPage(SettingsPage):
         self._start(work, self.tr("Mesure de la vitesse…"), self._show_measure)
 
     def _show_measure(self, outcome) -> None:
-        """FR : affiche le résultat de la mesure. EN : show the measure's result."""
+        """EN : show the measure's result.
+        FR : affiche le résultat de la mesure.
+        TR : ölçümün sonucunu göster.
+        """
         if outcome is None:
             return
         results, advice = outcome
@@ -714,10 +800,10 @@ class ModelsPage(SettingsPage):
         )
 
     # ------------------------------------------------------------------
-    # FR : Réglages / EN : Settings
+    # EN : Settings / FR : Réglages / TR : Ayarlar
     # ------------------------------------------------------------------
     def show_paths(self, paths: AppPaths) -> None:
-        """FR : les données ont changé de dossier. EN : the data moved."""
+        """EN : the data moved. FR : les données ont changé de dossier. TR : veriler taşındı."""
         self.engine.unload()
         self.nllb_engine.unload()
         self.paths = paths
@@ -735,7 +821,7 @@ class ModelsPage(SettingsPage):
         self.refresh()
 
     def store(self, settings: Settings) -> None:
-        """FR : réglages de performance. EN : performance settings."""
+        """EN : performance settings. FR : réglages de performance. TR : performans ayarları."""
         settings.local_threads = self.threads_combo.currentData()
         settings.local_beam_size = self.beam_combo.currentData()
         settings.nllb_license_accepted = self.license_date

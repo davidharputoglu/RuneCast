@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,41 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Moteurs de traduction en ligne / Online translation engines.
+"""Online translation engines / Moteurs de traduction en ligne / Çevrim içi çeviri motorları.
+
+EN : Seven engines, all with the same contract: Yandex free (the "page
+     translation widget" method used by the LocoAI WordPress plugin;
+     UNOFFICIAL: Yandex may limit or stop it at any time); Yandex Cloud
+     (official key, paid; goes BEFORE the free method when a key is stored);
+     Google free (like the Google Translate website, without an account;
+     UNOFFICIAL too); DeepL, Google Cloud, Microsoft Translator (key) and
+     LibreTranslate (server of your choice, optional key). Every error is
+     turned into a clear reason (no internet, key refused, limit reached,
+     service down): step 17's automatic fallback will then move to the next
+     engine, then to local. Prices shown are orders of magnitude noted in
+     October 2026, to be checked on each service's website.
 
 FR : Sept moteurs, tous avec le même contrat (engines/base.py) :
        - Yandex gratuit : la méthode du « widget de traduction de page »
@@ -44,19 +69,18 @@ FR : Sept moteurs, tous avec le même contrat (engines/base.py) :
      Les prix indiqués sont des ordres de grandeur relevés en octobre 2026,
      à vérifier sur le site de chaque service.
 
-EN : Seven engines, all with the same contract: Yandex free (the "page
-     translation widget" method used by the LocoAI WordPress plugin;
-     UNOFFICIAL: Yandex may limit or stop it at any time); Yandex Cloud
-     (official key, paid; goes BEFORE the free method when a key is stored);
-     Google free (like the Google Translate website, without an account;
-     UNOFFICIAL too); DeepL, Google Cloud, Microsoft Translator (key) and
-     LibreTranslate (server of your choice, optional key). Every error is
-     turned into a clear reason (no internet, key refused, limit reached,
-     service down): step 17's automatic fallback will then move to the next
-     engine, then to local. Prices shown are orders of magnitude noted in
-     October 2026, to be checked on each service's website.
+TR : Yedi motor, hepsi aynı sözleşmeyle: Yandex ücretsiz (LocoAI WordPress eklentisinin
+     kullandığı "sayfa çeviri parçacığı" yöntemi; RESMÎ DEĞİL: Yandex onu her an sınırlayabilir
+     veya durdurabilir); Yandex Cloud (resmî anahtar, ücretli; bir anahtar saklandığında
+     ücretsiz yöntemden ÖNCE gelir); Google ücretsiz (Google Çeviri web sitesi gibi, hesapsız; o
+     da RESMÎ DEĞİL); DeepL, Google Cloud, Microsoft Translator (anahtarlı) ve LibreTranslate
+     (seçtiğin sunucu, isteğe bağlı anahtar). Her hata açık bir nedene dönüştürülür (internet
+     yok, anahtar reddedildi, sınıra ulaşıldı, hizmet çöktü): 17. adımın otomatik yedeğe geçişi
+     o zaman bir sonraki motora, sonra yerele geçer. Gösterilen fiyatlar Ekim 2026'da not
+     edilmiş yaklaşık değerlerdir; her hizmetin web sitesinde denetlenmelidir.
 
-     Ce module ne dépend pas de Qt. / This module does not depend on Qt.
+     This module does not depend on Qt. / Ce module ne dépend pas de Qt. /
+     Bu modül Qt'ye bağlı değildir.
 """
 
 import html
@@ -74,34 +98,50 @@ from runecast.engines.base import Engine, EngineUnavailable, TranslationError
 
 logger = logging.getLogger(__name__)
 
-# FR : Raisons d'indisponibilité (affichées à l'utilisateur, et utiles au repli).
 # EN : Unavailability reasons (shown to the user, and used by the fallback).
-REASON_OFFLINE = "offline"  # FR : pas d'internet / EN : no internet
-REASON_KEY = "key"  # FR : clé absente ou refusée / EN : key missing or refused
-REASON_LIMIT = "limit"  # FR : quota ou limite atteinte / EN : quota or limit reached
-REASON_SERVICE = "service"  # FR : service en panne / EN : service down
-REASON_LANGUAGE = "language"  # FR : langue non prise en charge / EN : unsupported language
+# FR : Raisons d'indisponibilité (affichées à l'utilisateur, et utiles au repli).
+# TR : Kullanılamama nedenleri (kullanıcıya gösterilir ve yedeğe geçiş tarafından kullanılır).
+REASON_OFFLINE = "offline"  # EN : no internet / FR : pas d'internet / TR : internet yok
+# EN : key missing or refused
+# FR : clé absente ou refusée
+# TR : anahtar yok veya reddedildi
+REASON_KEY = "key"
+# EN : quota or limit reached
+# FR : quota ou limite atteinte
+# TR : kotaya veya sınıra ulaşıldı
+REASON_LIMIT = "limit"
+REASON_SERVICE = "service"  # EN : service down / FR : service en panne / TR : hizmet çöktü
+# EN : unsupported language
+# FR : langue non prise en charge
+# TR : desteklenmeyen dil
+REASON_LANGUAGE = "language"
 
 USER_AGENT = f"RuneCast/{about.APP_VERSION} (+{about.REPOSITORY_URL})"
 
-# FR : Repères XML (moteurs qui comprennent le HTML/XML). EN : XML markers.
+# EN : XML markers.
+# FR : Repères XML (moteurs qui comprennent le HTML/XML).
+# TR : XML işaretçileri.
 _XML_MARKER = re.compile(r'<x id="\d+"/>')
 
 
 class _NetworkLock:
-    """FR : verrou du mode local. EN : local mode lock."""
+    """EN : local mode lock. FR : verrou du mode local. TR : yerel mod kilidi."""
 
     allowed = True
 
 
-# FR : En mode local, ce verrou est fermé : aucun moteur en ligne ne peut se
-#      connecter, même par erreur. EN : In local mode this lock is closed: no
-#      online engine can connect, even by mistake.
+# EN : In local mode this lock is closed: no online engine can connect, even by mistake.
+# FR : En mode local, ce verrou est fermé : aucun moteur en ligne ne peut se connecter, même par
+#      erreur.
+# TR : Yerel modda bu kilit kapalıdır: hiçbir çevrim içi motor, yanlışlıkla bile bağlanamaz.
 NETWORK = _NetworkLock()
 
 
 def allow_online_translation(allowed: bool) -> None:
-    """FR : ouvre ou ferme le verrou du mode local. EN : open or close the local mode lock."""
+    """EN : open or close the local mode lock.
+    FR : ouvre ou ferme le verrou du mode local.
+    TR : yerel mod kilidini aç veya kapat.
+    """
     if NETWORK.allowed != allowed:
         logger.info(
             "Traduction en ligne %s / Online translation %s",
@@ -112,7 +152,10 @@ def allow_online_translation(allowed: bool) -> None:
 
 
 class OnlineError(EngineUnavailable):
-    """FR : moteur en ligne indisponible, avec la raison. EN : online engine unavailable."""
+    """EN : online engine unavailable.
+    FR : moteur en ligne indisponible, avec la raison.
+    TR : çevrim içi motor kullanılamıyor.
+    """
 
     def __init__(self, reason: str, message: str) -> None:
         super().__init__(message)
@@ -121,26 +164,34 @@ class OnlineError(EngineUnavailable):
 
 @dataclass(frozen=True)
 class EngineInfo:
-    """Fiche d'un moteur / Engine sheet."""
+    """Engine sheet / Fiche d'un moteur / Motor kartı."""
 
     engine_id: str
     name: str
     needs_key: bool
     unofficial: bool = False
+    # EN : fields to fill in: "key", "folder_id", "url", "region".
     # FR : champs à remplir : « key », « folder_id », « url », « region ».
+    # TR : doldurulacak alanlar: "key", "folder_id", "url", "region".
     fields: tuple[str, ...] = ()
+    # EN : indicative price in dollars per million characters (None = free).
     # FR : prix indicatif en dollars par million de caractères (None = gratuit).
+    # TR : milyon karakter başına dolar cinsinden yaklaşık fiyat (None = ücretsiz).
     price_per_million: float | None = None
-    # FR : part gratuite chaque mois, en caractères. EN : free share each month.
+    # EN : free share each month.
+    # FR : part gratuite chaque mois, en caractères.
+    # TR : her ayki ücretsiz pay.
     free_characters: int = 0
     signup_url: str = ""
 
 
 def estimate_cost(info: EngineInfo, characters: int) -> float:
-    """FR : coût estimé (en dollars) d'une traduction de « characters » caractères,
-         sans compter la part gratuite mensuelle (déjà peut-être utilisée).
-    EN : estimated cost (in dollars) of translating "characters" characters,
+    """EN : estimated cost (in dollars) of translating "characters" characters,
          not counting the monthly free share (maybe already used).
+    FR : coût estimé (en dollars) d'une traduction de « characters » caractères,
+         sans compter la part gratuite mensuelle (déjà peut-être utilisée).
+    TR : "characters" karakteri çevirmenin tahmini maliyeti (dolar), aylık ücretsiz pay (belki
+         zaten kullanılmış) sayılmadan.
     """
     if info.price_per_million is None:
         return 0.0
@@ -148,7 +199,10 @@ def estimate_cost(info: EngineInfo, characters: int) -> float:
 
 
 def escape_outside_markers(text: str) -> str:
-    """FR : échappe & < > sauf dans les repères XML. EN : escape & < > except in XML markers."""
+    """EN : escape & < > except in XML markers.
+    FR : échappe & < > sauf dans les repères XML.
+    TR : XML işaretçileri dışında & < > karakterlerini kaçışla yaz.
+    """
     parts = _XML_MARKER.split(text)
     markers = _XML_MARKER.findall(text)
     escaped = [html.escape(part, quote=False) for part in parts]
@@ -156,15 +210,18 @@ def escape_outside_markers(text: str) -> str:
 
 
 class OnlineEngine(Engine):
-    """Base des moteurs en ligne / Base of online engines."""
+    """Base of online engines / Base des moteurs en ligne / Çevrim içi motorların temeli."""
 
     online = True
     info: EngineInfo
-    # FR : textes et caractères au plus par requête. EN : texts and characters per request.
+    # EN : texts and characters per request.
+    # FR : textes et caractères au plus par requête.
+    # TR : istek başına metinler ve karakterler.
     max_texts = 50
     max_chars = 4000
-    # FR : langues proposées si la liste en direct n'a pas pu être lue.
     # EN : languages offered when the live list could not be read.
+    # FR : langues proposées si la liste en direct n'a pas pu être lue.
+    # TR : canlı liste okunamadığında sunulan diller.
     default_languages: frozenset[str] = frozenset()
 
     def __init__(
@@ -185,10 +242,13 @@ class OnlineEngine(Engine):
         return self.info.engine_id
 
     # ------------------------------------------------------------------
-    # FR : Réseau / EN : Network
+    # EN : Network / FR : Réseau / TR : Ağ
     # ------------------------------------------------------------------
     def client(self):
-        """FR : connexion réutilisée (plus rapide). EN : reused connection (faster)."""
+        """EN : reused connection (faster).
+        FR : connexion réutilisée (plus rapide).
+        TR : yeniden kullanılan bağlantı (daha hızlı).
+        """
         if self._client is None:
             if self.client_factory is not None:
                 self._client = self.client_factory()
@@ -201,18 +261,21 @@ class OnlineEngine(Engine):
         return self._client
 
     def close(self) -> None:
-        """FR : ferme la connexion. EN : close the connection."""
+        """EN : close the connection. FR : ferme la connexion. TR : bağlantıyı kapat."""
         if self._client is not None:
             self._client.close()
             self._client = None
 
     def request(self, method: str, url: str, **options):
-        """Envoie une requête et traduit les erreurs / Send a request and translate errors.
+        """Send a request and translate errors / Envoie une requête et traduit les erreurs /
+        Bir istek gönder ve hataları çevir.
 
-        FR : Renvoie la réponse si tout va bien, sinon lève OnlineError avec une
-             raison claire.
         EN : Returns the response when all is well, otherwise raises OnlineError
              with a clear reason.
+        FR : Renvoie la réponse si tout va bien, sinon lève OnlineError avec une
+             raison claire.
+        TR : Her şey yolundaysa yanıtı döndürür, aksi halde açık bir nedenle OnlineError
+             yükseltir.
         """
         import httpx
 
@@ -253,10 +316,13 @@ class OnlineEngine(Engine):
         return response
 
     # ------------------------------------------------------------------
-    # FR : Contrat commun / EN : Common contract
+    # EN : Common contract / FR : Contrat commun / TR : Ortak sözleşme
     # ------------------------------------------------------------------
     def code(self, language: str) -> str:
-        """FR : code de langue propre au moteur. EN : the engine's own language code."""
+        """EN : the engine's own language code.
+        FR : code de langue propre au moteur.
+        TR : motorun kendi dil kodu.
+        """
         return language
 
     def supports(self, source_lang: str, target_lang: str) -> bool:
@@ -266,7 +332,10 @@ class OnlineEngine(Engine):
         return self.code(source_lang) in known and self.code(target_lang) in known
 
     def check_key(self) -> None:
-        """FR : une clé est-elle enregistrée ? EN : is a key stored?"""
+        """EN : is a key stored?
+        FR : une clé est-elle enregistrée ?
+        TR : bir anahtar saklanmış mı?
+        """
         if self.info.needs_key and not self.key:
             raise OnlineError(REASON_KEY, f"{self.info.name} : aucune clé / no key")
 
@@ -293,9 +362,11 @@ class OnlineEngine(Engine):
         return results
 
     def _batches(self, items: list[tuple[int, str]]):
-        """FR : regroupe les textes en lots qui respectent les limites du moteur.
+        """EN : group texts into batches respecting the engine's limits.
 
-        EN : group texts into batches respecting the engine's limits.
+        FR : regroupe les textes en lots qui respectent les limites du moteur.
+
+        TR : metinleri motorun sınırlarına uyan gruplara ayır.
         """
         batch: list[tuple[int, str]] = []
         size = 0
@@ -313,15 +384,18 @@ class OnlineEngine(Engine):
         raise NotImplementedError
 
     def fetch_languages(self) -> frozenset[str]:
-        """FR : langues lues en direct auprès du moteur (si possible).
+        """EN : languages read live from the engine (when possible).
 
-        EN : languages read live from the engine (when possible).
+        FR : langues lues en direct auprès du moteur (si possible).
+
+        TR : motordan canlı okunan diller (mümkün olduğunda).
         """
         return self.default_languages
 
 
-# FR : Langues de base communes (les 15 langues de l'interface et les plus
-#      courantes). EN : Common base languages.
+# EN : Common base languages.
+# FR : Langues de base communes (les 15 langues de l'interface et les plus courantes).
+# TR : Ortak temel diller.
 COMMON_LANGUAGES = frozenset(
     "en fr es pt it de nl pl cs ro hu sv da fi el ru uk bg ar fa he hi id ms vi th ja ko zh "
     "tr az uz kk ky tt".split()
@@ -329,11 +403,20 @@ COMMON_LANGUAGES = frozenset(
 
 
 # ----------------------------------------------------------------------
-# FR : Yandex gratuit (widget) / EN : Yandex free (widget)
+# EN : Yandex free (widget) / FR : Yandex gratuit (widget) / TR : Yandex ücretsiz (parçacık)
 # ----------------------------------------------------------------------
 class YandexFreeEngine(OnlineEngine):
-    """Yandex gratuit (non officiel) / Yandex free (unofficial).
+    """Yandex free (unofficial) / Yandex gratuit (non officiel) / Yandex ücretsiz (resmî değil).
 
+    EN : Two free entrances, tried in this order; the first that answers is
+         kept: 1. Yandex BROWSER's translation service (the one translating
+         pages in Yandex Browser): no key, no session, just a random id.
+         Method documented by the free project OverTranslate (MIT license),
+         measured on 30 October 2026; rules: GET request (a POST is refused),
+         text sent as HTML (text mode is refused), about 2,000 characters at
+         most per request. 2. The page-translation WIDGET (LocoAI's method):
+         in October 2026 it often answers "429 limited". The
+         translate.yandex.com site shows a captcha to programs.
     FR : Deux portes d'entrée gratuites, essayées dans cet ordre ; la première
          qui répond est retenue :
            1. le service de traduction du NAVIGATEUR Yandex (celui qui traduit
@@ -346,15 +429,14 @@ class YandexFreeEngine(OnlineEngine):
            2. le WIDGET de traduction de page (méthode de LocoAI) : en octobre
               2026, il répond souvent « 429 limited ».
          Le site translate.yandex.com, lui, affiche un captcha aux programmes.
-    EN : Two free entrances, tried in this order; the first that answers is
-         kept: 1. Yandex BROWSER's translation service (the one translating
-         pages in Yandex Browser): no key, no session, just a random id.
-         Method documented by the free project OverTranslate (MIT license),
-         measured on 30 October 2026; rules: GET request (a POST is refused),
-         text sent as HTML (text mode is refused), about 2,000 characters at
-         most per request. 2. The page-translation WIDGET (LocoAI's method):
-         in October 2026 it often answers "429 limited". The
-         translate.yandex.com site shows a captcha to programs.
+    TR : Bu sırayla denenen iki ücretsiz giriş; ilk yanıt veren tutulur: 1. Yandex
+         TARAYICISI'nın çeviri hizmeti (Yandex Browser'da sayfaları çeviren): anahtar yok,
+         oturum yok, yalnızca rastgele bir kimlik. Ücretsiz OverTranslate projesinin (MIT
+         lisansı) belgelediği yöntem, 30 Ekim 2026'da ölçüldü; kurallar: GET isteği (POST
+         reddedilir), metin HTML olarak gönderilir (düz metin modu reddedilir), istek başına en
+         fazla yaklaşık 2.000 karakter. 2. Sayfa çeviri PARÇACIĞI (LocoAI'nin yöntemi): Ekim
+         2026'da sık sık "429 sınırlandı" yanıtı veriyor. translate.yandex.com sitesi
+         programlara bir captcha gösterir.
     """
 
     info = EngineInfo(
@@ -378,8 +460,9 @@ class YandexFreeEngine(OnlineEngine):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        # FR : identifiant au hasard (32 chiffres hexadécimaux), propre à cette session.
         # EN : random identifier (32 hex digits), specific to this session.
+        # FR : identifiant au hasard (32 chiffres hexadécimaux), propre à cette session.
+        # TR : bu oturuma özgü rastgele kimlik (32 onaltılık basamak).
         self.browser_id = f"{uuid.uuid4().hex}-0-0"
         self.sid = ""
         self.method = ""
@@ -388,7 +471,9 @@ class YandexFreeEngine(OnlineEngine):
         return {"pt-BR": "pt", "zh-Hant": "zh"}.get(language, language)
 
     def supports(self, source_lang: str, target_lang: str) -> bool:
-        # FR : Yandex n'écrit qu'un chinois (simplifié). EN : Yandex writes simplified Chinese only.
+        # EN : Yandex writes simplified Chinese only.
+        # FR : Yandex n'écrit qu'un chinois (simplifié).
+        # TR : Yandex yalnızca basitleştirilmiş Çince yazar.
         return target_lang != "zh-Hant" and super().supports(source_lang, target_lang)
 
     def translate_batch(self, texts, source_lang, target_lang):
@@ -416,7 +501,10 @@ class YandexFreeEngine(OnlineEngine):
 
     @staticmethod
     def _check(data: dict) -> dict:
-        """FR : vérifie la réponse JSON de Yandex. EN : check Yandex's JSON answer."""
+        """EN : check Yandex's JSON answer.
+        FR : vérifie la réponse JSON de Yandex.
+        TR : Yandex'in JSON yanıtını denetle.
+        """
         code = data.get("code", 200)
         if code == 501:
             raise OnlineError(
@@ -427,7 +515,10 @@ class YandexFreeEngine(OnlineEngine):
         return data
 
     def _browser(self, texts: list[str], lang: str) -> dict:
-        """FR : porte n° 1 : le service du navigateur Yandex. EN : entrance 1: Yandex Browser."""
+        """EN : entrance 1: Yandex Browser.
+        FR : porte n° 1 : le service du navigateur Yandex.
+        TR : giriş 1: Yandex Browser.
+        """
         params = [
             ("id", self.browser_id),
             ("srv", "yabrowser"),
@@ -440,7 +531,10 @@ class YandexFreeEngine(OnlineEngine):
         )
 
     def session_id(self, refresh: bool = False) -> str:
-        """FR : identifiant de session lu dans le widget. EN : session id read from the widget."""
+        """EN : session id read from the widget.
+        FR : identifiant de session lu dans le widget.
+        TR : parçacıktan okunan oturum kimliği.
+        """
         if refresh or not self.sid:
             script = self.request("GET", self.WIDGET_URL).text
             match = self.SID.search(script)
@@ -450,7 +544,10 @@ class YandexFreeEngine(OnlineEngine):
         return self.sid
 
     def _widget(self, texts: list[str], lang: str) -> dict:
-        """FR : porte n° 2 : le widget de page (LocoAI). EN : entrance 2: page widget (LocoAI)."""
+        """EN : entrance 2: page widget (LocoAI).
+        FR : porte n° 2 : le widget de page (LocoAI).
+        TR : giriş 2: sayfa parçacığı (LocoAI).
+        """
         for attempt in (1, 2):
             sid = self.session_id(refresh=attempt == 2)
             try:
@@ -467,8 +564,9 @@ class YandexFreeEngine(OnlineEngine):
                 )
                 return self._check(response.json())
             except OnlineError as error:
-                # FR : identifiant périmé : on en redemande un, une fois.
                 # EN : expired id: ask for a new one, once.
+                # FR : identifiant périmé : on en redemande un, une fois.
+                # TR : süresi dolmuş kimlik: bir kez yenisini iste.
                 if attempt == 2 or error.reason != REASON_KEY:
                     raise
         raise OnlineError(REASON_SERVICE, "Yandex")  # pragma: no cover
@@ -481,10 +579,14 @@ class YandexFreeEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : Yandex Cloud (clé officielle) / EN : Yandex Cloud (official key)
+# EN : Yandex Cloud (official key)
+# FR : Yandex Cloud (clé officielle)
+# TR : Yandex Cloud (resmî anahtar)
 # ----------------------------------------------------------------------
 class YandexCloudEngine(OnlineEngine):
-    """Yandex Cloud Translate v2 (clé API + identifiant de dossier)."""
+    """Yandex Cloud Translate v2 (API key + folder id / clé API + identifiant de dossier /
+    API anahtarı + klasör kimliği).
+    """
 
     info = EngineInfo(
         "yandex_key",
@@ -516,10 +618,12 @@ class YandexCloudEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : Google gratuit / EN : Google free
+# EN : Google free / FR : Google gratuit / TR : Google ücretsiz
 # ----------------------------------------------------------------------
 class GoogleFreeEngine(OnlineEngine):
-    """Google Traduction sans compte (non officiel) / Google Translate without account."""
+    """Google Translate without account / Google Traduction sans compte (non officiel) /
+    Hesapsız Google Çeviri.
+    """
 
     info = EngineInfo(
         "google_free",
@@ -539,7 +643,10 @@ class GoogleFreeEngine(OnlineEngine):
         )
 
     def supports(self, source_lang, target_lang):
-        return True  # FR : Google couvre plus de 200 langues / EN : Google covers 200+ languages
+        # EN : Google covers 200+ languages
+        # FR : Google couvre plus de 200 langues
+        # TR : Google 200'den fazla dili kapsar
+        return True
 
     def translate_batch(self, texts, source_lang, target_lang):
         response = self.request(
@@ -563,10 +670,10 @@ class GoogleFreeEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : DeepL / EN : DeepL
+# EN : DeepL / FR : DeepL / TR : DeepL
 # ----------------------------------------------------------------------
 class DeepLEngine(OnlineEngine):
-    """DeepL API Free ou Pro / DeepL API Free or Pro."""
+    """DeepL API Free or Pro / DeepL API Free ou Pro / DeepL API Free veya Pro."""
 
     info = EngineInfo(
         "deepl",
@@ -587,7 +694,10 @@ class DeepLEngine(OnlineEngine):
 
     @property
     def url(self) -> str:
-        """FR : les clés gratuites finissent par « :fx ». EN : free keys end with ":fx"."""
+        """EN : free keys end with ":fx".
+        FR : les clés gratuites finissent par « :fx ».
+        TR : ücretsiz anahtarlar ":fx" ile biter.
+        """
         host = "api-free.deepl.com" if self.key.endswith(":fx") else "api.deepl.com"
         return f"https://{host}/v2"
 
@@ -626,10 +736,10 @@ class DeepLEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : Google Cloud / EN : Google Cloud
+# EN : Google Cloud / FR : Google Cloud / TR : Google Cloud
 # ----------------------------------------------------------------------
 class GoogleCloudEngine(OnlineEngine):
-    """Google Cloud Translation (v2) avec clé / with key."""
+    """with key / Google Cloud Translation (v2) avec clé / anahtarlı."""
 
     info = EngineInfo(
         "google_cloud",
@@ -666,10 +776,10 @@ class GoogleCloudEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : Microsoft / EN : Microsoft
+# EN : Microsoft / FR : Microsoft / TR : Microsoft
 # ----------------------------------------------------------------------
 class MicrosoftEngine(OnlineEngine):
-    """Microsoft Translator (Azure) avec clé / with key."""
+    """with key / Microsoft Translator (Azure) avec clé / anahtarlı."""
 
     info = EngineInfo(
         "microsoft",
@@ -709,10 +819,12 @@ class MicrosoftEngine(OnlineEngine):
 
 
 # ----------------------------------------------------------------------
-# FR : LibreTranslate / EN : LibreTranslate
+# EN : LibreTranslate / FR : LibreTranslate / TR : LibreTranslate
 # ----------------------------------------------------------------------
 class LibreTranslateEngine(OnlineEngine):
-    """LibreTranslate (serveur au choix) / LibreTranslate (server of your choice)."""
+    """LibreTranslate (server of your choice) / LibreTranslate (serveur au choix) /
+    LibreTranslate (seçtiğin sunucu).
+    """
 
     info = EngineInfo(
         "libretranslate",
@@ -749,9 +861,10 @@ class LibreTranslateEngine(OnlineEngine):
         return translated if isinstance(translated, list) else [translated]
 
 
+# EN : All online engines, in default order (Yandex key before Yandex free).
 # FR : Tous les moteurs en ligne, dans l'ordre par défaut (clé Yandex avant le
 #      Yandex gratuit, comme décidé le 18 octobre).
-# EN : All online engines, in default order (Yandex key before Yandex free).
+# TR : Tüm çevrim içi motorlar, varsayılan sırayla (anahtarlı Yandex, ücretsiz Yandex'ten önce).
 ENGINE_CLASSES: dict[str, type[OnlineEngine]] = {
     cls.info.engine_id: cls
     for cls in (
@@ -765,7 +878,9 @@ ENGINE_CLASSES: dict[str, type[OnlineEngine]] = {
     )
 }
 DEFAULT_ORDER = tuple(ENGINE_CLASSES)
-# FR : Moteurs activés au départ (sans clé à saisir). EN : Engines enabled at first.
+# EN : Engines enabled at first.
+# FR : Moteurs activés au départ (sans clé à saisir).
+# TR : Başlangıçta etkin motorlar.
 DEFAULT_ENABLED = ("yandex_free", "google_free")
 
 
@@ -775,5 +890,8 @@ def create_engine(
     options: dict[str, str] | None = None,
     client_factory: Callable[[], Any] | None = None,
 ) -> OnlineEngine:
-    """FR : fabrique un moteur en ligne. EN : build an online engine."""
+    """EN : build an online engine.
+    FR : fabrique un moteur en ligne.
+    TR : bir çevrim içi motor oluştur.
+    """
     return ENGINE_CLASSES[engine_id](key, options, client_factory)

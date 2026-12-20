@@ -1,18 +1,25 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# RuneCast — Copyright (C) 2026 HARPUTOGLU David (aidé par l'IA / assisted by AI)
+# RuneCast — Copyright (C) 2026 HARPUTOGLU David
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 #
-# FR : Vérification des modèles de traduction locaux. Quand le catalogue des
-#      modèles ou le code du moteur local change, GitHub télécharge CHAQUE
-#      modèle du catalogue, calcule sa taille et son empreinte SHA-256, puis
-#      lui fait traduire une phrase avec le moteur local de RuneCast. Les
-#      résultats sont publiés en « notices » (visibles sur la page du test) ;
-#      ils servent à compléter le catalogue (outil tools/model_catalog.py).
 # EN : Local translation model check. When the model catalogue or the local
 #      engine code changes, GitHub downloads EVERY model of the catalogue,
 #      computes its size and SHA-256 fingerprint, then makes it translate a
 #      sentence with RuneCast's local engine. Results are published as
 #      "notices" (shown on the run page); they are used to complete the
 #      catalogue (tools/model_catalog.py tool).
+# FR : Vérification des modèles de traduction locaux. Quand le catalogue des
+#      modèles ou le code du moteur local change, GitHub télécharge CHAQUE
+#      modèle du catalogue, calcule sa taille et son empreinte SHA-256, puis
+#      lui fait traduire une phrase avec le moteur local de RuneCast. Les
+#      résultats sont publiés en « notices » (visibles sur la page du test) ;
+#      ils servent à compléter le catalogue (outil tools/model_catalog.py).
+# TR : Yerel çeviri modellerinin denetimi. Model kataloğu veya yerel motorun
+#      kodu değiştiğinde GitHub katalogdaki HER modeli indirir, boyutunu ve
+#      SHA-256 parmak izini hesaplar, sonra RuneCast'in yerel motoruyla bir
+#      cümle çevirtir. Sonuçlar "notice" olarak yayımlanır (testin sayfasında
+#      görünür); kataloğu tamamlamaya yarar (tools/model_catalog.py aracı).
 
 name: Modèles / Models
 

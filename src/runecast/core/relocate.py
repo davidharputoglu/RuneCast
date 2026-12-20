@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,36 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Déplacement des données de RuneCast / Moving RuneCast data.
+"""Moving RuneCast data / Déplacement des données de RuneCast / RuneCast verilerinin taşınması.
+
+EN : When the user picks another folder for their data, RuneCast always uses
+     the same careful method (decision of 18 October 2026): check the chosen
+     folder, COPY every file without overwriting anything, VERIFY the copy
+     (same size and SHA-256 fingerprint), only then use the new folder, and
+     OFFER to delete the old files (nothing is deleted without the user's
+     consent, and only copied and verified files can be).
 
 FR : Quand l'utilisateur choisit un autre dossier pour ses données, RuneCast
      suit toujours la même méthode prudente (décision du 18 octobre 2026) :
@@ -39,12 +59,11 @@ FR : Quand l'utilisateur choisit un autre dossier pour ses données, RuneCast
           sans l'accord de l'utilisateur, et seuls les fichiers copiés et
           vérifiés peuvent l'être.
 
-EN : When the user picks another folder for their data, RuneCast always uses
-     the same careful method (decision of 18 October 2026): check the chosen
-     folder, COPY every file without overwriting anything, VERIFY the copy
-     (same size and SHA-256 fingerprint), only then use the new folder, and
-     OFFER to delete the old files (nothing is deleted without the user's
-     consent, and only copied and verified files can be).
+TR : Kullanıcı verileri için başka bir klasör seçtiğinde RuneCast her zaman aynı dikkatli
+     yöntemi uygular (18 Ekim 2026 kararı): seçilen klasörü denetle, hiçbir şeyin üzerine
+     yazmadan her dosyayı KOPYALA, kopyayı DOĞRULA (aynı boyut ve SHA-256 parmak izi), ancak
+     ondan sonra yeni klasörü kullan ve eski dosyaları silmeyi ÖNER (kullanıcının onayı olmadan
+     hiçbir şey silinmez ve yalnızca kopyalanmış ve doğrulanmış dosyalar silinebilir).
 """
 
 import hashlib
@@ -58,52 +77,70 @@ from runecast.core.paths import LOCATION_FILE_NAME, AppPaths
 
 logger = logging.getLogger(__name__)
 
-# FR : Problèmes possibles avec un dossier de destination. Ce sont des codes :
-#      l'interface les transforme en phrases, dans la langue de l'utilisateur.
 # EN : Possible problems with a destination folder. These are codes: the
 #      interface turns them into sentences, in the user's language.
-PROBLEM_SAME = "same"  # FR : déjà utilisé / EN : already in use
-PROBLEM_OVERLAP = "overlap"  # FR : mélangé aux dossiers actuels / EN : overlaps current ones
-PROBLEM_NOT_A_FOLDER = "not_a_folder"  # FR : pas un dossier / EN : not a folder
-PROBLEM_NOT_EMPTY = "not_empty"  # FR : pas vide / EN : not empty
-PROBLEM_NOT_WRITABLE = "not_writable"  # FR : écriture impossible / EN : cannot write
+# FR : Problèmes possibles avec un dossier de destination. Ce sont des codes :
+#      l'interface les transforme en phrases, dans la langue de l'utilisateur.
+# TR : Bir hedef klasörle ilgili olası sorunlar. Bunlar kodlardır: arayüz onları kullanıcının
+#      dilinde cümlelere dönüştürür.
+PROBLEM_SAME = "same"  # EN : already in use / FR : déjà utilisé / TR : zaten kullanılıyor
+# EN : overlaps current ones
+# FR : mélangé aux dossiers actuels
+# TR : mevcut klasörlerle iç içe
+PROBLEM_OVERLAP = "overlap"
+PROBLEM_NOT_A_FOLDER = "not_a_folder"  # EN : not a folder / FR : pas un dossier / TR : klasör değil
+PROBLEM_NOT_EMPTY = "not_empty"  # EN : not empty / FR : pas vide / TR : boş değil
+# EN : cannot write
+# FR : écriture impossible
+# TR : yazılamıyor
+PROBLEM_NOT_WRITABLE = "not_writable"
 
-# FR : Ces fichiers ne sont jamais copiés : le fichier d'emplacement reste à sa
-#      place, et les fichiers « .tmp » sont des écritures inachevées.
 # EN : These files are never copied: the location file stays where it is, and
 #      ".tmp" files are unfinished writes.
+# FR : Ces fichiers ne sont jamais copiés : le fichier d'emplacement reste à sa
+#      place, et les fichiers « .tmp » sont des écritures inachevées.
+# TR : Bu dosyalar asla kopyalanmaz: konum dosyası yerinde kalır ve ".tmp" dosyaları yarım
+#      kalmış yazmalardır.
 SKIPPED_NAMES = {LOCATION_FILE_NAME}
 SKIPPED_SUFFIXES = {".tmp"}
 
 
 @dataclass
 class CopyPlan:
-    """Ce qu'il faut copier / What has to be copied."""
+    """What has to be copied / Ce qu'il faut copier / Kopyalanması gerekenler."""
 
-    # FR : paires (fichier d'origine, fichier de destination).
     # EN : (source file, destination file) pairs.
+    # FR : paires (fichier d'origine, fichier de destination).
+    # TR : (kaynak dosya, hedef dosya) çiftleri.
     files: list[tuple[Path, Path]] = field(default_factory=list)
-    # FR : fichiers qui existent déjà dans la destination (on n'écrase jamais).
     # EN : files that already exist at the destination (never overwritten).
+    # FR : fichiers qui existent déjà dans la destination (on n'écrase jamais).
+    # TR : hedefte zaten var olan dosyalar (asla üzerine yazılmaz).
     conflicts: list[Path] = field(default_factory=list)
     total_bytes: int = 0
 
 
 @dataclass
 class CopyReport:
-    """Résultat d'une copie / Result of a copy."""
+    """Result of a copy / Résultat d'une copie / Bir kopyalamanın sonucu."""
 
     copied: list[tuple[Path, Path]] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
-        """FR : vrai si tout a été copié et vérifié. EN : true if all copied and verified."""
+        """EN : true if all copied and verified.
+        FR : vrai si tout a été copié et vérifié.
+        TR : hepsi kopyalandı ve doğrulandıysa doğru.
+        """
         return not self.errors
 
 
 def human_size(size: int) -> str:
-    """FR : taille lisible (« 12,3 Mo »). EN : readable size ("12,3 Mo")."""
+    """EN : readable size ("12,3 Mo").
+    FR : taille lisible (« 12,3 Mo »).
+    TR : okunabilir boyut ("12,3 Mo").
+    """
     value = float(size)
     for unit in ("octets", "Ko", "Mo", "Go"):
         if value < 1024 or unit == "Go":
@@ -114,46 +151,56 @@ def human_size(size: int) -> str:
 
 
 def _normalized(path: Path) -> str:
-    """FR : chemin comparable (Windows ne distingue pas majuscules et minuscules).
+    """EN : comparable path (Windows does not distinguish upper and lower case).
 
-    EN : comparable path (Windows does not distinguish upper and lower case).
+    FR : chemin comparable (Windows ne distingue pas majuscules et minuscules).
+
+    TR : karşılaştırılabilir yol (Windows büyük ve küçük harfi ayırt etmez).
     """
     return os.path.normcase(str(path.resolve()))
 
 
 def is_same_or_inside(path: Path, other: Path) -> bool:
-    """FR : vrai si « path » est « other » ou se trouve dedans.
+    """EN : true if "path" is "other" or lies inside it.
 
-    EN : true if "path" is "other" or lies inside it.
+    FR : vrai si « path » est « other » ou se trouve dedans.
+
+    TR : "path", "other" ise veya onun içindeyse doğru.
     """
     path_text, other_text = _normalized(path), _normalized(other)
     return path_text == other_text or path_text.startswith(other_text.rstrip(os.sep) + os.sep)
 
 
 def has_runecast_data(target: AppPaths) -> bool:
-    """FR : vrai si la destination contient déjà des réglages RuneCast.
+    """EN : true if the destination already holds RuneCast settings.
 
-    EN : true if the destination already holds RuneCast settings.
+    FR : vrai si la destination contient déjà des réglages RuneCast.
+
+    TR : hedef zaten RuneCast ayarları içeriyorsa doğru.
     """
     return target.settings_file.is_file()
 
 
 def check_destination(target: AppPaths, current: AppPaths) -> str | None:
-    """Vérifie un dossier de destination / Check a destination folder.
+    """Check a destination folder / Vérifie un dossier de destination / Bir hedef klasörü denetle.
 
-    FR : Renvoie None si tout va bien, sinon un code PROBLEM_… (voir plus haut).
     EN : Returns None if all is well, otherwise a PROBLEM_… code (see above).
+    FR : Renvoie None si tout va bien, sinon un code PROBLEM_… (voir plus haut).
+    TR : Her şey yolundaysa None, aksi halde bir PROBLEM_… kodu döndürür (yukarıya bakın).
     """
     new_folders = list(target.folders().values())
     old_folders = list(current.folders().values())
 
-    # FR : 1. Même emplacement qu'aujourd'hui. EN : 1. Same location as today.
+    # EN : 1. Same location as today.
+    # FR : 1. Même emplacement qu'aujourd'hui.
+    # TR : 1. Bugünkü konumla aynı.
     if [_normalized(f) for f in new_folders] == [_normalized(f) for f in old_folders]:
         return PROBLEM_SAME
 
-    # FR : 2. Un dossier ne doit pas se trouver dans un autre (sinon la copie
-    #      tournerait en rond). EN : 2. No folder may sit inside another one
-    #      (otherwise the copy would loop).
+    # EN : 2. No folder may sit inside another one (otherwise the copy would loop).
+    # FR : 2. Un dossier ne doit pas se trouver dans un autre (sinon la copie tournerait en
+    #      rond).
+    # TR : 2. Hiçbir klasör bir başkasının içinde olamaz (yoksa kopyalama döngüye girer).
     for new_folder in new_folders:
         for old_folder in old_folders:
             if is_same_or_inside(new_folder, old_folder) or is_same_or_inside(
@@ -161,8 +208,9 @@ def check_destination(target: AppPaths, current: AppPaths) -> str | None:
             ):
                 return PROBLEM_OVERLAP
 
-    # FR : 3. Dossier choisi : vide (ou déjà un dossier RuneCast) et accessible.
     # EN : 3. Chosen folder: empty (or already a RuneCast folder) and writable.
+    # FR : 3. Dossier choisi : vide (ou déjà un dossier RuneCast) et accessible.
+    # TR : 3. Seçilen klasör: boş (veya zaten bir RuneCast klasörü) ve yazılabilir.
     root = target.root
     if root is not None:
         if root.exists() and not root.is_dir():
@@ -180,13 +228,15 @@ def check_destination(target: AppPaths, current: AppPaths) -> str | None:
 
 
 def _source_files(folder: Path, other_folders: list[Path]) -> list[Path]:
-    """FR : fichiers à copier dans un dossier.
-
+    """EN : files to copy in a folder.
+         On Windows, the cache and logs live INSIDE the large-files folder:
+         they are skipped here because they are copied separately.
+    FR : fichiers à copier dans un dossier.
          Sous Windows, le cache et les journaux sont rangés DANS le dossier des
          gros fichiers : on les saute ici, car ils sont copiés à part.
-    EN : files to copy in a folder. On Windows, the cache and logs live INSIDE
-         the large-files folder: they are skipped here because they are copied
-         separately.
+    TR : bir klasörde kopyalanacak dosyalar.
+         Windows'ta önbellek ve günlükler büyük dosyalar klasörünün İÇİNDE
+         durur: ayrı kopyalandıkları için burada atlanırlar.
     """
     if not folder.is_dir():
         return []
@@ -204,7 +254,9 @@ def _source_files(folder: Path, other_folders: list[Path]) -> list[Path]:
 
 
 def plan_copy(current: AppPaths, target: AppPaths) -> CopyPlan:
-    """Prépare la copie, sans rien écrire / Prepare the copy, writing nothing."""
+    """Prepare the copy, writing nothing / Prépare la copie, sans rien écrire /
+    Hiçbir şey yazmadan kopyayı hazırla.
+    """
     plan = CopyPlan()
     current_folders = current.folders()
     all_current = list(current_folders.values())
@@ -220,7 +272,10 @@ def plan_copy(current: AppPaths, target: AppPaths) -> CopyPlan:
 
 
 def free_space(folder: Path) -> int:
-    """FR : place libre sur le disque du dossier. EN : free space on the folder's disk."""
+    """EN : free space on the folder's disk.
+    FR : place libre sur le disque du dossier.
+    TR : klasörün diskindeki boş alan.
+    """
     existing = folder
     while not existing.exists() and existing.parent != existing:
         existing = existing.parent
@@ -228,7 +283,10 @@ def free_space(folder: Path) -> int:
 
 
 def _sha256(path: Path) -> str:
-    """FR : empreinte SHA-256 d'un fichier. EN : SHA-256 fingerprint of a file."""
+    """EN : SHA-256 fingerprint of a file.
+    FR : empreinte SHA-256 d'un fichier.
+    TR : bir dosyanın SHA-256 parmak izi.
+    """
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
@@ -237,13 +295,16 @@ def _sha256(path: Path) -> str:
 
 
 def copy_and_verify(plan: CopyPlan) -> CopyReport:
-    """Copie puis vérifie chaque fichier / Copy then verify every file.
+    """Copy then verify every file / Copie puis vérifie chaque fichier /
+    Her dosyayı kopyala, sonra doğrula.
 
+    EN : On failure, the files already copied (created by this copy) are
+         removed from the destination: the original files are never touched.
     FR : En cas d'échec, les fichiers déjà copiés (créés par cette copie) sont
          retirés de la destination : les fichiers d'origine, eux, ne sont
          jamais touchés.
-    EN : On failure, the files already copied (created by this copy) are
-         removed from the destination: the original files are never touched.
+    TR : Başarısızlık durumunda, zaten kopyalanmış dosyalar (bu kopyalamanın oluşturdukları)
+         hedeften kaldırılır: özgün dosyalara asla dokunulmaz.
     """
     report = CopyReport()
     if plan.conflicts:
@@ -273,14 +334,17 @@ def copy_and_verify(plan: CopyPlan) -> CopyReport:
 
 
 def delete_sources(report: CopyReport, old: AppPaths) -> int:
-    """Supprime les anciens fichiers copiés / Delete the copied old files.
+    """Delete the copied old files / Supprime les anciens fichiers copiés /
+    Kopyalanmış eski dosyaları sil.
 
-    FR : À n'appeler qu'avec l'accord de l'utilisateur. Seuls les fichiers
-         copiés ET vérifiés sont supprimés ; les dossiers devenus vides sont
-         retirés. Renvoie le nombre de fichiers supprimés.
     EN : Only call with the user's consent. Only copied AND verified files are
          deleted; folders left empty are removed. Returns the number of
          deleted files.
+    FR : À n'appeler qu'avec l'accord de l'utilisateur. Seuls les fichiers
+         copiés ET vérifiés sont supprimés ; les dossiers devenus vides sont
+         retirés. Renvoie le nombre de fichiers supprimés.
+    TR : Yalnızca kullanıcının onayıyla çağır. Yalnızca kopyalanmış VE doğrulanmış dosyalar
+         silinir; boş kalan klasörler kaldırılır. Silinen dosya sayısını döndürür.
     """
     deleted = 0
     for source, _destination in report.copied:
@@ -289,8 +353,9 @@ def delete_sources(report: CopyReport, old: AppPaths) -> int:
             deleted += 1
         except OSError as error:
             logger.warning("Ancien fichier conservé / Old file kept: %s (%s)", source, error)
-    # FR : on retire les dossiers devenus vides, du plus profond au moins profond.
     # EN : remove folders left empty, deepest first.
+    # FR : on retire les dossiers devenus vides, du plus profond au moins profond.
+    # TR : boş kalan klasörleri kaldır, en derindekinden başlayarak.
     folders: set[Path] = set()
     for folder in old.folders().values():
         if folder.is_dir():

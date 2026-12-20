@@ -1,48 +1,65 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# RuneCast — Copyright (C) 2026 HARPUTOGLU David (aidé par l'IA / assisted by AI)
+# RuneCast — Copyright (C) 2026 HARPUTOGLU David
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 #
-# FR : Tests automatiques sur GitHub. À chaque « git push », GitHub lance les
-#      tests de RuneCast sur trois systèmes en même temps : Windows, Ubuntu et
-#      Fedora 44. Le résultat s'affiche par une coche verte (tout va bien) ou
-#      une croix rouge (un test a échoué) à côté de chaque envoi.
 # EN : Automatic tests on GitHub. On every "git push", GitHub runs the RuneCast
 #      tests on three systems at once: Windows, Ubuntu and Fedora 44. The result
 #      shows as a green check mark (all good) or a red cross (a test failed)
 #      next to each push.
+# FR : Tests automatiques sur GitHub. À chaque « git push », GitHub lance les
+#      tests de RuneCast sur trois systèmes en même temps : Windows, Ubuntu et
+#      Fedora 44. Le résultat s'affiche par une coche verte (tout va bien) ou
+#      une croix rouge (un test a échoué) à côté de chaque envoi.
+# TR : GitHub'da otomatik testler. Her "git push" işleminde GitHub, RuneCast
+#      testlerini aynı anda üç sistemde çalıştırır: Windows, Ubuntu ve
+#      Fedora 44. Sonuç her gönderimin yanında yeşil bir onay işareti (her şey
+#      yolunda) veya kırmızı bir çarpı (bir test başarısız oldu) olarak görünür.
 
 name: Tests
 
 on:
-  # FR : à chaque envoi sur la branche principale / EN : on every push to main
+  # EN : on every push to main
+  # FR : à chaque envoi sur la branche principale
+  # TR : main dalına her gönderimde
   push:
     branches: [main]
-  # FR : sur chaque proposition de modification / EN : on every pull request
+  # EN : on every pull request
+  # FR : sur chaque proposition de modification
+  # TR : her çekme isteğinde (pull request)
   pull_request:
-  # FR : bouton « Run workflow » pour relancer à la main / EN : manual re-run button
+  # EN : manual re-run button
+  # FR : bouton « Run workflow » pour relancer à la main
+  # TR : elle yeniden çalıştırma düğmesi
   workflow_dispatch:
 
-# FR : Les tests n'ont besoin que de lire le code. EN : Tests only need to read the code.
+# EN : Tests only need to read the code.
+# FR : Les tests n'ont besoin que de lire le code.
+# TR : Testlerin yalnızca kodu okuması gerekir.
 permissions:
   contents: read
 
-# FR : Si un nouvel envoi arrive, on annule les tests de l'envoi précédent.
 # EN : If a new push arrives, the tests of the previous push are cancelled.
+# FR : Si un nouvel envoi arrive, on annule les tests de l'envoi précédent.
+# TR : Yeni bir gönderim gelirse önceki gönderimin testleri iptal edilir.
 concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   # ------------------------------------------------------------------
-  # FR : Windows et Ubuntu (machines fournies par GitHub)
   # EN : Windows and Ubuntu (machines provided by GitHub)
+  # FR : Windows et Ubuntu (machines fournies par GitHub)
+  # TR : Windows ve Ubuntu (GitHub'ın sağladığı makineler)
   # ------------------------------------------------------------------
   tests:
     name: Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
-      # FR : un échec sur un système n'arrête pas les autres
       # EN : a failure on one system does not stop the others
+      # FR : un échec sur un système n'arrête pas les autres
+      # TR : bir sistemdeki başarısızlık diğerlerini durdurmaz
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
@@ -77,8 +94,9 @@ jobs:
         run: uv run runecast --version
 
   # ------------------------------------------------------------------
-  # FR : Fedora 44, ta distribution de référence, dans un conteneur
   # EN : Fedora 44, your reference distribution, in a container
+  # FR : Fedora 44, ta distribution de référence, dans un conteneur
+  # TR : Fedora 44, başvuru dağıtımın, bir kapsayıcıda
   # ------------------------------------------------------------------
   fedora:
     name: Tests (fedora-44)

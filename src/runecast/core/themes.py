@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,38 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Thèmes de couleurs de RuneCast / RuneCast colour themes.
+"""RuneCast colour themes / Thèmes de couleurs de RuneCast / RuneCast renk temaları.
+
+EN : A theme is a small JSON text file giving a colour to each interface
+     "role" (background, text, buttons, selection…). The 4 built-in themes
+     (Turquoise by default, Black, Dark, Light) live in
+     src/runecast/resources/themes. Custom themes use exactly the same
+     format: they live in the "themes" subfolder of the settings folder, and
+     can be created, saved, imported, exported and deleted.
+     This module does not depend on Qt: it reads and checks themes;
+     runecast/ui/theme.py applies them on screen.
 
 FR : Un thème est un petit fichier texte JSON qui donne une couleur à chaque
      « rôle » de l'interface (fond, texte, boutons, sélection…). Les 4 thèmes
@@ -38,14 +60,12 @@ FR : Un thème est un petit fichier texte JSON qui donne une couleur à chaque
      Ce module ne dépend pas de Qt : il lit et vérifie les thèmes ;
      runecast/ui/theme.py les applique à l'écran.
 
-EN : A theme is a small JSON text file giving a colour to each interface
-     "role" (background, text, buttons, selection…). The 4 built-in themes
-     (Turquoise by default, Black, Dark, Light) live in
-     src/runecast/resources/themes. Custom themes use exactly the same
-     format: they live in the "themes" subfolder of the settings folder, and
-     can be created, saved, imported, exported and deleted.
-     This module does not depend on Qt: it reads and checks themes;
-     runecast/ui/theme.py applies them on screen.
+TR : Tema, arayüzün her "rolüne" (arka plan, metin, düğmeler, seçim…) bir renk veren küçük bir
+     JSON metin dosyasıdır. Yerleşik 4 tema (varsayılan Turkuaz, Siyah, Koyu, Açık)
+     src/runecast/resources/themes içindedir. Özel temalar tam olarak aynı biçimi kullanır:
+     ayarlar klasörünün "themes" alt klasöründe bulunurlar ve oluşturulabilir, kaydedilebilir,
+     içe ve dışa aktarılabilir ve silinebilirler. Bu modül Qt'ye bağlı değildir: temaları okur
+     ve denetler; runecast/ui/theme.py onları ekrana uygular.
 """
 
 import json
@@ -61,66 +81,91 @@ from runecast.resources import resource_path
 
 logger = logging.getLogger(__name__)
 
-# FR : Version du format des fichiers de thème. EN : Theme file format version.
+# EN : Theme file format version.
+# FR : Version du format des fichiers de thème.
+# TR : Tema dosyası biçiminin sürümü.
 THEME_FORMAT = 1
 
-# FR : Thème utilisé par défaut (cahier des charges : Turquoise).
 # EN : Default theme (specification: Turquoise).
+# FR : Thème utilisé par défaut (cahier des charges : Turquoise).
+# TR : Varsayılan tema (şartname: Turkuaz).
 DEFAULT_THEME = "turquoise"
 
-# FR : Thèmes intégrés, dans l'ordre du menu. EN : Built-in themes, in menu order.
+# EN : Built-in themes, in menu order.
+# FR : Thèmes intégrés, dans l'ordre du menu.
+# TR : Yerleşik temalar, menü sırasıyla.
 BUILTIN_THEME_IDS = ("turquoise", "noir", "sombre", "clair")
 
-# FR : Nom du sous-dossier des thèmes personnels, dans le dossier des réglages.
 # EN : Name of the custom themes subfolder, inside the settings folder.
+# FR : Nom du sous-dossier des thèmes personnels, dans le dossier des réglages.
+# TR : Ayarlar klasörü içindeki özel temalar alt klasörünün adı.
 CUSTOM_THEMES_FOLDER = "themes"
 
-# FR : Rôles de couleur obligatoires dans chaque thème.
 # EN : Colour roles required in every theme.
+# FR : Rôles de couleur obligatoires dans chaque thème.
+# TR : Her temada zorunlu renk rolleri.
 COLOR_KEYS = (
-    "window",  # FR : fond des fenêtres / EN : window background
-    "base",  # FR : fond des champs et tableaux / EN : fields and tables background
-    "alternate_base",  # FR : lignes alternées / EN : alternate rows
-    "surface",  # FR : boutons, menus / EN : buttons, menus
-    "text",  # FR : texte principal / EN : main text
-    "disabled_text",  # FR : texte désactivé / EN : disabled text
-    "placeholder",  # FR : texte d'exemple / EN : placeholder text
-    "highlight",  # FR : sélection / EN : selection
-    "highlighted_text",  # FR : texte sélectionné / EN : selected text
-    "accent",  # FR : couleur vive (survol, bordures actives) / EN : bright accent
-    "link",  # FR : liens / EN : links
-    "border",  # FR : bordures / EN : borders
+    "window",  # EN : window background / FR : fond des fenêtres / TR : pencere arka planı
+    # EN : fields and tables background
+    # FR : fond des champs et tableaux
+    # TR : alanların ve tabloların arka planı
+    "base",
+    "alternate_base",  # EN : alternate rows / FR : lignes alternées / TR : dönüşümlü satırlar
+    "surface",  # EN : buttons, menus / FR : boutons, menus / TR : düğmeler, menüler
+    "text",  # EN : main text / FR : texte principal / TR : ana metin
+    "disabled_text",  # EN : disabled text / FR : texte désactivé / TR : devre dışı metin
+    "placeholder",  # EN : placeholder text / FR : texte d'exemple / TR : yer tutucu metin
+    "highlight",  # EN : selection / FR : sélection / TR : seçim
+    "highlighted_text",  # EN : selected text / FR : texte sélectionné / TR : seçili metin
+    # EN : bright accent
+    # FR : couleur vive (survol, bordures actives)
+    # TR : parlak vurgu
+    "accent",
+    "link",  # EN : links / FR : liens / TR : bağlantılar
+    "border",  # EN : borders / FR : bordures / TR : kenarlıklar
 )
 
-# FR : Une couleur s'écrit « #RRGGBB » (ex. #3CCFC7).
 # EN : A colour is written "#RRGGBB" (e.g. #3CCFC7).
+# FR : Une couleur s'écrit « #RRGGBB » (ex. #3CCFC7).
+# TR : Bir renk "#RRGGBB" biçiminde yazılır (örn. #3CCFC7).
 COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
-# FR : Identifiant d'un thème : lettres minuscules, chiffres et tirets.
 # EN : Theme identifier: lower-case letters, digits and hyphens.
+# FR : Identifiant d'un thème : lettres minuscules, chiffres et tirets.
+# TR : Tema kimliği: küçük harfler, rakamlar ve kısa çizgiler.
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 
 class ThemeError(ValueError):
-    """FR : fichier de thème invalide. EN : invalid theme file."""
+    """EN : invalid theme file. FR : fichier de thème invalide. TR : geçersiz tema dosyası."""
 
 
 @dataclass(frozen=True)
 class Theme:
-    """Un thème de couleurs / A colour theme."""
+    """A colour theme / Un thème de couleurs / Bir renk teması."""
 
     id: str
-    name: str  # FR : nom affiché pour un thème personnel / EN : display name of a custom theme
-    dark: bool  # FR : thème sombre (barre de titre sombre) / EN : dark theme (dark title bar)
+    # EN : display name of a custom theme
+    # FR : nom affiché pour un thème personnel
+    # TR : bir özel temanın görünen adı
+    name: str
+    # EN : dark theme (dark title bar)
+    # FR : thème sombre (barre de titre sombre)
+    # TR : koyu tema (koyu başlık çubuğu)
+    dark: bool
     colors: dict[str, str]
-    builtin: bool = False  # FR : thème fourni avec RuneCast / EN : theme shipped with RuneCast
+    # EN : theme shipped with RuneCast
+    # FR : thème fourni avec RuneCast
+    # TR : RuneCast ile gelen tema
+    builtin: bool = False
 
 
 def theme_from_dict(data: Any, builtin: bool = False) -> Theme:
-    """Vérifie et construit un thème / Check and build a theme.
+    """Check and build a theme / Vérifie et construit un thème / Bir temayı denetle ve oluştur.
 
-    FR : Lève ThemeError avec une explication si le contenu est incorrect.
     EN : Raises ThemeError with an explanation if the content is wrong.
+    FR : Lève ThemeError avec une explication si le contenu est incorrect.
+    TR : İçerik hatalıysa açıklamayla birlikte ThemeError yükseltir.
     """
     if not isinstance(data, dict):
         raise ThemeError("le thème doit être un objet JSON / the theme must be a JSON object")
@@ -152,7 +197,7 @@ def theme_from_dict(data: Any, builtin: bool = False) -> Theme:
 
 
 def load_theme_file(path: Path, builtin: bool = False) -> Theme:
-    """FR : lit un fichier de thème. EN : read a theme file."""
+    """EN : read a theme file. FR : lit un fichier de thème. TR : bir tema dosyasını oku."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, ValueError) as error:
@@ -161,7 +206,10 @@ def load_theme_file(path: Path, builtin: bool = False) -> Theme:
 
 
 def builtin_themes() -> dict[str, Theme]:
-    """FR : les 4 thèmes fournis avec RuneCast. EN : the 4 themes shipped with RuneCast."""
+    """EN : the 4 themes shipped with RuneCast.
+    FR : les 4 thèmes fournis avec RuneCast.
+    TR : RuneCast ile gelen 4 tema.
+    """
     return {
         theme_id: load_theme_file(resource_path("themes", f"{theme_id}.json"), builtin=True)
         for theme_id in BUILTIN_THEME_IDS
@@ -169,15 +217,20 @@ def builtin_themes() -> dict[str, Theme]:
 
 
 def find_theme(theme_id: str, themes: dict[str, Theme]) -> Theme:
-    """FR : thème demandé, ou Turquoise s'il n'existe pas.
+    """EN : requested theme, or Turquoise if it does not exist.
 
-    EN : requested theme, or Turquoise if it does not exist.
+    FR : thème demandé, ou Turquoise s'il n'existe pas.
+
+    TR : istenen tema veya yoksa Turkuaz.
     """
     return themes.get(theme_id) or themes[DEFAULT_THEME]
 
 
 def theme_to_dict(theme: Theme) -> dict[str, Any]:
-    """FR : contenu du fichier JSON d'un thème. EN : JSON file content of a theme."""
+    """EN : JSON file content of a theme.
+    FR : contenu du fichier JSON d'un thème.
+    TR : bir temanın JSON dosyası içeriği.
+    """
     return {
         "format": THEME_FORMAT,
         "id": theme.id,
@@ -188,14 +241,17 @@ def theme_to_dict(theme: Theme) -> dict[str, Any]:
 
 
 def make_theme_id(name: str, taken: set[str]) -> str:
-    """Fabrique un identifiant libre à partir d'un nom / Build a free identifier from a name.
+    """Build a free identifier from a name / Fabrique un identifiant libre à partir d'un nom /
+    Bir addan boş bir kimlik oluştur.
 
-    FR : « Mon Thème Été » donne « mon-theme-ete ». Si l'identifiant est déjà
-         pris (thème intégré ou personnel), on ajoute « -2 », « -3 »…
-         Un nom sans lettres latines (arabe, cyrillique…) donne « theme ».
     EN : "Mon Thème Été" gives "mon-theme-ete". If the identifier is already
          taken (built-in or custom theme), "-2", "-3"… is added. A name
          without Latin letters (Arabic, Cyrillic…) gives "theme".
+    FR : « Mon Thème Été » donne « mon-theme-ete ». Si l'identifiant est déjà
+         pris (thème intégré ou personnel), on ajoute « -2 », « -3 »…
+         Un nom sans lettres latines (arabe, cyrillique…) donne « theme ».
+    TR : "Mon Thème Été", "mon-theme-ete" verir. Kimlik zaten alınmışsa (yerleşik veya özel
+         tema) "-2", "-3"… eklenir. Latin harfi olmayan bir ad (Arapça, Kiril…) "theme" verir.
     """
     ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")[:48] or "theme"
@@ -208,17 +264,19 @@ def make_theme_id(name: str, taken: set[str]) -> str:
 
 
 def custom_themes_folder(config_dir: Path) -> Path:
-    """FR : dossier des thèmes personnels. EN : custom themes folder."""
+    """EN : custom themes folder. FR : dossier des thèmes personnels. TR : özel temalar klasörü."""
     return config_dir / CUSTOM_THEMES_FOLDER
 
 
 def load_custom_themes(folder: Path) -> dict[str, Theme]:
-    """Lit les thèmes personnels / Read the custom themes.
+    """Read the custom themes / Lit les thèmes personnels / Özel temaları oku.
 
-    FR : Un fichier abîmé est ignoré (et signalé dans le journal) : il ne doit
-         jamais empêcher RuneCast de démarrer. Il n'est pas supprimé.
     EN : A damaged file is skipped (and reported in the log): it must never
          prevent RuneCast from starting. It is not deleted.
+    FR : Un fichier abîmé est ignoré (et signalé dans le journal) : il ne doit
+         jamais empêcher RuneCast de démarrer. Il n'est pas supprimé.
+    TR : Bozuk bir dosya atlanır (ve günlükte bildirilir): RuneCast'in başlamasını asla
+         engellememelidir. Silinmez.
     """
     themes: dict[str, Theme] = {}
     if not folder.is_dir():
@@ -237,19 +295,24 @@ def load_custom_themes(folder: Path) -> dict[str, Theme]:
 
 
 def all_themes(config_dir: Path) -> dict[str, Theme]:
-    """FR : thèmes intégrés puis thèmes personnels. EN : built-in then custom themes."""
+    """EN : built-in then custom themes.
+    FR : thèmes intégrés puis thèmes personnels.
+    TR : önce yerleşik, sonra özel temalar.
+    """
     themes = builtin_themes()
     themes.update(load_custom_themes(custom_themes_folder(config_dir)))
     return themes
 
 
 def save_custom_theme(theme: Theme, folder: Path) -> Path:
-    """Enregistre un thème personnel / Save a custom theme.
+    """Save a custom theme / Enregistre un thème personnel / Bir özel temayı kaydet.
 
-    FR : Écriture « atomique » (fichier temporaire puis remplacement), comme
-         pour les réglages. Les thèmes intégrés ne peuvent pas être écrasés.
     EN : "Atomic" write (temporary file then replacement), like the settings.
          Built-in themes can never be overwritten.
+    FR : Écriture « atomique » (fichier temporaire puis remplacement), comme
+         pour les réglages. Les thèmes intégrés ne peuvent pas être écrasés.
+    TR : Ayarlardaki gibi "bölünmez" yazma (geçici dosya, sonra değiştirme). Yerleşik temaların
+         üzerine asla yazılamaz.
     """
     if theme.builtin or theme.id in BUILTIN_THEME_IDS:
         raise ThemeError("un thème intégré ne peut pas être modifié / built-in theme")
@@ -263,9 +326,11 @@ def save_custom_theme(theme: Theme, folder: Path) -> Path:
 
 
 def delete_custom_theme(theme_id: str, folder: Path) -> None:
-    """FR : supprime un thème personnel (jamais un thème intégré).
+    """EN : delete a custom theme (never a built-in one).
 
-    EN : delete a custom theme (never a built-in one).
+    FR : supprime un thème personnel (jamais un thème intégré).
+
+    TR : bir özel temayı sil (asla yerleşik olanı).
     """
     if theme_id in BUILTIN_THEME_IDS:
         raise ThemeError("un thème intégré ne peut pas être supprimé / built-in theme")
@@ -273,9 +338,11 @@ def delete_custom_theme(theme_id: str, folder: Path) -> None:
 
 
 def duplicate_theme(theme: Theme, new_name: str, taken: set[str]) -> Theme:
-    """FR : copie d'un thème, sous un nouveau nom et un identifiant libre.
+    """EN : copy of a theme, with a new name and a free identifier.
 
-    EN : copy of a theme, with a new name and a free identifier.
+    FR : copie d'un thème, sous un nouveau nom et un identifiant libre.
+
+    TR : bir temanın kopyası, yeni bir ad ve boş bir kimlikle.
     """
     return replace(
         theme,
@@ -287,14 +354,16 @@ def duplicate_theme(theme: Theme, new_name: str, taken: set[str]) -> Theme:
 
 
 def import_theme(source: Path, folder: Path, taken: set[str]) -> Theme:
-    """Importe un fichier de thème / Import a theme file.
+    """Import a theme file / Importe un fichier de thème / Bir tema dosyasını içe aktar.
 
-    FR : Le fichier est vérifié (ThemeError s'il est incorrect), reçoit un
-         identifiant libre s'il est déjà pris, puis est copié dans le dossier
-         des thèmes personnels. Le fichier d'origine n'est pas modifié.
     EN : The file is checked (ThemeError if wrong), gets a free identifier if
          its own is taken, then is copied into the custom themes folder. The
          original file is not modified.
+    FR : Le fichier est vérifié (ThemeError s'il est incorrect), reçoit un
+         identifiant libre s'il est déjà pris, puis est copié dans le dossier
+         des thèmes personnels. Le fichier d'origine n'est pas modifié.
+    TR : Dosya denetlenir (hatalıysa ThemeError), kendi kimliği alınmışsa boş bir kimlik alır,
+         sonra özel temalar klasörüne kopyalanır. Özgün dosya değiştirilmez.
     """
     theme = load_theme_file(source)
     if theme.id in taken or theme.id in BUILTIN_THEME_IDS:
@@ -304,13 +373,17 @@ def import_theme(source: Path, folder: Path, taken: set[str]) -> Theme:
 
 
 def export_theme(theme: Theme, destination: Path) -> None:
-    """FR : écrit un thème dans un fichier, pour le partager. EN : write a theme to share it."""
+    """EN : write a theme to share it.
+    FR : écrit un thème dans un fichier, pour le partager.
+    TR : paylaşmak için bir temayı yaz.
+    """
     content = json.dumps(theme_to_dict(theme), indent=2, ensure_ascii=False) + "\n"
     destination.write_text(content, encoding="utf-8")
 
 
-# FR : Paires « texte / fond » dont la lisibilité est contrôlée.
 # EN : "text / background" pairs whose readability is checked.
+# FR : Paires « texte / fond » dont la lisibilité est contrôlée.
+# TR : okunabilirliği denetlenen "metin / arka plan" çiftleri.
 READABILITY_PAIRS = (
     ("text", "window"),
     ("text", "base"),
@@ -320,13 +393,17 @@ READABILITY_PAIRS = (
     ("placeholder", "base"),
 )
 
-# FR : Contraste minimal conseillé pour un texte (norme WCAG).
 # EN : Minimum recommended contrast for text (WCAG standard).
+# FR : Contraste minimal conseillé pour un texte (norme WCAG).
+# TR : Metin için önerilen en düşük karşıtlık (WCAG standardı).
 MINIMUM_CONTRAST = 4.5
 
 
 def readability_problems(colors: dict[str, str]) -> list[tuple[str, str, float]]:
-    """FR : paires peu lisibles : (texte, fond, contraste). EN : hard-to-read pairs."""
+    """EN : hard-to-read pairs.
+    FR : paires peu lisibles : (texte, fond, contraste).
+    TR : okunması zor çiftler.
+    """
     problems = []
     for foreground, background in READABILITY_PAIRS:
         ratio = contrast_ratio(colors[foreground], colors[background])
@@ -336,12 +413,15 @@ def readability_problems(colors: dict[str, str]) -> list[tuple[str, str, float]]
 
 
 def contrast_ratio(color_a: str, color_b: str) -> float:
-    """Contraste entre deux couleurs (norme WCAG) / Contrast between two colours (WCAG).
+    """Contrast between two colours (WCAG) / Contraste entre deux couleurs (norme WCAG) /
+    İki renk arasındaki karşıtlık (WCAG).
 
-    FR : De 1 (aucun contraste) à 21 (noir sur blanc). Un texte normal est
-         bien lisible à partir de 4,5.
     EN : From 1 (no contrast) to 21 (black on white). Normal text is easily
          readable from 4.5.
+    FR : De 1 (aucun contraste) à 21 (noir sur blanc). Un texte normal est
+         bien lisible à partir de 4,5.
+    TR : 1'den (karşıtlık yok) 21'e (beyaz üzerine siyah). Normal metin 4,5'ten itibaren kolayca
+         okunur.
     """
 
     def luminance(color: str) -> float:

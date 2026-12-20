@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,9 +17,41 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Fabrication des paquets .deb et .rpm / Building the .deb and .rpm packages.
+"""Building the .deb and .rpm packages / Fabrication des paquets .deb et .rpm /
+.deb ve .rpm paketlerinin üretilmesi.
 
+EN : Wraps the folder built by PyInstaller (dist/RuneCast) into a .deb package
+     (Ubuntu, Mint, Debian, Kali) and a .rpm package (Fedora, Mageia,
+     openSUSE), with the nfpm tool (see the plan, part 4.4).
+       - RuneCast goes into /opt/runecast, the "runecast" command into
+         /usr/bin, the menu entry and icons into the standard places.
+       - The system libraries RuneCast needs (X11, OpenGL, fontconfig…) are
+         found automatically by reading the built files, then declared as
+         dependencies: apt or dnf install them by themselves.
+       - Each test build has an increasing number: installing the next one
+         over it replaces the old one (your settings stay in your home folder).
 FR : Emballe le dossier fabriqué par PyInstaller (dist/RuneCast) dans un
      paquet .deb (Ubuntu, Mint, Debian, Kali) et un paquet .rpm (Fedora,
      Mageia, openSUSE), avec l'outil nfpm (voir le plan, partie 4.4).
@@ -40,16 +64,16 @@ FR : Emballe le dossier fabriqué par PyInstaller (dist/RuneCast) dans un
        - Chaque version de test porte un numéro croissant : réinstaller la
          suivante par-dessus remplace l'ancienne (tes réglages restent dans
          ton dossier personnel).
-EN : Wraps the folder built by PyInstaller (dist/RuneCast) into a .deb package
-     (Ubuntu, Mint, Debian, Kali) and a .rpm package (Fedora, Mageia,
-     openSUSE), with the nfpm tool (see the plan, part 4.4).
-       - RuneCast goes into /opt/runecast, the "runecast" command into
-         /usr/bin, the menu entry and icons into the standard places.
-       - The system libraries RuneCast needs (X11, OpenGL, fontconfig…) are
-         found automatically by reading the built files, then declared as
-         dependencies: apt or dnf install them by themselves.
-       - Each test build has an increasing number: installing the next one
-         over it replaces the old one (your settings stay in your home folder).
+TR : PyInstaller'ın ürettiği klasörü (dist/RuneCast), nfpm aracıyla (bkz. plan, bölüm 4.4) bir
+     .deb paketine (Ubuntu, Mint, Debian, Kali) ve bir .rpm paketine (Fedora, Mageia, openSUSE)
+     sarar.
+     - RuneCast /opt/runecast içine, "runecast" komutu /usr/bin içine, menü girişi ve simgeler
+       standart yerlere gider.
+     - RuneCast'in ihtiyaç duyduğu sistem kitaplıkları (X11, OpenGL, fontconfig…) üretilen
+       dosyalar okunarak otomatik olarak bulunur, sonra bağımlılık olarak bildirilir: apt veya
+       dnf onları kendisi kurar.
+     - Her deneme sürümünün artan bir numarası vardır: bir sonrakini üzerine kurmak eskisinin
+       yerini alır (ayarların kişisel klasöründe kalır).
 
 Utilisation / Usage (sous Linux, après PyInstaller / on Linux, after PyInstaller) :
     uv run python tools/package_linux.py --build-number 12
@@ -71,8 +95,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from install_desktop_entry import desktop_file_content  # noqa: E402
 from runecast import about  # noqa: E402
 
-# FR : Nom du paquet (en minuscules, l'habitude sous Linux).
 # EN : Package name (lowercase, the Linux convention).
+# FR : Nom du paquet (en minuscules, l'habitude sous Linux).
+# TR : Paket adı (küçük harf, Linux geleneği).
 PACKAGE = "runecast"
 INSTALL_DIR = f"/opt/{PACKAGE}"
 ICON_SIZES = (16, 22, 24, 32, 48, 64, 128, 256, 512)
@@ -81,10 +106,12 @@ NEEDED = re.compile(r"\(NEEDED\)\s+Shared library: \[(.+?)\]")
 SONAME = re.compile(r"\(SONAME\)\s+Library soname: \[(.+?)\]")
 
 
-# FR : Description du paquet : la 1re ligne est le résumé affiché par apt et
-#      dnf ; puis anglais, français et turc (dans cet ordre, à ta demande).
 # EN : Package description: the 1st line is the summary shown by apt and dnf;
 #      then English, French and Turkish (in this order, as you asked).
+# FR : Description du paquet : la 1re ligne est le résumé affiché par apt et
+#      dnf ; puis anglais, français et turc (dans cet ordre, à ta demande).
+# TR : Paket açıklaması: 1. satır apt ve dnf'nin gösterdiği özettir; ardından İngilizce,
+#      Fransızca ve Türkçe (istediğin gibi bu sırayla).
 PACKAGE_SUMMARY = "Video game and utility translation"
 PACKAGE_DESCRIPTION = f"""{PACKAGE_SUMMARY}
 RuneCast translates video games and utilities, local as well as online
@@ -98,7 +125,10 @@ içi çevirir (önce Ren'Py oyunları). {about.CREDIT_LINE_TR}."""
 
 
 def elf_files(folder: Path) -> list[Path]:
-    """FR : programmes et bibliothèques du dossier. EN : programs and libraries."""
+    """EN : programs and libraries.
+    FR : programmes et bibliothèques du dossier.
+    TR : programlar ve kitaplıklar.
+    """
     found = []
     for path in sorted(folder.rglob("*")):
         if path.is_file() and not path.is_symlink():
@@ -109,7 +139,10 @@ def elf_files(folder: Path) -> list[Path]:
 
 
 def dynamic_section(path: Path) -> str:
-    """FR : liste des bibliothèques demandées (outil readelf). EN : via readelf."""
+    """EN : via readelf.
+    FR : liste des bibliothèques demandées (outil readelf).
+    TR : readelf aracıyla.
+    """
     result = subprocess.run(
         ["readelf", "-d", str(path)], capture_output=True, text=True, check=False
     )
@@ -117,11 +150,13 @@ def dynamic_section(path: Path) -> str:
 
 
 def system_libraries(folder: Path) -> list[str]:
-    """Bibliothèques à fournir par le système / Libraries the system must provide.
+    """Libraries the system must provide / Bibliothèques à fournir par le système /
+    Sistemin sağlaması gereken kitaplıklar.
 
+    EN : All the ones the files ask for, minus those already in the folder.
     FR : Toutes celles que les fichiers demandent, moins celles qui sont déjà
          dans le dossier.
-    EN : All the ones the files ask for, minus those already in the folder.
+    TR : Dosyaların istediği tüm kitaplıklar, eksi klasörde zaten olanlar.
     """
     needed: set[str] = set()
     provided = {path.name for path in folder.rglob("*")}
@@ -132,21 +167,26 @@ def system_libraries(folder: Path) -> list[str]:
     return sorted(needed - provided)
 
 
+# EN : 64-bit library folders on Debian and Ubuntu. Build machines also have
+#      32-bit copies (lib32, i386): they must not be required.
 # FR : Dossiers des bibliothèques 64 bits sous Debian et Ubuntu. Les machines
 #      de fabrication ont aussi des copies 32 bits (lib32, i386) : il ne faut
 #      pas les demander.
-# EN : 64-bit library folders on Debian and Ubuntu. Build machines also have
-#      32-bit copies (lib32, i386): they must not be required.
+# TR : Debian ve Ubuntu'da 64 bit kitaplık klasörleri. Derleme makinelerinde 32 bit kopyalar da
+#      vardır (lib32, i386): onlar istenmemelidir.
 DEBIAN_64_BIT_FOLDERS = ("/x86_64-linux-gnu/", "/lib64/")
 
 
 def owner_of(dpkg_output: str, library: str) -> str | None:
-    """Paquet 64 bits qui contient « library » / 64-bit package holding "library".
+    """64-bit package holding "library" / Paquet 64 bits qui contient « library » /
+    "library" kitaplığını içeren 64 bit paket.
 
-    FR : « dpkg_output » est la réponse de « dpkg -S », une ligne par fichier
-         trouvé : « paquet:architecture: /chemin ».
     EN : "dpkg_output" is the answer of "dpkg -S", one line per file found:
          "package:architecture: /path".
+    FR : « dpkg_output » est la réponse de « dpkg -S », une ligne par fichier
+         trouvé : « paquet:architecture: /chemin ».
+    TR : "dpkg_output", "dpkg -S" komutunun yanıtıdır; bulunan her dosya için bir satır:
+         "paket:mimari: /yol".
     """
     for line in dpkg_output.splitlines():
         package, _, path = line.partition(": ")
@@ -158,12 +198,15 @@ def owner_of(dpkg_output: str, library: str) -> str | None:
 
 
 def debian_packages(libraries: list[str]) -> list[str]:
-    """Paquets Debian qui fournissent ces bibliothèques / Debian packages providing them.
+    """Debian packages providing them / Paquets Debian qui fournissent ces bibliothèques /
+    Onları sağlayan Debian paketleri.
 
-    FR : Demande à dpkg, sur la machine de fabrication, quel paquet contient
-         chaque bibliothèque. Elles doivent donc y être installées.
     EN : Asks dpkg, on the build machine, which package holds each library.
          They must therefore be installed there.
+    FR : Demande à dpkg, sur la machine de fabrication, quel paquet contient
+         chaque bibliothèque. Elles doivent donc y être installées.
+    TR : Derleme makinesinde dpkg'ye her kitaplığı hangi paketin içerdiğini sorar. Bu yüzden
+         orada kurulu olmaları gerekir.
     """
     packages: set[str] = set()
     missing = []
@@ -185,23 +228,28 @@ def debian_packages(libraries: list[str]) -> list[str]:
 
 
 def rpm_requirements(libraries: list[str]) -> list[str]:
-    """FR : dépendances .rpm, par nom de bibliothèque (le plan, partie 4.5).
+    """EN : .rpm dependencies, by library name (the plan, part 4.5).
 
-    EN : .rpm dependencies, by library name (the plan, part 4.5).
+    FR : dépendances .rpm, par nom de bibliothèque (le plan, partie 4.5).
+
+    TR : .rpm bağımlılıkları, kitaplık adına göre (plan, bölüm 4.5).
     """
     return [f"{library}()(64bit)" for library in libraries]
 
 
 def package_versions(build_number: str) -> dict[str, dict[str, str]]:
-    """Numéros de version des paquets / Package version numbers.
+    """Package version numbers / Numéros de version des paquets / Paket sürüm numaraları.
 
+    EN : Version 0.1.18, 12th test build, becomes "0.1.18~dev12" for the .deb
+         and "0.1.18-0.dev12" for the .rpm: each new test build comes after the
+         previous one, and the real 0.1.18 release will come after all of them.
     FR : La version 0.1.18, 12e version de test, devient « 0.1.18~dev12 »
          pour le .deb et « 0.1.18-0.dev12 » pour le .rpm : chaque nouvelle
          version de test passe devant la précédente, et la vraie version
          0.1.18 passera devant toutes ses versions de test.
-    EN : Version 0.1.18, 12th test build, becomes "0.1.18~dev12" for the .deb
-         and "0.1.18-0.dev12" for the .rpm: each new test build comes after the
-         previous one, and the real 0.1.18 release will come after all of them.
+    TR : 0.1.18 sürümü, 12. deneme sürümü, .deb için "0.1.18~dev12" ve .rpm için
+         "0.1.18-0.dev12" olur: her yeni deneme sürümü bir öncekinden sonra gelir ve gerçek
+         0.1.18 sürümü hepsinden sonra gelecek.
     """
     if not build_number:
         return {
@@ -217,7 +265,9 @@ def package_versions(build_number: str) -> dict[str, dict[str, str]]:
 def nfpm_config(
     dist: Path, work: Path, packager: str, version: dict[str, str], depends: list[str]
 ) -> dict:
-    """Description du paquet pour nfpm / Package description for nfpm."""
+    """Package description for nfpm / Description du paquet pour nfpm /
+    nfpm için paket açıklaması.
+    """
     desktop = work / f"{about.APP_ID}.desktop"
     desktop.write_text(desktop_file_content(PACKAGE), encoding="utf-8")
     contents = [
@@ -249,17 +299,19 @@ def nfpm_config(
         "description": PACKAGE_DESCRIPTION,
         "depends": depends,
         "contents": contents,
-        # FR : compression xz : fichiers plus petits à télécharger, lisibles
-        #      par toutes les distributions prises en charge.
         # EN : xz compression: smaller files to download, readable by every
         #      supported distribution.
+        # FR : compression xz : fichiers plus petits à télécharger, lisibles
+        #      par toutes les distributions prises en charge.
+        # TR : xz sıkıştırması: indirilecek dosyalar daha küçük, desteklenen her dağıtım
+        #      tarafından okunabilir.
         "deb": {"compression": "xz"},
         "rpm": {"summary": PACKAGE_SUMMARY, "group": "Applications/Text", "compression": "xz"},
     }
 
 
 def build(dist: Path, output: Path, build_number: str, nfpm: str) -> list[Path]:
-    """Fabrique le .deb et le .rpm / Build the .deb and the .rpm."""
+    """Build the .deb and the .rpm / Fabrique le .deb et le .rpm / .deb ve .rpm dosyalarını üret."""
     if not (dist / PACKAGE).is_file():
         raise SystemExit(f"Lance d'abord PyInstaller / Run PyInstaller first: {dist / PACKAGE}")
     libraries = system_libraries(dist)
@@ -299,7 +351,7 @@ def build(dist: Path, output: Path, build_number: str, nfpm: str) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Point d'entrée du script / Script entry point."""
+    """Script entry point / Point d'entrée du script / Betiğin giriş noktası."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dist", type=Path, default=ROOT / "dist" / "RuneCast")
     parser.add_argument("--output", type=Path, default=ROOT / "dist" / "packages")

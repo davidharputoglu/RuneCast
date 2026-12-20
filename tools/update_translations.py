@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,40 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Met à jour les traductions de l'interface / Update the interface translations.
+"""Update the interface translations / Met à jour les traductions de l'interface /
+Arayüz çevirilerini güncelle.
+
+EN : Two operations, with Qt's official tools (shipped with PySide6):
+       1. "lupdate" re-reads all RuneCast code and updates the
+          translations/runecast_<language>.ts files: new texts are added (to be
+          translated), removed texts are dropped, existing translations kept.
+       2. "lrelease" compiles these files into .qm, the fast format RuneCast
+          reads at start-up (src/runecast/resources/translations folder).
+     .ts files are text (XML): they can be reviewed and fixed with Qt Linguist
+     ("uv run pyside6-linguist") or on a collaborative translation platform
+     such as Weblate.
 
 FR : Deux opérations, avec les outils officiels de Qt (fournis avec PySide6) :
        1. « lupdate » relit tout le code de RuneCast et met à jour les fichiers
@@ -39,17 +63,16 @@ FR : Deux opérations, avec les outils officiels de Qt (fournis avec PySide6) :
      avec Qt Linguist (« uv run pyside6-linguist ») ou sur une plateforme de
      traduction collaborative comme Weblate.
 
-EN : Two operations, with Qt's official tools (shipped with PySide6):
-       1. "lupdate" re-reads all RuneCast code and updates the
-          translations/runecast_<language>.ts files: new texts are added (to be
-          translated), removed texts are dropped, existing translations kept.
-       2. "lrelease" compiles these files into .qm, the fast format RuneCast
-          reads at start-up (src/runecast/resources/translations folder).
-     .ts files are text (XML): they can be reviewed and fixed with Qt Linguist
-     ("uv run pyside6-linguist") or on a collaborative translation platform
-     such as Weblate.
+TR : Qt'nin resmî araçlarıyla (PySide6 ile gelir) iki işlem:
+     1. "lupdate" tüm RuneCast kodunu yeniden okur ve translations/runecast_<dil>.ts dosyalarını
+     günceller: yeni metinler eklenir (çevrilecek), kaldırılan metinler çıkarılır, var olan
+     çeviriler korunur.
+     2. "lrelease" bu dosyaları, RuneCast'in başlangıçta okuduğu hızlı biçim olan .qm
+     dosyalarına derler (src/runecast/resources/translations klasörü). .ts dosyaları metindir
+     (XML): Qt Linguist ("uv run pyside6-linguist") ile veya Weblate gibi ortak bir çeviri
+     platformunda gözden geçirilip düzeltilebilir.
 
-Utilisation / Usage :
+Usage / Utilisation / Kullanım :
     uv run python tools/update_translations.py
 """
 
@@ -58,10 +81,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-# FR : Le script est lancé depuis le dossier du projet : on rend le code de
-#      RuneCast importable pour lire la liste des langues.
 # EN : The script runs from the project folder: make the RuneCast code
 #      importable to read the list of languages.
+# FR : Le script est lancé depuis le dossier du projet : on rend le code de
+#      RuneCast importable pour lire la liste des langues.
+# TR : Betik proje klasöründen çalışır: dil listesini okumak için RuneCast kodunu içe
+#      aktarılabilir yap.
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -73,7 +98,10 @@ QM_DIR = SOURCE_DIR / "resources" / "translations"
 
 
 def tool(name: str) -> str:
-    """FR : chemin d'un outil Qt (pyside6-lupdate…). EN : path of a Qt tool."""
+    """EN : path of a Qt tool.
+    FR : chemin d'un outil Qt (pyside6-lupdate…).
+    TR : bir Qt aracının yolu.
+    """
     path = shutil.which(name)
     if path is None:
         raise SystemExit(f"Outil introuvable / Tool not found: {name} (lancer avec « uv run »)")
@@ -81,31 +109,38 @@ def tool(name: str) -> str:
 
 
 def source_files(source_dir: Path = SOURCE_DIR) -> list[str]:
-    """FR : tous les fichiers Python de RuneCast. EN : every RuneCast Python file."""
+    """EN : every RuneCast Python file.
+    FR : tous les fichiers Python de RuneCast.
+    TR : tüm RuneCast Python dosyaları.
+    """
     return [str(path) for path in sorted(source_dir.rglob("*.py"))]
 
 
 def ts_file(code: str, ts_dir: Path = TS_DIR) -> Path:
-    """FR : fichier .ts d'une langue. EN : .ts file of a language."""
+    """EN : .ts file of a language. FR : fichier .ts d'une langue. TR : bir dilin .ts dosyası."""
     return ts_dir / f"runecast_{code}.ts"
 
 
 def qm_file(code: str, qm_dir: Path = QM_DIR) -> Path:
-    """FR : fichier .qm d'une langue. EN : .qm file of a language."""
+    """EN : .qm file of a language. FR : fichier .qm d'une langue. TR : bir dilin .qm dosyası."""
     return qm_dir / f"runecast_{code}.qm"
 
 
 def run_lupdate(ts_dir: Path = TS_DIR) -> None:
-    """FR : met à jour les fichiers .ts depuis le code. EN : update .ts files from code."""
+    """EN : update .ts files from code.
+    FR : met à jour les fichiers .ts depuis le code.
+    TR : .ts dosyalarını koddan güncelle.
+    """
     ts_dir.mkdir(parents=True, exist_ok=True)
     for code in translated_languages():
         subprocess.run(
             [
                 tool("pyside6-lupdate"),
                 *source_files(),
-                # FR : pas de numéros de ligne : les .ts ne changent que si les
-                #      textes changent. EN : no line numbers, so .ts files only
-                #      change when texts change.
+                # EN : no line numbers, so .ts files only change when texts change.
+                # FR : pas de numéros de ligne : les .ts ne changent que si les textes changent.
+                # TR : satır numarası yok; böylece .ts dosyaları yalnızca metinler değiştiğinde
+                #      değişir.
                 "-locations",
                 "none",
                 "-no-obsolete",
@@ -122,7 +157,10 @@ def run_lupdate(ts_dir: Path = TS_DIR) -> None:
 
 
 def run_lrelease(ts_dir: Path = TS_DIR, qm_dir: Path = QM_DIR) -> None:
-    """FR : compile les .ts en .qm. EN : compile .ts files into .qm."""
+    """EN : compile .ts files into .qm.
+    FR : compile les .ts en .qm.
+    TR : .ts dosyalarını .qm olarak derle.
+    """
     qm_dir.mkdir(parents=True, exist_ok=True)
     for code in translated_languages():
         subprocess.run(
@@ -138,7 +176,7 @@ def run_lrelease(ts_dir: Path = TS_DIR, qm_dir: Path = QM_DIR) -> None:
 
 
 def main() -> int:
-    """Point d'entrée du script / Script entry point."""
+    """Script entry point / Point d'entrée du script / Betiğin giriş noktası."""
     print("Mise à jour des traductions / Updating translations...")
     run_lupdate()
     run_lrelease()

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,15 +17,40 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests de la protection des balises et variables (étape 11).
+"""Tag and variable protection tests (step 11) / Tests de la protection des balises et
+variables (étape 11) / Etiket ve değişken koruma testleri (11. adım).
 
-FR : Une centaine de cas tirés de vrais jeux Ren'Py : chaque élément protégé
-     doit revenir intact, et chaque erreur possible d'un moteur de traduction
-     doit être détectée (la ligne est alors « à vérifier »).
 EN : About a hundred cases taken from real Ren'Py games: every protected item
      must come back intact, and every possible mistake of a translation
      engine must be detected (the line is then "to check").
+FR : Une centaine de cas tirés de vrais jeux Ren'Py : chaque élément protégé
+     doit revenir intact, et chaque erreur possible d'un moteur de traduction
+     doit être détectée (la ligne est alors « à vérifier »).
+TR : Gerçek Ren'Py oyunlarından alınmış yaklaşık yüz durum: korunan her öğe sağlam geri gelmeli
+     ve bir çeviri motorunun olası her hatası yakalanmalıdır (replik o zaman "kontrol edilecek"
+     olur).
 """
 
 import subprocess
@@ -53,10 +70,11 @@ from runecast.core.protect import (
     restore,
 )
 
-# FR : (texte d'origine, texte envoyé au moteur, éléments protégés)
 # EN : (original text, text sent to the engine, protected items)
+# FR : (texte d'origine, texte envoyé au moteur, éléments protégés)
+# TR : (özgün metin, motora gönderilen metin, korunan öğeler)
 PROTECT_CASES = [
-    # FR : texte simple / EN : plain text
+    # EN : plain text / FR : texte simple / TR : düz metin
     ("Hello.", "Hello.", ()),
     ("Bonjour, comment ça va ?", "Bonjour, comment ça va ?", ()),
     ("Привет, мир!", "Привет, мир!", ()),
@@ -64,7 +82,7 @@ PROTECT_CASES = [
     ("100% sure", "100% sure", ()),
     ("It's 50% off!", "It's 50% off!", ()),
     ("Email me at a@b.c", "Email me at a@b.c", ()),
-    # FR : balises de mise en forme / EN : formatting tags
+    # EN : formatting tags / FR : balises de mise en forme / TR : biçimlendirme etiketleri
     ("{b}Bold{/b}", "[0]Bold[1]", ("{b}", "{/b}")),
     ("{i}Italic{/i} text", "[0]Italic[1] text", ("{i}", "{/i}")),
     ("{u}Under{/u}", "[0]Under[1]", ("{u}", "{/u}")),
@@ -92,7 +110,7 @@ PROTECT_CASES = [
     ("{alt}Heart{/alt}♥", "[0]Heart[1]♥", ("{alt}", "{/alt}")),
     ("{noalt}♥{/noalt}", "[0]♥[1]", ("{noalt}", "{/noalt}")),
     ("{shader=jitter}Shake{/shader}", "[0]Shake[1]", ("{shader=jitter}", "{/shader}")),
-    # FR : balises sans fermeture / EN : tags without closing
+    # EN : tags without closing / FR : balises sans fermeture / TR : kapatılmayan etiketler
     ("Wait{w} for it.", "Wait[0] for it.", ("{w}",)),
     ("Wait{w=0.5} a bit.", "Wait[0] a bit.", ("{w=0.5}",)),
     ("Line one.{p}Line two.", "Line one.[0]Line two.", ("{p}",)),
@@ -105,7 +123,7 @@ PROTECT_CASES = [
     ("Part one{done} part two", "Part one[0] part two", ("{done}",)),
     ("{clear}New page", "[0]New page", ("{clear}",)),
     ("Text{#this is a comment}", "Text[0]", ("{#this is a comment}",)),
-    # FR : variables / EN : variables (interpolation)
+    # EN : variables (interpolation) / FR : variables / TR : değişkenler (enterpolasyon)
     ("Hello, [player]!", "Hello, [0]!", ("[player]",)),
     ("Hi [player_name].", "Hi [0].", ("[player_name]",)),
     ("[mc!t] arrives.", "[0] arrives.", ("[mc!t]",)),
@@ -118,7 +136,7 @@ PROTECT_CASES = [
     ("[a] and [b]", "[0] and [1]", ("[a]", "[b]")),
     ("[day_names[weekday]] morning", "[0] morning", ("[day_names[weekday]]",)),
     ("{b}[player]{/b} wins", "[0][1][2] wins", ("{b}", "[player]", "{/b}")),
-    # FR : échappements / EN : escapes
+    # EN : escapes / FR : échappements / TR : kaçış karakterleri
     ("Use {{braces}}", "Use [0]braces[1]", ("{{", "}}")),
     ("Literal [[bracket]", "Literal [0]bracket]", ("[[",)),
     ("Old style 100%%", "Old style 100[0]", ("%%",)),
@@ -127,7 +145,7 @@ PROTECT_CASES = [
     ("Tab\\there", "Tab[0]here", ("\\t",)),
     ("Back\\\\slash", "Back[0]slash", ("\\\\",)),
     ("Real\nnewline", "Real[0]newline", ("\n",)),
-    # FR : formats Python / EN : Python formats
+    # EN : Python formats / FR : formats Python / TR : Python biçimleri
     ("You have %d coins.", "You have [0] coins.", ("%d",)),
     ("Hello %s!", "Hello [0]!", ("%s",)),
     ("Ratio %.2f", "Ratio [0]", ("%.2f",)),
@@ -138,7 +156,7 @@ PROTECT_CASES = [
     ("Pair {0} and {1}", "Pair [0] and [1]", ("{0}", "{1}")),
     ("Named {player}", "Named [0]", ("{player}",)),
     ("Empty {}", "Empty [0]", ("{}",)),
-    # FR : mélanges réalistes / EN : realistic mixes
+    # EN : realistic mixes / FR : mélanges réalistes / TR : gerçekçi karışımlar
     (
         "{i}[mc]{/i}: I need %d more{w=.3}... {b}now{/b}!",
         "[0][1][2]: I need [3] more[4]... [5]now[6]!",
@@ -156,7 +174,7 @@ PROTECT_CASES = [
 
 @pytest.mark.parametrize(("source", "masked", "tokens"), PROTECT_CASES)
 def test_protect(source: str, masked: str, tokens: tuple[str, ...]) -> None:
-    """FR : ce qui est envoyé au moteur. EN : what is sent to the engine."""
+    """EN : what is sent to the engine. FR : ce qui est envoyé au moteur. TR : motora gönderilen."""
     protected = protect(source)
     assert protected.masked == masked
     assert protected.tokens == tokens
@@ -166,9 +184,11 @@ def test_protect(source: str, masked: str, tokens: tuple[str, ...]) -> None:
 def test_round_trip_gives_back_the_original(
     source: str, masked: str, tokens: tuple[str, ...]
 ) -> None:
-    """FR : sans traduction, on retrouve exactement l'original.
+    """EN : without translation, the original comes back exactly.
 
-    EN : without translation, the original comes back exactly.
+    FR : sans traduction, on retrouve exactement l'original.
+
+    TR : çeviri olmadan özgün metin aynen geri geliyor.
     """
     protected = protect(source)
     result = restore(protected.masked, protected)
@@ -176,19 +196,26 @@ def test_round_trip_gives_back_the_original(
     assert result.text == source
 
 
-# FR : (original, traduction renvoyée par le moteur, résultat attendu)
 # EN : (original, translation returned by the engine, expected result)
+# FR : (original, traduction renvoyée par le moteur, résultat attendu)
+# TR : (özgün metin, motorun döndürdüğü çeviri, beklenen sonuç)
 TRANSLATION_CASES = [
     ("{b}Hello{/b} [player]!", "[0]Bonjour[1] [2] !", "{b}Bonjour{/b} [player] !"),
     ("Hello, [player]!", "Привет, [0]!", "Привет, [player]!"),
     ("Hello, [player]!", "[0]، مرحبا!", "[player]، مرحبا!"),
-    # FR : le moteur change l'ordre des mots / EN : the engine reorders words
+    # EN : the engine reorders words
+    # FR : le moteur change l'ordre des mots
+    # TR : motor kelimelerin sırasını değiştiriyor
     ("[a] likes [b].", "[1] est aimé par [0].", "[b] est aimé par [a]."),
-    # FR : espaces ajoutés dans les repères / EN : spaces added inside markers
+    # EN : spaces added inside markers
+    # FR : espaces ajoutés dans les repères
+    # TR : işaretçilerin içine boşluk eklenmiş
     ("Hi [player]", "Salut [ 0 ]", "Salut [player]"),
-    # FR : crochets japonais/chinois / EN : CJK brackets
+    # EN : CJK brackets / FR : crochets japonais/chinois / TR : CJK parantezleri
     ("Hi [player]", "こんにちは［0］", "こんにちは[player]"),
-    # FR : espaces du début et de la fin gardés / EN : leading/trailing spaces kept
+    # EN : leading/trailing spaces kept
+    # FR : espaces du début et de la fin gardés
+    # TR : baştaki/sondaki boşluklar korunuyor
     ("  indented  ", "indenté", "  indenté  "),
     (" {w}Hi", "[0]Salut", " {w}Salut"),
     ("Go{nw}", "Vas-y[0]", "Vas-y{nw}"),
@@ -200,14 +227,18 @@ TRANSLATION_CASES = [
 
 @pytest.mark.parametrize(("source", "translated", "expected"), TRANSLATION_CASES)
 def test_translation_is_restored(source: str, translated: str, expected: str) -> None:
-    """FR : la traduction retrouve ses balises et variables. EN : tags and variables come back."""
+    """EN : tags and variables come back.
+    FR : la traduction retrouve ses balises et variables.
+    TR : etiketler ve değişkenler geri geliyor.
+    """
     result = restore(translated, protect(source))
     assert result.ok, result.problems
     assert result.text == expected
 
 
-# FR : (original, traduction fautive, problème attendu)
 # EN : (original, faulty translation, expected problem)
+# FR : (original, traduction fautive, problème attendu)
+# TR : (özgün metin, hatalı çeviri, beklenen sorun)
 PROBLEM_CASES = [
     ("Hello, [player]!", "Bonjour !", PROBLEM_MISSING),
     ("{b}Hi{/b}", "[0]Salut", PROBLEM_MISSING),
@@ -220,13 +251,19 @@ PROBLEM_CASES = [
     ("Hello", "Bonjour }", PROBLEM_SPECIAL),
     ("Hello", "", PROBLEM_EMPTY),
     ("Hello, [player]!", "   ", PROBLEM_MISSING),
-    ("Hello, [player]!", "[0]", None),  # FR : accepté : il reste la variable / EN : accepted
+    # EN : accepted
+    # FR : accepté : il reste la variable
+    # TR : kabul edildi
+    ("Hello, [player]!", "[0]", None),
 ]
 
 
 @pytest.mark.parametrize(("source", "translated", "problem"), PROBLEM_CASES)
 def test_engine_mistakes_are_detected(source: str, translated: str, problem: str | None) -> None:
-    """FR : chaque erreur possible d'un moteur est repérée. EN : every engine mistake is caught."""
+    """EN : every engine mistake is caught.
+    FR : chaque erreur possible d'un moteur est repérée.
+    TR : motorun her hatası yakalanıyor.
+    """
     result = restore(translated, protect(source))
     if problem is None:
         assert result.ok
@@ -236,9 +273,11 @@ def test_engine_mistakes_are_detected(source: str, translated: str, problem: str
 
 
 def test_stray_bracket_already_in_original_is_fine() -> None:
-    """FR : le « ] » de « [[x] » existe déjà dans l'original : pas une erreur.
+    """EN : the "]" of "[[x]" is already in the original: not an error.
 
-    EN : the "]" of "[[x]" is already in the original: not an error.
+    FR : le « ] » de « [[x] » existe déjà dans l'original : pas une erreur.
+
+    TR : "[[x]" içindeki "]" özgün metinde zaten var: hata değil.
     """
     result = restore("Littéral [0]crochet]", protect("Literal [[bracket]"))
     assert result.ok
@@ -261,14 +300,19 @@ def test_stray_bracket_already_in_original_is_fine() -> None:
     ],
 )
 def test_translatable(source: str, translatable: bool) -> None:
-    """FR : une ligne sans mots n'est pas envoyée au moteur. EN : wordless lines are skipped."""
+    """EN : wordless lines are skipped.
+    FR : une ligne sans mots n'est pas envoyée au moteur.
+    TR : kelimesiz replikler atlanıyor.
+    """
     assert protect(source).translatable is translatable
 
 
 def test_xml_style() -> None:
-    """FR : repères au format XML, pour les moteurs qui comprennent le HTML.
+    """EN : XML-style markers, for engines that understand HTML.
 
-    EN : XML-style markers, for engines that understand HTML.
+    FR : repères au format XML, pour les moteurs qui comprennent le HTML.
+
+    TR : HTML'i anlayan motorlar için XML biçimli işaretçiler.
     """
     protected = protect("{b}Hello{/b} [player]!", style=STYLE_XML)
     assert protected.masked == '<x id="0"/>Hello<x id="1"/> <x id="2"/>!'
@@ -279,21 +323,26 @@ def test_xml_style() -> None:
 
 
 def test_xml_style_detects_missing_marker() -> None:
-    """FR : style XML : un repère perdu est détecté. EN : XML style: a lost marker is caught."""
+    """EN : XML style: a lost marker is caught.
+    FR : style XML : un repère perdu est détecté.
+    TR : XML biçimi: kaybolan bir işaretçi yakalanıyor.
+    """
     result = restore("Bonjour", protect("Hi [player]", style=STYLE_XML))
     assert PROBLEM_MISSING in result.problems
 
 
 def test_unknown_style_is_refused() -> None:
-    """FR : style inconnu refusé. EN : unknown style refused."""
+    """EN : unknown style refused. FR : style inconnu refusé. TR : bilinmeyen biçim reddediliyor."""
     with pytest.raises(ValueError):
         protect("Hi", style="bizarre")
 
 
 def test_command_line_demo() -> None:
-    """FR : démonstration en ligne de commande : « runecast --protect ».
+    """EN : command-line demonstration: "runecast --protect".
 
-    EN : command-line demonstration: "runecast --protect".
+    FR : démonstration en ligne de commande : « runecast --protect ».
+
+    TR : komut satırı gösterimi: "runecast --protect".
     """
     completed = subprocess.run(
         [sys.executable, "-m", "runecast", "--protect", "{b}Bonjour{/b} [player] !"],

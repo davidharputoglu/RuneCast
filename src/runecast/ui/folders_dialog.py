@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,35 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Fenêtre « Dossiers de RuneCast » / "RuneCast folders" window.
+""" "RuneCast folders" window / Fenêtre « Dossiers de RuneCast » / "RuneCast klasörleri" penceresi.
+
+EN : Shows where RuneCast stores its files and the mode in use, with an "Open"
+     button per folder. Also lets the user CHOOSE another folder for all the
+     data, or go back to the standard location. The change follows the careful
+     method of runecast/core/relocate.py: check, copy, verify the copy, and
+     only then offer to delete the old one.
 
 FR : Montre où RuneCast range ses fichiers et le mode utilisé, avec un bouton
      « Ouvrir » par dossier. Permet aussi de CHOISIR un autre dossier pour
@@ -34,11 +53,11 @@ FR : Montre où RuneCast range ses fichiers et le mode utilisé, avec un bouton
      suit la méthode prudente de runecast/core/relocate.py : vérifier, copier,
      contrôler la copie, puis seulement proposer de supprimer l'ancien.
 
-EN : Shows where RuneCast stores its files and the mode in use, with an "Open"
-     button per folder. Also lets the user CHOOSE another folder for all the
-     data, or go back to the standard location. The change follows the careful
-     method of runecast/core/relocate.py: check, copy, verify the copy, and
-     only then offer to delete the old one.
+TR : RuneCast'in dosyalarını nerede sakladığını ve kullanılan modu, her klasör için bir "Aç"
+     düğmesiyle gösterir. Kullanıcının tüm veriler için başka bir klasör SEÇMESİNE veya standart
+     konuma geri dönmesine de izin verir. Değişiklik runecast/core/relocate.py'nin dikkatli
+     yöntemini izler: denetle, kopyala, kopyayı doğrula ve ancak ondan sonra eskisini silmeyi
+     öner.
 """
 
 import logging
@@ -74,22 +93,27 @@ logger = logging.getLogger(__name__)
 
 
 def open_folder(folder: Path) -> bool:
-    """Ouvre un dossier dans l'explorateur / Open a folder in the file manager.
+    """Open a folder in the file manager / Ouvre un dossier dans l'explorateur /
+    Bir klasörü dosya yöneticisinde aç.
 
-    FR : Le dossier est créé s'il n'existe pas encore. Renvoie True si le
-         système a accepté de l'ouvrir.
     EN : The folder is created if it does not exist yet. Returns True if the
          system agreed to open it.
+    FR : Le dossier est créé s'il n'existe pas encore. Renvoie True si le
+         système a accepté de l'ouvrir.
+    TR : Klasör henüz yoksa oluşturulur. Sistem açmayı kabul ettiyse True döndürür.
     """
     folder.mkdir(parents=True, exist_ok=True)
     return QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
 
 
 class FoldersDialog(QDialog):
-    """Fenêtre « Dossiers de RuneCast » / "RuneCast folders" window."""
+    """ "RuneCast folders" window / Fenêtre « Dossiers de RuneCast » /
+    "RuneCast klasörleri" penceresi.
+    """
 
-    # FR : signal envoyé quand les données ont changé de dossier.
     # EN : signal sent when the data moved to another folder.
+    # FR : signal envoyé quand les données ont changé de dossier.
+    # TR : veriler başka bir klasöre taşındığında gönderilen sinyal.
     paths_changed = Signal(object)
 
     def __init__(self, paths: AppPaths, parent: QWidget | None = None) -> None:
@@ -102,8 +126,9 @@ class FoldersDialog(QDialog):
         self.mode_label.setObjectName("modeLabel")
         self.mode_label.setWordWrap(True)
 
-        # FR : Une ligne par dossier : description, chemin, bouton « Ouvrir ».
         # EN : One row per folder: description, path, "Open" button.
+        # FR : Une ligne par dossier : description, chemin, bouton « Ouvrir ».
+        # TR : Klasör başına bir satır: açıklama, yol, "Aç" düğmesi.
         descriptions = {
             "config": self.tr("Réglages, thèmes, glossaires"),
             "data": self.tr("Modèles, sauvegardes, historique"),
@@ -116,7 +141,9 @@ class FoldersDialog(QDialog):
         for row, name in enumerate(paths.folders()):
             path_label = QLabel()
             path_label.setTextFormat(Qt.TextFormat.PlainText)
-            # FR : le chemin peut être sélectionné et copié. EN : the path can be copied.
+            # EN : the path can be copied.
+            # FR : le chemin peut être sélectionné et copié.
+            # TR : yol kopyalanabilir.
             path_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
             button = QPushButton(self.tr("Ouvrir"))
             button.clicked.connect(
@@ -129,10 +156,12 @@ class FoldersDialog(QDialog):
             self.open_buttons[name] = button
         grid.setColumnStretch(1, 1)
 
-        # FR : Boutons pour changer d'emplacement (absents en mode portable,
-        #      où les données doivent rester à côté de l'application).
         # EN : Buttons to change location (absent in portable mode, where the
         #      data must stay next to the application).
+        # FR : Boutons pour changer d'emplacement (absents en mode portable,
+        #      où les données doivent rester à côté de l'application).
+        # TR : Konum değiştirme düğmeleri (verilerin uygulamanın yanında kalması gereken
+        #      taşınabilir modda yoktur).
         self.change_button = QPushButton(self.tr("Choisir un autre dossier…"))
         self.change_button.clicked.connect(self.choose_folder)
         self.reset_button = QPushButton(self.tr("Revenir à l'emplacement standard"))
@@ -155,10 +184,13 @@ class FoldersDialog(QDialog):
         self._refresh()
 
     # ------------------------------------------------------------------
-    # FR : Affichage / EN : Display
+    # EN : Display / FR : Affichage / TR : Görüntüleme
     # ------------------------------------------------------------------
     def _refresh(self) -> None:
-        """FR : met à jour les textes et les boutons. EN : update texts and buttons."""
+        """EN : update texts and buttons.
+        FR : met à jour les textes et les boutons.
+        TR : metinleri ve düğmeleri güncelle.
+        """
         if self.paths.portable:
             text = self.tr("Mode portable : toutes les données restent à côté de l'application.")
         elif self.paths.mode == MODE_CUSTOM:
@@ -174,10 +206,13 @@ class FoldersDialog(QDialog):
         self.reset_button.setVisible(self.paths.mode == MODE_CUSTOM)
 
     # ------------------------------------------------------------------
-    # FR : Changement d'emplacement / EN : Location change
+    # EN : Location change / FR : Changement d'emplacement / TR : Konum değişikliği
     # ------------------------------------------------------------------
     def choose_folder(self) -> None:
-        """FR : l'utilisateur choisit un nouveau dossier. EN : user picks a new folder."""
+        """EN : user picks a new folder.
+        FR : l'utilisateur choisit un nouveau dossier.
+        TR : kullanıcı yeni bir klasör seçer.
+        """
         chosen = QFileDialog.getExistingDirectory(
             self, self.tr("Choisir le dossier des données de RuneCast"), str(Path.home())
         )
@@ -185,11 +220,17 @@ class FoldersDialog(QDialog):
             self.move_data(single_folder_paths(Path(chosen), MODE_CUSTOM))
 
     def reset_to_standard(self) -> None:
-        """FR : retour à l'emplacement standard. EN : back to the standard location."""
+        """EN : back to the standard location.
+        FR : retour à l'emplacement standard.
+        TR : standart konuma dönüş.
+        """
         self.move_data(system_paths())
 
     def problem_text(self, problem: str) -> str:
-        """FR : phrase expliquant un problème de dossier. EN : sentence for a folder problem."""
+        """EN : sentence for a folder problem.
+        FR : phrase expliquant un problème de dossier.
+        TR : bir klasör sorunu için cümle.
+        """
         texts = {
             relocate.PROBLEM_SAME: self.tr("RuneCast utilise déjà cet emplacement."),
             relocate.PROBLEM_OVERLAP: self.tr(
@@ -208,20 +249,24 @@ class FoldersDialog(QDialog):
         return texts[problem]
 
     def move_data(self, target: AppPaths) -> bool:
-        """Déplace les données vers « target » / Move the data to "target".
+        """Move the data to "target" / Déplace les données vers « target » /
+        Verileri "target" klasörüne taşı.
 
-        FR : Renvoie True si RuneCast utilise maintenant le nouvel emplacement.
         EN : Returns True if RuneCast now uses the new location.
+        FR : Renvoie True si RuneCast utilise maintenant le nouvel emplacement.
+        TR : RuneCast artık yeni konumu kullanıyorsa True döndürür.
         """
         problem = relocate.check_destination(target, self.paths)
         if problem:
             QMessageBox.warning(self, self.tr("Dossier impossible"), self.problem_text(problem))
             return False
 
-        # FR : Le dossier contient déjà des données RuneCast : on propose de
-        #      les utiliser telles quelles, sans rien copier ni supprimer.
         # EN : The folder already holds RuneCast data: offer to use it as is,
         #      without copying or deleting anything.
+        # FR : Le dossier contient déjà des données RuneCast : on propose de
+        #      les utiliser telles quelles, sans rien copier ni supprimer.
+        # TR : Klasör zaten RuneCast verileri içeriyor: hiçbir şey kopyalamadan veya silmeden
+        #      olduğu gibi kullanmayı öner.
         if relocate.has_runecast_data(target):
             answer = QMessageBox.question(
                 self,
@@ -269,8 +314,9 @@ class FoldersDialog(QDialog):
         if answer != QMessageBox.StandardButton.Yes:
             return False
 
-        # FR : le journal est fermé pendant la copie pour qu'il ne change pas en route.
         # EN : the log is closed during the copy so that it does not change meanwhile.
+        # FR : le journal est fermé pendant la copie pour qu'il ne change pas en route.
+        # TR : kopyalama sırasında değişmesin diye günlük kapatılır.
         old_paths = self.paths
         stop_file_logging()
         QGuiApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
@@ -294,8 +340,9 @@ class FoldersDialog(QDialog):
         self._switch_to(target)
         logger.info("Données copiées vers / Data copied to: %s", destination)
 
-        # FR : Seulement maintenant, on PROPOSE de supprimer les anciens fichiers.
         # EN : Only now do we OFFER to delete the old files.
+        # FR : Seulement maintenant, on PROPOSE de supprimer les anciens fichiers.
+        # TR : Eski dosyaları silmeyi ancak şimdi ÖNERİYORUZ.
         answer = QMessageBox.question(
             self,
             self.tr("Supprimer les anciens fichiers ?"),
@@ -312,7 +359,10 @@ class FoldersDialog(QDialog):
         return True
 
     def _switch_to(self, target: AppPaths) -> None:
-        """FR : utilise désormais « target ». EN : use "target" from now on."""
+        """EN : use "target" from now on.
+        FR : utilise désormais « target ».
+        TR : bundan sonra "target" kullan.
+        """
         write_custom_root(target.root if target.mode == MODE_CUSTOM else None)
         target.create()
         setup_logging(target.log_dir)

@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,15 +17,39 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Tests de la page « Moteurs en ligne » (étape 16).
+""" "Online engines" page tests (step 16) / Tests de la page « Moteurs en ligne »
+(étape 16) / "Çevrim içi motorlar" sayfası testleri (16. adım).
 
-FR : Ordre et choix des moteurs, clés rangées dans le trousseau (seulement
-     avec « OK » ou « Appliquer »), champs adaptés à chaque moteur, prix
-     indicatif, et bouton « Tester » (avec un faux moteur).
 EN : Engine order and choice, keys stored in the keyring (only with "OK" or
      "Apply"), fields suited to each engine, indicative price, and "Test"
      button (with a fake engine).
+FR : Ordre et choix des moteurs, clés rangées dans le trousseau (seulement
+     avec « OK » ou « Appliquer »), champs adaptés à chaque moteur, prix
+     indicatif, et bouton « Tester » (avec un faux moteur).
+TR : Motor sırası ve seçimi, anahtarlıkta saklanan anahtarlar (yalnızca "Tamam" veya "Uygula"
+     ile), her motora uygun alanlar, yaklaşık fiyat ve "Dene" düğmesi (sahte bir motorla).
 """
 
 import pytest
@@ -61,7 +77,10 @@ def _select(page: OnlineEnginesPage, engine_id: str) -> None:
 
 
 def test_default_list(page: OnlineEnginesPage) -> None:
-    """FR : ordre par défaut, Yandex et Google gratuits cochés. EN : default order and checks."""
+    """EN : default order and checks.
+    FR : ordre par défaut, Yandex et Google gratuits cochés.
+    TR : varsayılan sıra ve işaretler.
+    """
     assert page.order()[:3] == ["yandex_key", "yandex_free", "google_free"]
     assert page.enabled() == ["yandex_free", "google_free"]
     assert page.engine_list.item(1).text() == "Yandex (gratuit, non officiel)"
@@ -69,7 +88,10 @@ def test_default_list(page: OnlineEnginesPage) -> None:
 
 
 def test_move_engines(page: OnlineEnginesPage) -> None:
-    """FR : « Monter » et « Descendre » changent l'ordre. EN : "Up" and "Down" change the order."""
+    """EN : "Up" and "Down" change the order.
+    FR : « Monter » et « Descendre » changent l'ordre.
+    TR : "Yukarı" ve "Aşağı" sırayı değiştirir.
+    """
     _select(page, "google_free")
     page.up_button.click()
     page.up_button.click()
@@ -80,7 +102,10 @@ def test_move_engines(page: OnlineEnginesPage) -> None:
 
 
 def test_fields_follow_the_engine(page: OnlineEnginesPage) -> None:
-    """FR : seuls les champs utiles au moteur sont affichés. EN : only useful fields are shown."""
+    """EN : only useful fields are shown.
+    FR : seuls les champs utiles au moteur sont affichés.
+    TR : yalnızca yararlı alanlar gösteriliyor.
+    """
     _select(page, "yandex_key")
     assert not page.key_edit.isHidden() and not page.option_edits["folder_id"].isHidden()
     assert page.option_edits["region"].isHidden()
@@ -96,9 +121,11 @@ def test_fields_follow_the_engine(page: OnlineEnginesPage) -> None:
 
 
 def test_keys_saved_only_on_apply(page: OnlineEnginesPage, memory_keyring) -> None:
-    """FR : la clé n'est rangée qu'avec OK/Appliquer, dans le trousseau, pas dans les réglages.
+    """EN : the key is stored only with OK/Apply, in the keyring, not in the settings.
 
-    EN : the key is stored only with OK/Apply, in the keyring, not in the settings.
+    FR : la clé n'est rangée qu'avec OK/Appliquer, dans le trousseau, pas dans les réglages.
+
+    TR : anahtar yalnızca Tamam/Uygula ile, ayarlarda değil anahtarlıkta saklanıyor.
     """
     _select(page, "deepl")
     page.key_edit.setText("abc:fx")
@@ -113,7 +140,10 @@ def test_keys_saved_only_on_apply(page: OnlineEnginesPage, memory_keyring) -> No
 
 
 def test_options_saved(page: OnlineEnginesPage) -> None:
-    """FR : réglages non secrets enregistrés avec les réglages. EN : non-secret options saved."""
+    """EN : non-secret options saved.
+    FR : réglages non secrets enregistrés avec les réglages.
+    TR : gizli olmayan seçenekler kaydediliyor.
+    """
     _select(page, "libretranslate")
     page.option_edits["url"].setText("https://lt.exemple.org")
     page.option_edits["url"].textEdited.emit("https://lt.exemple.org")
@@ -143,7 +173,10 @@ class FakeEngine:
     ],
 )
 def test_test_button(page, qtbot, monkeypatch, engine, expected) -> None:
-    """FR : « Tester » affiche la traduction ou la raison. EN : shows the result or the reason."""
+    """EN : shows the result or the reason.
+    FR : « Tester » affiche la traduction ou la raison.
+    TR : sonucu veya nedeni gösteriyor.
+    """
     monkeypatch.setattr(engines_page_module, "create_engine", lambda *a, **k: engine)
     _select(page, "google_free")
     page.test_button.click()
@@ -152,13 +185,19 @@ def test_test_button(page, qtbot, monkeypatch, engine, expected) -> None:
 
 
 def test_order_completed_with_new_engines() -> None:
-    """FR : un moteur ajouté plus tard apparaît à la fin. EN : a later engine shows at the end."""
+    """EN : a later engine shows at the end.
+    FR : un moteur ajouté plus tard apparaît à la fin.
+    TR : sonradan eklenen bir motor sonda görünüyor.
+    """
     assert normalized_order(["google_free", "inconnu"])[0] == "google_free"
     assert len(normalized_order(["google_free"])) == 7
 
 
 def test_saved_through_settings_window(qtbot, custom_paths, qapp) -> None:
-    """FR : « OK » enregistre l'ordre et les moteurs cochés. EN : "OK" saves order and checks."""
+    """EN : "OK" saves order and checks.
+    FR : « OK » enregistre l'ordre et les moteurs cochés.
+    TR : "Tamam" sırayı ve işaretleri kaydediyor.
+    """
     window = main_window.MainWindow(custom_paths, Settings(), LanguageManager(qapp))
     qtbot.addWidget(window)
     dialog = window.create_settings_dialog()

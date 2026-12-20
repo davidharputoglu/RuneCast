@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,38 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Outil du catalogue des modèles / Model catalogue tool.
+"""Model catalogue tool / Outil du catalogue des modèles / Model kataloğu aracı.
+
+EN : Keeps src/runecast/resources/models/argos-catalog.json up to date, the
+     list of Argos models RuneCast offers for download. "build" reads the
+     official Argos index (on GitHub) and updates the list, keeping the sizes
+     and fingerprints already known; "check" downloads each model, computes
+     its size and SHA-256 fingerprint, installs it in a temporary folder and
+     makes it translate a sentence with RuneCast's local engine (run by
+     GitHub, results published as GitHub "notices"); "apply" adds the checked
+     sizes and fingerprints to the catalogue.
 
 FR : Tient à jour src/runecast/resources/models/argos-catalog.json, la liste
      des modèles Argos que RuneCast propose au téléchargement.
@@ -50,14 +72,13 @@ FR : Tient à jour src/runecast/resources/models/argos-catalog.json, la liste
            vers le kazakh, l'ouzbek, le turkmène, le tatar et l'ouïghour ;
            avec --apply, complète la fiche nllb-catalog.json.
 
-EN : Keeps src/runecast/resources/models/argos-catalog.json up to date, the
-     list of Argos models RuneCast offers for download. "build" reads the
-     official Argos index (on GitHub) and updates the list, keeping the sizes
-     and fingerprints already known; "check" downloads each model, computes
-     its size and SHA-256 fingerprint, installs it in a temporary folder and
-     makes it translate a sentence with RuneCast's local engine (run by
-     GitHub, results published as GitHub "notices"); "apply" adds the checked
-     sizes and fingerprints to the catalogue.
+TR : RuneCast'in indirmeye sunduğu Argos modellerinin listesi olan
+     src/runecast/resources/models/argos-catalog.json dosyasını güncel tutar. "build" resmî
+     Argos dizinini (GitHub'da) okur ve listeyi günceller, zaten bilinen boyutları ve parmak
+     izlerini korur; "check" her modeli indirir, boyutunu ve SHA-256 parmak izini hesaplar,
+     geçici bir klasöre kurar ve RuneCast'in yerel motoruyla bir cümle çevirtir (GitHub
+     tarafından çalıştırılır, sonuçlar GitHub "notice" olarak yayımlanır); "apply" denetlenmiş
+     boyutları ve parmak izlerini kataloğa ekler.
 """
 
 import argparse
@@ -74,28 +95,41 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "src" / "runecast" / "resources" / "models" / "argos-catalog.json"
 INDEX_URL = "https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json"
-# FR : Phrase d'essai pour chaque modèle. EN : Test sentence for each model.
+# EN : Test sentence for each model.
+# FR : Phrase d'essai pour chaque modèle.
+# TR : Her model için test cümlesi.
 TEST_SENTENCE = "Hello, how are you today?"
-# FR : Nombre de résultats par notice GitHub. EN : Results per GitHub notice.
+# EN : Results per GitHub notice.
+# FR : Nombre de résultats par notice GitHub.
+# TR : GitHub notice başına sonuç sayısı.
 NOTICE_SIZE = 12
 
 
 def read_catalog() -> dict:
-    """FR : catalogue actuel (vide s'il n'existe pas). EN : current catalogue (empty if none)."""
+    """EN : current catalogue (empty if none).
+    FR : catalogue actuel (vide s'il n'existe pas).
+    TR : geçerli katalog (yoksa boş).
+    """
     if CATALOG.exists():
         return json.loads(CATALOG.read_text(encoding="utf-8"))
     return {"format": 1, "packages": []}
 
 
 def write_catalog(catalog: dict) -> None:
-    """FR : écrit le catalogue, trié et lisible. EN : write the catalogue, sorted and readable."""
+    """EN : write the catalogue, sorted and readable.
+    FR : écrit le catalogue, trié et lisible.
+    TR : kataloğu sıralı ve okunabilir biçimde yaz.
+    """
     catalog["packages"].sort(key=lambda item: (item["from_code"], item["to_code"]))
     CATALOG.parent.mkdir(parents=True, exist_ok=True)
     CATALOG.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def build() -> None:
-    """FR : met à jour la liste depuis l'index d'Argos. EN : update the list from Argos's index."""
+    """EN : update the list from Argos's index.
+    FR : met à jour la liste depuis l'index d'Argos.
+    TR : listeyi Argos dizininden güncelle.
+    """
     with urllib.request.urlopen(INDEX_URL, timeout=60) as response:
         index = json.loads(response.read().decode("utf-8"))
     known = {item["url"]: item for item in read_catalog()["packages"]}
@@ -131,7 +165,10 @@ def build() -> None:
 
 
 def check_one(item: dict, work: Path) -> dict:
-    """FR : télécharge, mesure et essaie un modèle. EN : download, measure and try one model."""
+    """EN : download, measure and try one model.
+    FR : télécharge, mesure et essaie un modèle.
+    TR : bir modeli indir, ölç ve dene.
+    """
     from runecast.engines.argos import LocalEngine
     from runecast.engines.models import ModelStore, file_sha256, load_catalog
 
@@ -158,13 +195,16 @@ def check_one(item: dict, work: Path) -> dict:
         translated = engine.translate([TEST_SENTENCE], entry.from_code, entry.to_code)[0]
         result["sample"] = translated[:80]
         result["ok"] = bool(translated.strip())
-    except Exception as error:  # noqa: BLE001 (on note toute erreur / record any error)
+    except Exception as error:  # noqa: BLE001 (record any error / on note toute erreur / her hata kaydedilir)
         result["error"] = f"{type(error).__name__}: {error}"[:200]
     return result
 
 
 def check(limit: int | None, workers: int, output: Path | None) -> int:
-    """FR : vérifie tous les modèles et publie les résultats. EN : check all models, publish."""
+    """EN : check all models, publish.
+    FR : vérifie tous les modèles et publie les résultats.
+    TR : tüm modelleri denetle, yayımla.
+    """
     packages = read_catalog()["packages"][:limit]
     with tempfile.TemporaryDirectory() as temporary:
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -182,7 +222,10 @@ def check(limit: int | None, workers: int, output: Path | None) -> int:
 
 
 def apply(results_file: Path) -> None:
-    """FR : ajoute tailles et empreintes vérifiées. EN : add checked sizes and fingerprints."""
+    """EN : add checked sizes and fingerprints.
+    FR : ajoute tailles et empreintes vérifiées.
+    TR : denetlenmiş boyutları ve parmak izlerini ekle.
+    """
     results = {item["url"]: item for item in json.loads(results_file.read_text(encoding="utf-8"))}
     catalog = read_catalog()
     for item in catalog["packages"]:
@@ -197,7 +240,10 @@ def apply(results_file: Path) -> None:
 
 
 def benchmark(source: str, target: str) -> None:
-    """FR : banc d'essai sur la machine de GitHub. EN : benchmark on GitHub's machine."""
+    """EN : benchmark on GitHub's machine.
+    FR : banc d'essai sur la machine de GitHub.
+    TR : GitHub'ın makinesinde hız testi.
+    """
     from runecast.engines.argos import LocalEngine
     from runecast.engines.benchmark import memory_growth, physical_cores, recommend, run_benchmark
     from runecast.engines.models import ModelStore, load_catalog
@@ -227,7 +273,10 @@ NLLB_CATALOG = ROOT / "src" / "runecast" / "resources" / "models" / "nllb-catalo
 
 
 def nllb(apply_file: Path | None) -> None:
-    """FR : vérifie (ou complète) le modèle NLLB-200. EN : check (or complete) NLLB-200."""
+    """EN : check (or complete) NLLB-200.
+    FR : vérifie (ou complète) le modèle NLLB-200.
+    TR : NLLB-200'ü denetle (veya tamamla).
+    """
     if apply_file is not None:
         results = {item["name"]: item for item in json.loads(apply_file.read_text("utf-8"))}
         sheet = json.loads(NLLB_CATALOG.read_text(encoding="utf-8"))
@@ -254,7 +303,7 @@ def nllb(apply_file: Path | None) -> None:
             for target in ("kk", "uz", "tk", "tt", "ug", "fr", "tr"):
                 report["samples"][target] = engine.translate([TEST_SENTENCE], "en", target)[0]
             report["samples"]["kk>en"] = engine.translate([report["samples"]["kk"]], "kk", "en")[0]
-        except Exception as error:  # noqa: BLE001 (on note toute erreur / record any error)
+        except Exception as error:  # noqa: BLE001 (record any error / on note toute erreur / her hata kaydedilir)
             report["error"] = f"{type(error).__name__}: {error}"[:300]
     print(f"::notice title=nllb::{json.dumps(report, ensure_ascii=True)}")
 

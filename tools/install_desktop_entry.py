@@ -1,19 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# RuneCast — traduction de jeux vidéo et d'utilitaires / video game and utility translation
+# RuneCast — video game and utility translation / traduction de jeux vidéo et d'utilitaires /
+#            video oyunu ve yardımcı program çevirisi
 # Copyright (C) 2026 HARPUTOGLU David
-# Créé par HARPUTOGLU David, aidé par l'IA / Created by HARPUTOGLU David, assisted by AI
+# Created by HARPUTOGLU David, assisted by AI / Créé par HARPUTOGLU David, aidé par l'IA /
+# HARPUTOGLU David tarafından yapay zekâ yardımıyla oluşturuldu
 # Contact : kasparof57@gmail.com
-#
-# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
-#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
-#      telle que publiée par la Free Software Foundation, soit la version 3 de
-#      la licence, soit (à votre choix) toute version ultérieure.
-#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
-#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
-#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
-#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
-#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
 #
 # EN : This program is free software: you can redistribute it and/or modify
 #      it under the terms of the GNU General Public License as published by
@@ -25,8 +17,38 @@
 #      GNU General Public License for more details.
 #      You should have received a copy of the GNU General Public License
 #      along with this program (LICENSE file). If not, see <https://www.gnu.org/licenses/>.
+#
+# FR : Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou
+#      le modifier selon les termes de la Licence publique générale GNU (GNU GPL)
+#      telle que publiée par la Free Software Foundation, soit la version 3 de
+#      la licence, soit (à votre choix) toute version ultérieure.
+#      Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS
+#      AUCUNE GARANTIE, sans même la garantie implicite de QUALITÉ MARCHANDE ou
+#      d'ADÉQUATION À UN USAGE PARTICULIER. Voir la GNU GPL pour plus de détails.
+#      Vous devriez avoir reçu une copie de la GNU GPL avec ce programme
+#      (fichier LICENSE). Sinon, voir <https://www.gnu.org/licenses/>.
+#
+# TR : Bu program özgür bir yazılımdır: Özgür Yazılım Vakfı (Free Software
+#      Foundation) tarafından yayımlanan GNU Genel Kamu Lisansı'nın (GNU GPL)
+#      3. sürümü ya da (tercihinize göre) daha sonraki herhangi bir sürümünün
+#      koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
+#      Bu program yararlı olacağı umuduyla dağıtılmaktadır, ancak HİÇBİR
+#      GARANTİSİ YOKTUR; SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK zımni
+#      garantisi bile yoktur. Ayrıntılar için GNU GPL'ye bakın.
+#      Bu programla birlikte GNU GPL'nin bir kopyasını (LICENSE dosyası)
+#      almış olmalısınız. Almadıysanız <https://www.gnu.org/licenses/> adresine bakın.
+#      (Bu Türkçe metin bilgi amaçlıdır; yalnızca İngilizce lisans metni geçerlidir.)
 
-"""Ajoute RuneCast au menu de Linux (développement) / Add RuneCast to the Linux menu (development).
+"""Add RuneCast to the Linux menu (development) / Ajoute RuneCast au menu de Linux (développement) /
+RuneCast'i Linux menüsüne ekle (geliştirme).
+
+EN : On Linux with Wayland (Fedora 44), the dock only shows an application's
+     icon if it has a ".desktop" file. When RuneCast runs from the source code,
+     that file does not exist yet: this script creates it for your user account
+     only (no administrator password), together with the icons. RuneCast then
+     also appears in the application list.
+     The real .rpm and .deb packages (steps 38 and 39) will install this file
+     themselves; this script is only used during development.
 
 FR : Sous Linux avec Wayland (Fedora 44), le dock n'affiche l'icône d'une
      application que si elle possède un fichier « .desktop ». Quand on lance
@@ -37,17 +59,16 @@ FR : Sous Linux avec Wayland (Fedora 44), le dock n'affiche l'icône d'une
      Les vrais paquets .rpm et .deb (étapes 38 et 39) installeront eux-mêmes
      ce fichier ; ce script ne sert que pendant le développement.
 
-EN : On Linux with Wayland (Fedora 44), the dock only shows an application's
-     icon if it has a ".desktop" file. When RuneCast runs from the source code,
-     that file does not exist yet: this script creates it for your user account
-     only (no administrator password), together with the icons. RuneCast then
-     also appears in the application list.
-     The real .rpm and .deb packages (steps 38 and 39) will install this file
-     themselves; this script is only used during development.
+TR : Wayland'li Linux'ta (Fedora 44), dock bir uygulamanın simgesini ancak bir ".desktop"
+     dosyası varsa gösterir. RuneCast kaynak koddan çalıştığında bu dosya henüz yoktur: bu betik
+     onu yalnızca senin kullanıcı hesabın için (yönetici parolası olmadan), simgelerle birlikte
+     oluşturur. RuneCast ardından uygulama listesinde de görünür. Gerçek .rpm ve .deb paketleri
+     (38. ve 39. adımlar) bu dosyayı kendileri kuracak; bu betik yalnızca geliştirme sırasında
+     kullanılır.
 
-Utilisation / Usage :
-    uv run python tools/install_desktop_entry.py           (installer / install)
-    uv run python tools/install_desktop_entry.py --remove  (retirer / remove)
+Usage / Utilisation / Kullanım :
+    uv run python tools/install_desktop_entry.py           (install / installer / kur)
+    uv run python tools/install_desktop_entry.py --remove  (remove / retirer / kaldır)
 """
 
 import argparse
@@ -56,18 +77,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-# FR : Le script est lancé depuis le dossier du projet : on rend le code de
-#      RuneCast importable pour lire son identifiant et ses icônes.
 # EN : The script runs from the project folder: make the RuneCast code
 #      importable to read its identifier and icons.
+# FR : Le script est lancé depuis le dossier du projet : on rend le code de
+#      RuneCast importable pour lire son identifiant et ses icônes.
+# TR : Betik proje klasöründen çalışır: kimliğini ve simgelerini okumak için RuneCast kodunu içe
+#      aktarılabilir yap.
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from runecast import about  # noqa: E402
 from runecast.resources import resource_path  # noqa: E402
 
-# FR : Dossiers standard de Linux pour les fichiers d'un utilisateur.
 # EN : Standard Linux folders for a user's files.
+# FR : Dossiers standard de Linux pour les fichiers d'un utilisateur.
+# TR : Bir kullanıcının dosyaları için standart Linux klasörleri.
 DATA_HOME = Path.home() / ".local" / "share"
 DESKTOP_FILE = DATA_HOME / "applications" / f"{about.APP_ID}.desktop"
 ICON_THEME_DIR = DATA_HOME / "icons" / "hicolor"
@@ -75,21 +99,24 @@ ICON_SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 
 def desktop_file_content(command: str) -> str:
-    """Contenu du fichier .desktop / Content of the .desktop file.
+    """Content of the .desktop file / Contenu du fichier .desktop / .desktop dosyasının içeriği.
 
-    FR : « command » est la commande qui lance RuneCast : le Python du projet
-         (dossier .venv) pendant le développement, « runecast » dans les
-         paquets .deb et .rpm (tools/package_linux.py).
     EN : "command" is the command that starts RuneCast: the project's Python
          (.venv folder) during development, "runecast" in the .deb and .rpm
          packages (tools/package_linux.py).
+    FR : « command » est la commande qui lance RuneCast : le Python du projet
+         (dossier .venv) pendant le développement, « runecast » dans les
+         paquets .deb et .rpm (tools/package_linux.py).
+    TR : "command", RuneCast'i başlatan komuttur: geliştirme sırasında projenin Python'u (.venv
+         klasörü), .deb ve .rpm paketlerinde "runecast" (tools/package_linux.py).
     """
     return (
         "[Desktop Entry]\n"
         "Type=Application\n"
         f"Name={about.APP_NAME}\n"
-        "Comment=Traduction de jeux vidéo et d'utilitaires\n"
-        "Comment[en]=Video game and utility translation\n"
+        "Comment=Video game and utility translation\n"
+        "Comment[fr]=Traduction de jeux vidéo et d'utilitaires\n"
+        "Comment[tr]=Video oyunu ve yardımcı program çevirisi\n"
         f"Exec={command}\n"
         f"Icon={about.APP_ID}\n"
         "Terminal=false\n"
@@ -99,14 +126,19 @@ def desktop_file_content(command: str) -> str:
 
 
 def icon_destination(size: int) -> Path:
-    """FR : emplacement d'une icône installée. EN : installed icon location."""
+    """EN : installed icon location.
+    FR : emplacement d'une icône installée.
+    TR : kurulu simgenin konumu.
+    """
     return ICON_THEME_DIR / f"{size}x{size}" / "apps" / f"{about.APP_ID}.png"
 
 
 def refresh_caches() -> None:
-    """FR : prévient le bureau des changements (si les outils existent).
+    """EN : tell the desktop about the changes (if the tools exist).
 
-    EN : tell the desktop about the changes (if the tools exist).
+    FR : prévient le bureau des changements (si les outils existent).
+
+    TR : masaüstüne değişiklikleri bildir (araçlar varsa).
     """
     for command in (
         ["update-desktop-database", str(DESKTOP_FILE.parent)],
@@ -117,7 +149,9 @@ def refresh_caches() -> None:
 
 
 def install() -> None:
-    """Installe le fichier .desktop et les icônes / Install .desktop and icons."""
+    """Install .desktop and icons / Installe le fichier .desktop et les icônes /
+    .desktop dosyasını ve simgeleri kur.
+    """
     DESKTOP_FILE.parent.mkdir(parents=True, exist_ok=True)
     DESKTOP_FILE.write_text(
         desktop_file_content(f'"{sys.executable}" -m runecast'), encoding="utf-8"
@@ -132,7 +166,9 @@ def install() -> None:
 
 
 def remove() -> None:
-    """Retire uniquement les fichiers créés par install() / Remove only our files."""
+    """Remove only our files / Retire uniquement les fichiers créés par install() /
+    Yalnızca bizim dosyalarımızı kaldır.
+    """
     for path in (DESKTOP_FILE, *(icon_destination(size) for size in ICON_SIZES)):
         if path.exists():
             path.unlink()
@@ -141,7 +177,7 @@ def remove() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Point d'entrée du script / Script entry point."""
+    """Script entry point / Point d'entrée du script / Betiğin giriş noktası."""
     if not sys.platform.startswith("linux"):
         print("Ce script ne sert que sous Linux. / This script is for Linux only.")
         return 1
