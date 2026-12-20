@@ -51,6 +51,7 @@ TR : Uzun işler (bir model indirme, çeviri…) ayrı bir iş parçacığında 
      kalır ve asla donmaz. İş ilerlemesini bildirebilir ve iptal edilebilir.
 """
 
+import gc
 import logging
 import threading
 from collections.abc import Callable
@@ -93,6 +94,27 @@ class TaskThread(QThread):
             self.failed.emit(error)
         else:
             self.succeeded.emit(result)
+
+    def start(self, *args) -> None:
+        """EN : start the job, after freeing the memory waiting to be freed.
+        FR : lance le travail, après avoir libéré la mémoire en attente.
+        TR : bekleyen belleği boşalttıktan sonra işi başlat.
+
+        EN : Python frees some objects at any moment, possibly from the job's
+             thread. Doing it now, in the window's thread, avoids destroying a
+             closed window from the background thread (risk of a crash on
+             Windows).
+        FR : Python libère certains objets à n'importe quel moment, parfois
+             depuis le fil du travail. Le faire maintenant, dans le fil des
+             fenêtres, évite de détruire une fenêtre fermée depuis le fil
+             d'arrière-plan (risque de plantage sous Windows).
+        TR : Python bazı nesneleri herhangi bir anda, bazen işin iş
+             parçacığından serbest bırakır. Bunu şimdi, pencerelerin iş
+             parçacığında yapmak, kapatılmış bir pencerenin arka plan iş
+             parçacığından yok edilmesini önler (Windows'ta çökme riski).
+        """
+        gc.collect()
+        super().start(*args)
 
     def cancel(self) -> None:
         """EN : ask to stop (the job stops at its next checkpoint).

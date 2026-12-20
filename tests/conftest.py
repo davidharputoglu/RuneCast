@@ -185,3 +185,33 @@ def online_translation_allowed():
     from runecast.engines.online import allow_online_translation
 
     allow_online_translation(True)
+
+
+@pytest.fixture(autouse=True)
+def clean_up_qt_objects():
+    """EN : after each test, delete the closed windows and free the memory, at once.
+    FR : après chaque test, supprime les fenêtres fermées et libère la mémoire, tout de suite.
+    TR : her testten sonra kapatılan pencereleri sil ve belleği hemen boşalt.
+
+    EN : Without this, Python cleaned up a window of an earlier test at a random
+         moment of the next test, sometimes from a background job's thread:
+         Qt then stopped the program on Windows ("Fatal Python error:
+         Aborted").
+    FR : Sans cela, Python nettoyait une fenêtre d'un test précédent à un moment
+         quelconque du test suivant, parfois depuis le fil d'un travail en
+         arrière-plan : Qt arrêtait alors le programme sous Windows (« Fatal
+         Python error: Aborted »).
+    TR : Bu olmadan Python, önceki bir testin penceresini bir sonraki testin
+         rastgele bir anında, bazen bir arka plan işinin iş parçacığından
+         temizliyordu: Qt o zaman programı Windows'ta durduruyordu ("Fatal
+         Python error: Aborted").
+    """
+    yield
+    import gc
+
+    from PySide6.QtCore import QCoreApplication, QEvent
+
+    app = QCoreApplication.instance()
+    if app is not None:
+        app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    gc.collect()
