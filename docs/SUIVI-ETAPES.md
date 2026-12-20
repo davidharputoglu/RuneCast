@@ -37,7 +37,7 @@ Since 31 October 2026, at your request, I chain the steps without waiting for yo
 | Fix | Yandex free: new method (Yandex Browser's translation service), the widget kept second | 0.1.16 | ✅ | ⏳ | ⏳ | `b5584c7` |
 | 19 | First-launch wizard: language, theme, online or local mode, advised model, summary | 0.1.17 | ✅ | ⏳ | ⏳ | `732b5cf` |
 | Brought forward | "dev" test build: Windows installer, .deb and .rpm built, installed and tested by GitHub, published in Releases (brings forward part of steps 35 to 42) | 0.1.18 | ✅ | ⏳ | ⏳ | `b36a7cf`, `397a733` |
-| Fix | Comments, documents and public texts in English, French, then Turkish | 0.1.19 | 🔄 | — | — | — |
+| Fix | Comments, documents and public texts in English, French, then Turkish | 0.1.19 | ✅ | ⏳ | ⏳ | `d4efb1d`, `e6fef1c`, `cf3ca80`, `086a336` |
 
 Version numbers: the first two numbers ("0.1") are decided by David; the last one goes up at each validated step or fix. Steps 5 to 8 had been numbered 0.2.x by mistake and were corrected (see CHANGELOG.md).
 
@@ -156,7 +156,7 @@ Depuis le 31 octobre 2026, à ta demande, j'enchaîne les étapes sans attendre 
 | Correctif | Yandex gratuit : nouvelle méthode (service de traduction du navigateur Yandex), le widget gardé en second | 0.1.16 | ✅ | ⏳ | ⏳ | `b5584c7` |
 | 19 | Assistant de premier lancement : langue, thème, mode en ligne ou local, modèle conseillé, résumé | 0.1.17 | ✅ | ⏳ | ⏳ | `732b5cf` |
 | Avancé | Version de test « dev » : installateur Windows, .deb et .rpm fabriqués, installés et testés par GitHub, publiés dans Releases (avance une partie des étapes 35 à 42) | 0.1.18 | ✅ | ⏳ | ⏳ | `b36a7cf`, `397a733` |
-| Correctif | Commentaires, documents et textes publics en anglais, puis français, puis turc | 0.1.19 | 🔄 | — | — | — |
+| Correctif | Commentaires, documents et textes publics en anglais, puis français, puis turc | 0.1.19 | ✅ | ⏳ | ⏳ | `d4efb1d`, `e6fef1c`, `cf3ca80`, `086a336` |
 
 Numéros de version : les deux premiers chiffres (« 0.1 ») sont décidés par David ; le dernier augmente à chaque étape validée ou correctif. Les étapes 5 à 8 avaient été numérotées 0.2.x par erreur et ont été corrigées (voir CHANGELOG.md).
 
@@ -275,7 +275,7 @@ Açıklama: ✅ onaylandı · ⏳ yapılacak test · 🔄 sürüyor
 | Düzeltme | Ücretsiz Yandex: yeni yöntem (Yandex Browser'ın çeviri hizmeti), parçacık ikinci olarak korundu | 0.1.16 | ✅ | ⏳ | ⏳ | `b5584c7` |
 | 19 | İlk açılış sihirbazı: dil, tema, çevrim içi veya yerel mod, önerilen model, özet | 0.1.17 | ✅ | ⏳ | ⏳ | `732b5cf` |
 | Öne alındı | "dev" deneme sürümü: GitHub tarafından üretilen, kurulan ve test edilen, Releases'te yayımlanan Windows kurulum programı, .deb ve .rpm (35-42. adımların bir bölümünü öne alır) | 0.1.18 | ✅ | ⏳ | ⏳ | `b36a7cf`, `397a733` |
-| Düzeltme | Yorumlar, belgeler ve herkese açık metinler İngilizce, Fransızca, sonra Türkçe | 0.1.19 | 🔄 | — | — | — |
+| Düzeltme | Yorumlar, belgeler ve herkese açık metinler İngilizce, Fransızca, sonra Türkçe | 0.1.19 | ✅ | ⏳ | ⏳ | `d4efb1d`, `e6fef1c`, `cf3ca80`, `086a336` |
 
 Sürüm numaraları: ilk iki sayıya ("0.1") David karar verir; sonuncusu her onaylanan adımda veya düzeltmede artar. 5-8. adımlar yanlışlıkla 0.2.x olarak numaralandırılmıştı ve düzeltildi (bkz. CHANGELOG.md).
 
