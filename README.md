@@ -46,7 +46,7 @@ GitHub builds these files automatically after every change, installs them on cle
 
 ### Project status
 
-🚧 **Under development.** The test build lets you try the window, settings, themes, languages, translation engines, models and glossaries; translating a game is not available yet. Development follows a 51-step plan (in French). Each step is checked by automatic tests on Windows, Ubuntu and Fedora 44, then tested by hand on Windows 10 and Fedora 44:
+🚧 **Under development.** The test build lets you try the window, settings, themes, languages, translation engines, models and glossaries; translating a game is not available yet. Development follows a 51-step plan. Each step is checked by automatic tests on Windows, Ubuntu and Fedora 44, then tested by hand on Windows 10 and Fedora 44:
 
 - [Development plan](docs/PLAN-V1.md)
 - [Step tracking](docs/SUIVI-ETAPES.md)
@@ -206,7 +206,7 @@ GitHub bu dosyaları her değişiklikten sonra otomatik olarak üretir, temiz si
 
 ### Projenin durumu
 
-🚧 **Geliştirme aşamasında.** Deneme sürümüyle pencereyi, ayarları, temaları, dilleri, çeviri motorlarını, modelleri ve sözlükleri deneyebilirsin; bir oyunu çevirmek henüz mümkün değildir. Geliştirme 51 adımlık bir plana (Fransızca) göre ilerler. Her adım Windows, Ubuntu ve Fedora 44 üzerinde otomatik testlerle denetlenir, ardından Windows 10 ve Fedora 44 üzerinde elle test edilir:
+🚧 **Geliştirme aşamasında.** Deneme sürümüyle pencereyi, ayarları, temaları, dilleri, çeviri motorlarını, modelleri ve sözlükleri deneyebilirsin; bir oyunu çevirmek henüz mümkün değildir. Geliştirme 51 adımlık bir plana göre ilerler. Her adım Windows, Ubuntu ve Fedora 44 üzerinde otomatik testlerle denetlenir, ardından Windows 10 ve Fedora 44 üzerinde elle test edilir:
 
 - [Geliştirme planı](docs/PLAN-V1.md)
 - [Adımların takibi](docs/SUIVI-ETAPES.md)

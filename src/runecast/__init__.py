@@ -73,4 +73,4 @@ TR : RuneCast ana paketi. Şimdilik sürüm numarasını, "Hakkında" bilgilerin
 #      yazılır. Numaralandırma kuralı (bkz. CHANGELOG.md): ilk iki sayıya (şu an "0.1") yalnızca
 #      yazar HARPUTOGLU David karar verir; son sayı her onaylanan adımda veya düzeltmede artar
 #      (0.1.0 → 0.1.1 → 0.1.2…).
-__version__ = "0.1.18"
+__version__ = "0.1.19"
