@@ -140,7 +140,7 @@ def problems_in(path: Path) -> list[str]:
             continue
         first = {code: found.index(code) for code in ("EN", "FR", "TR") if code in found}
         if len(first) < 3 or not first["EN"] < first["FR"] < first["TR"]:
-            problems.append(f"{path.relative_to(ROOT)}:{line} → {' '.join(found)}")
+            problems.append(f"{path.relative_to(ROOT).as_posix()}:{line} → {' '.join(found)}")
     return problems
 
 
@@ -149,7 +149,7 @@ def test_files_are_found() -> None:
     assert len(CHECKED) > 50
 
 
-@pytest.mark.parametrize("path", CHECKED, ids=lambda path: str(path.relative_to(ROOT)))
+@pytest.mark.parametrize("path", CHECKED, ids=lambda path: path.relative_to(ROOT).as_posix())
 def test_comments_are_in_three_languages(path: Path) -> None:
     """EN : English, then French, then Turkish.
     FR : anglais, puis français, puis turc.
